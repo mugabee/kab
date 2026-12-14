@@ -6,9 +6,12 @@ This guide describes what we are building, the decisions already made, and the r
 
 ## What KAB is
 
-KAB is a shared-ride app for commuters in Kigali, Rwanda. Drivers post rides with free seats. Riders search, join a ride, and split the fare. The price per seat drops as more riders join. Everything happens inside the app.
+KAB is **cost-sharing carpooling**, starting with commuters in Kigali. Car owners who would otherwise drive alone offer their empty seats on trips they are already making. Riders whose trip lies along the driver's route join, and **everyone in the car splits the fuel cost**. Drivers save money but **never make a profit** — this is what makes KAB carpooling, not a taxi service.
 
-The full requirements are in `docs/SRS.pdf` (Software Requirements Specification v1.0). We are building a **smaller first version** of it, listed below. Features outside this list are not built until the project owner agrees.
+- **Riders use KAB for free.** They pay their fuel share **directly to the driver** (MoMo transfer or cash). The app shows the amount; the driver confirms it was paid.
+- **KAB earns from driver subscriptions**, paid with MTN MoMo after a free trial that starts when a driver is approved.
+
+The original requirements are in `docs/SRS.pdf` (Software Requirements Specification v1.0). Where the SRS and this guide disagree (pricing, payments, income, design), **this guide wins**. We are building a **smaller first version**, listed below. Features outside this list are not built until the project owner agrees.
 
 ## How we work
 
@@ -27,7 +30,7 @@ The full requirements are in `docs/SRS.pdf` (Software Requirements Specification
 | Database changes | SQL migration files in `supabase/migrations/`, applied with the Supabase CLI |
 | Maps | Google Maps (`google_maps_flutter`) |
 | Push | Firebase Cloud Messaging |
-| Payments (Phase 5 only) | MTN MoMo API, called only from a Supabase Edge Function |
+| Payments | MTN MoMo Collection API for **driver subscriptions only**, called only from Supabase Edge Functions (`momo-subscribe`, `momo-status`). Riders pay drivers directly; the app never holds riders' money. |
 | Code hosting | Public GitHub repository (github.com/mugabee/kab) — never commit secrets or real user data |
 
 State management: `flutter_riverpod`. Navigation: `go_router`. Supabase client: `supabase_flutter`. No other large packages without the project owner's agreement.
@@ -38,27 +41,28 @@ Phase 1 – Accounts and rides
 - Phone sign-up with SMS code; profile with first name and photo
 - Kinyarwanda and English
 - Driver mode: upload ID, licence, car details; admin approves
-- Driver posts a ride (pickup, destination, time, seats, trip fare); repeating rides (weekdays)
+- Driver posts a ride (pickup, destination, time, seats); the app shows the trip's fuel cost and each person's share; repeating rides (weekdays)
+- Each car records its fuel type (petrol or diesel) and fuel use (litres per 100 km)
 - Driver sees, edits and cancels their rides
 
 Phase 2 – Join and live price
-- Search by pickup, destination and time (within ~1 km and ±20 min), map and list
-- Join a ride; seats left update
-- Live price per seat; drops when someone joins; never goes up; locks 15 min before departure
+- Search by pickup, destination and time: rides whose route passes within ~1 km of the rider's pickup and drop-off, in the right direction, within ±30 min; map and list
+- Join a ride; seats left update; each rider gets a 4-digit boarding PIN
+- Live fuel share: drops when someone joins; a rider never pays more than the share they were quoted when joining
 - Group chat per ride (first names only); report a user
 - Push notifications: joined, price changed, cancelled
 
 Phase 3 – The trip
 - Driver name, photo, car, plate shown to riders; live car location
-- Boarding PIN; driver starts and ends trip; ratings both ways
+- Driver starts the trip, boards riders with their PIN, ends the trip; riders who boarded see what they owe; the driver confirms each payment (MoMo or cash); ratings both ways
 - SOS button and trip-sharing link; women-only rides
 - Simple admin web page
 
 Phase 4 – Free beta (no payments; rides are free)
 
-Phase 5 – Payments: MoMo "request to pay" at price lock, in the sandbox, with a ledger
+Phase 5 – Driver subscriptions: free trial from approval, then MoMo "request to pay" for each subscription period (sandbox first); only drivers in a trial or paid period can post rides
 
-Not in the first version: passenger routines and voting, polls, wallet, Airtel Money, automated payouts, French.
+Not in the first version: passenger routines and voting, polls, wallet, collecting riders' payments in the app, Airtel Money, French.
 
 ## iPhone notes
 
@@ -67,12 +71,74 @@ Not in the first version: passenger routines and voting, polls, wallet, Airtel M
 
 ## Business rules (decided)
 
-- **Money is in Rwandan francs (RWF), stored as whole integers.** Never use floating point for money.
-- **Pricing:** the driver sets a **trip fare** for the whole car, suggested by `suggest_trip_fare()` and adjustable only within the limits in the `settings` table. **Price per seat = max(minimum per seat, trip fare ÷ number of riders), rounded up to the nearest 50 RWF.**
-- A rider's price can only go down after joining, never up. It locks 15 minutes before departure (`settings.price_lock_minutes`).
-- All prices and fees live in the `settings` table, editable by admins, never hard-coded in the app.
-- Phone numbers are never shown to other users. Other users see first name and photo only (use the `public_profiles` view).
+All amounts are whole Rwandan francs (RWF), stored as integers. Never use floating point for money. Every number below lives in the `settings` table, editable by admins — never hard-coded in the app.
+
+- **Fuel cost of a ride** = distance (the road route if known, otherwise straight-line distance × road factor) × the car's litres per 100 km ÷ 100 × the pump price for its fuel type. Calculated by the database, never by the app.
+- **Each rider's share** = fuel cost ÷ the number of people sharing, **rounded down** to 50 RWF. By default the driver counts as one of the people sharing (`split_mode = all_occupants`); admins can switch to riders only.
+- Rounding down guarantees **riders together never pay more than the fuel cost**: the driver never profits. Tests must check this; never change it.
+- When a rider joins, everyone's share drops. A rider **never pays more than the share they were quoted when joining**, even if others cancel or don't show up.
+- At the end of a trip, riders who boarded owe their final share; riders who never boarded are no-shows and owe nothing.
+- **Subscription:** approved drivers get a free trial (`free_trial_days`), then pay `subscription_price_rwf` every `subscription_period_days` by MoMo. Only drivers inside a trial or a paid period can post rides.
+- Starting values (placeholders until tested with drivers): petrol 2,938 and diesel 2,927 RWF per litre (update when RURA revises prices), 8 L/100 km default, road factor 1.3, 90-day trial, then 5,000 RWF per 30 days.
+- Phone numbers are never shown to other users. Other users see first name, photo and rating only (use the `public_profiles` view).
 - Times are stored as `timestamptz`; display in Africa/Kigali time.
+- No paid rides before RURA approval: the Phase 4 beta is free.
+
+## Design (decided)
+
+KAB looks premium and calm: Apple-style typography, the midnight-and-gold palette, and the restraint of high-end ride apps. Apply these rules to every screen.
+
+**Colours** (define once in `app/lib/theme/`; never write colour values in screens):
+
+| Colour | Role | Use |
+|---|---|---|
+| Midnight `#0E1621` | primary | Dark screens, headers, main buttons, text on light surfaces |
+| Gold `#C9A45C` | accent | Logo, prices on dark backgrounds, button text on midnight, one highlight per screen |
+| Deep gold `#80652B` | accent text | Prices and links on ivory or white |
+| Ivory `#F7F3EA` | surface | Light screens; cards on midnight |
+| White `#FFFFFF` | raised card | Cards on ivory |
+| Warm grey `#6B6457` | muted text | Times, labels, secondary details on ivory |
+| Soft grey `#8E8A80` | muted text (dark) | Secondary text on midnight |
+| Night card `#1A2330` | surface (dark) | Inputs and chips on midnight |
+| Red `#C62828` | danger | SOS and serious errors only |
+| Plum `#7A3E6E` | women only | The women-only label only |
+
+- Gold is used sparingly: the logo, prices and one main action per screen. Never large gold areas or gold body text. Text on gold is always midnight.
+- Provide a light and a dark theme with the same roles. All text colours above meet WCAG AA contrast.
+
+**Typography**
+
+- iPhone: the system font (San Francisco), which Flutter uses automatically. Never bundle SF Pro or any Apple font file: its licence forbids use outside Apple platforms.
+- Android and web: **Inter** (SIL Open Font License), bundled in `app/assets/fonts/`.
+- Logo wordmark only: **Playfair Display** (SIL OFL), uppercase, letter spacing about 4.
+- Type scale (the only sizes): large title 32/700 (letter spacing −0.6), title 22/600 (−0.3), headline 17/600, body 15/400, caption 13/400, small 12/400; big prices 40/700 (−1).
+- Two or three weights only. Respect the phone's text-size setting; layouts must not break at large sizes.
+
+**Layout and behaviour**
+
+- One large title per screen ("Where to?", "Your rides"), with a small grey label above it when useful.
+- Generous spacing (multiples of 8; screen margins 16–20). Separate with space and soft cards (radius 14–16), not lines and borders.
+- One full-width main button per screen, at the bottom, within thumb reach (radius 14, height about 52).
+- The fuel share is the biggest number on ride screens. Always show the car model and the driver's rating.
+- Calm wording: "Reserve seat", "Your fuel share", "Pay Jean directly after the ride". No exclamation marks, ads, banners or flashing promotions.
+- One outline icon style, never mixed with filled icons.
+- Take principles from Apple and premium ride apps, never their exact screens, logos or brand assets.
+
+## Reusing open-source code
+
+We strengthen KAB with code from existing open-source projects, but only this way:
+
+1. **Check the licence first.** Only code with a licence file allowing reuse: MIT, BSD or Apache 2.0. Never code with no licence, "all rights reserved", "portfolio only", GPL or AGPL.
+2. **Keep the credit.** Add every project used to `THIRD_PARTY_NOTICES.md` (name, link, licence, copyright line, which KAB files use it) and keep copyright headers in copied files.
+3. **Adapt, don't paste.** Rewrite borrowed code to fit our structure (Riverpod, go_router, our theme). Money, bookings and permissions always go through our database functions.
+4. **Test before committing**, like any other code.
+
+| Source | Licence | Use it for | When |
+|---|---|---|---|
+| [MOTIS ridesharing-flutter](https://github.com/motis-project/ridesharing-flutter) | MIT | Ideas for ride search, ride details, chat, reviews screens | Phases 2–3 |
+| [GoRide](https://github.com/samarthpathak62-cmyk/GoRide) | MIT per its README (confirm a LICENSE file first) | Live driver location, trip-step screens | Phase 3 |
+| OSRM or Valhalla routing | BSD / MIT | Real road routes and distances, for more accurate fuel costs | After the beta |
+| [Uber H3](https://github.com/uber/h3) | Apache 2.0 | Grouping riders by area; spotting areas short of drivers | With many users |
 
 ## Rules for code
 

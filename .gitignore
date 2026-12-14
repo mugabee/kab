@@ -27,3 +27,6 @@ app/.packages
 *.iml
 .DS_Store
 Thumbs.db
+
+# Local working notes
+docs/HANDOFF.md
