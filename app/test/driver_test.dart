@@ -141,17 +141,20 @@ void main() {
   }
 
   /// The form is taller than the test screen: scroll until [key] is built and visible.
-  Future<void> scrollTo(WidgetTester tester, String key) =>
-      tester.scrollUntilVisible(
-        find.byKey(Key(key)),
-        200,
-        scrollable: find
-            .descendant(
-              of: find.byKey(const Key('apply-form')),
-              matching: find.byType(Scrollable),
-            )
-            .first,
-      );
+  Future<void> scrollTo(WidgetTester tester, String key) async {
+    final list = find
+        .descendant(
+          of: find.byKey(const Key('apply-form')),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    await tester.drag(list, const Offset(0, 10000)); // back to the top first
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.byKey(Key(key)), 200, scrollable: list);
+    // Bring it to the middle, so it isn't behind the button pinned at the bottom.
+    await Scrollable.ensureVisible(tester.element(find.byKey(Key(key))), alignment: 0.5);
+    await tester.pumpAndSettle();
+  }
 
   Future<void> tapSend(WidgetTester tester) async {
     await scrollTo(tester, 'send-application-button');
@@ -215,9 +218,15 @@ void main() {
     await scrollTo(tester, 'doc-registration');
     await tester.tap(find.byKey(const Key('doc-registration')));
     await tester.pumpAndSettle();
+    await scrollTo(tester, 'litres-field');
+    await tester.tap(find.text('Diesel'));
+    await tester.enterText(find.byKey(const Key('litres-field')), '7.5');
+    await tester.pumpAndSettle();
     await tapSend(tester);
 
     expect(driver.uploaded, DriverDocument.values);
+    expect(driver.lastSubmit!.fuel.type.name, 'diesel');
+    expect(driver.lastSubmit!.fuel.litresPer100km, 7.5);
     expect(driver.lastSubmit!.plate, 'RAB123C');
     expect(driver.lastSubmit!.passengerSeats, 5);
     expect(find.byKey(const Key('driver-card-pending')), findsOneWidget);

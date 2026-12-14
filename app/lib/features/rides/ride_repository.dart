@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../driver/fuel.dart';
+
 /// A point on the map (WGS84 latitude/longitude).
 class GeoPoint {
   const GeoPoint(this.lat, this.lng);
@@ -18,42 +20,65 @@ class GeoPoint {
   int get hashCode => Object.hash(lat, lng);
 }
 
-/// The server's answer to "what may this trip cost?" (see fare_quote() in the database).
-class FareQuote {
-  const FareQuote({
+/// The server's answer to "what will this trip's fuel cost, and each person's share?"
+/// (see fuel_quote() in the database). The app only shows these numbers.
+class FuelQuote {
+  const FuelQuote({
     required this.distanceM,
-    required this.suggested,
-    required this.min,
-    required this.max,
-    required this.fare,
-    required this.perSeat,
+    required this.fuel,
+    required this.pricePerLitre,
+    required this.fuelCost,
+    required this.driverShares,
+    required this.tooShort,
+    required this.shares,
   });
 
-  factory FareQuote.fromJson(Map<String, dynamic> json) => FareQuote(
+  factory FuelQuote.fromJson(Map<String, dynamic> json) => FuelQuote(
         distanceM: json['distance_m'] as int,
-        suggested: json['suggested'] as int,
-        min: json['min'] as int,
-        max: json['max'] as int,
-        fare: json['fare'] as int,
-        perSeat: [for (final p in json['per_seat'] as List) p as int],
+        fuel: FuelDetails.fromRow(json),
+        pricePerLitre: json['price_per_litre'] as int,
+        fuelCost: json['fuel_cost'] as int,
+        driverShares: json['driver_shares'] as bool,
+        tooShort: json['too_short'] as bool,
+        shares: [for (final p in json['shares'] as List) p as int],
       );
 
   final int distanceM;
-  final int suggested;
-  final int min; // lowest trip fare the driver may set
-  final int max; // highest trip fare the driver may set
-  final int fare; // the fare these per-seat prices are for
-  final List<int> perSeat; // price per seat with 1, 2, 3 and 4 riders
+  final FuelDetails fuel; // the car's fuel the cost was worked out with
+  final int pricePerLitre;
+  final int fuelCost; // the whole trip
+  final bool driverShares; // the driver counts as one of the people sharing
+  final bool tooShort; // pickup and destination are too close to post
+  final List<int> shares; // each person's share with 1, 2, 3 ... riders
+
+  /// Each person's share with [riders] riders (riders is at least 1).
+  int shareWith(int riders) => shares[(riders.clamp(1, shares.length)) - 1];
 }
 
 /// One of the driver's cars that can be used for a ride.
 class DriverCar {
-  const DriverCar({required this.id, required this.plate, required this.makeModel, required this.passengerSeats});
+  const DriverCar({
+    required this.id,
+    required this.plate,
+    required this.makeModel,
+    required this.passengerSeats,
+    this.fuel = const FuelDetails(),
+  });
 
   final String id;
   final String plate;
   final String makeModel;
   final int passengerSeats;
+  final FuelDetails fuel;
+
+  DriverCar withFuel(FuelDetails fuel) =>
+      DriverCar(id: id, plate: plate, makeModel: makeModel, passengerSeats: passengerSeats, fuel: fuel);
+
+  @override
+  bool operator ==(Object other) => other is DriverCar && other.id == id;
+
+  @override
+  int get hashCode => id.hashCode;
 }
 
 /// What the "Post a ride" screen needs before it can start.
@@ -74,7 +99,6 @@ class RideDraft {
     required this.dropoffLabel,
     required this.departureAt,
     required this.seats,
-    required this.tripFare,
   });
 
   final String carId;
@@ -84,7 +108,6 @@ class RideDraft {
   final String dropoffLabel;
   final DateTime departureAt; // UTC
   final int seats;
-  final int tripFare;
 }
 
 /// A ride that repeats every week on the chosen days (a row in ride_series).
@@ -100,7 +123,6 @@ class SeriesDraft {
     required this.hour,
     required this.minute,
     required this.seats,
-    required this.tripFare,
   });
 
   final String carId;
@@ -112,7 +134,6 @@ class SeriesDraft {
   final int hour; // Kigali time
   final int minute;
   final int seats;
-  final int tripFare;
 }
 
 /// One of the driver's upcoming rides, as shown on "Your rides".
@@ -124,7 +145,7 @@ class MyRide {
     required this.dropoffLabel,
     required this.seats,
     required this.carSeats,
-    required this.tripFare,
+    required this.fuelCost,
     this.seriesId,
   });
 
@@ -134,7 +155,7 @@ class MyRide {
   final String dropoffLabel;
   final int seats;
   final int carSeats; // the most seats this ride's car can offer
-  final int tripFare;
+  final int fuelCost; // the whole trip, set by the database
   final String? seriesId; // set when the ride comes from a repeating ride
 
   bool get repeats => seriesId != null;
@@ -172,13 +193,13 @@ class MyRides {
 }
 
 /// Why the database refused a ride, so the screen can say it clearly.
-enum PostRideProblem { fareOutOfRange, tooSoon, tooManySeats, notApproved, other }
+enum PostRideProblem { tooClose, tooSoon, tooManySeats, notApproved, other }
 
 PostRideProblem postRideProblem(Object error) {
   if (error is! PostgrestException) return PostRideProblem.other;
   final message = error.message;
   // Messages come from the database triggers (see the migrations).
-  if (message.contains('outside the allowed range')) return PostRideProblem.fareOutOfRange;
+  if (message.contains('too close')) return PostRideProblem.tooClose;
   if (message.contains('minutes from now') || message.contains('must be in the future')) return PostRideProblem.tooSoon;
   if (message.contains('passenger seats')) return PostRideProblem.tooManySeats;
   if (error.code == '42501') return PostRideProblem.notApproved; // row-level security
@@ -196,7 +217,7 @@ class RideRepository {
   Future<PostRideSetup> loadSetup() async {
     final cars = await _client
         .from('vehicles')
-        .select('id, plate, make_model, passenger_seats')
+        .select('id, plate, make_model, passenger_seats, fuel_type, litres_per_100km')
         .eq('driver_id', _userId)
         .eq('is_active', true)
         .order('created_at', ascending: false);
@@ -209,22 +230,27 @@ class RideRepository {
             plate: c['plate'] as String,
             makeModel: c['make_model'] as String,
             passengerSeats: c['passenger_seats'] as int,
+            fuel: FuelDetails.fromRow(c),
           ),
       ],
       minNoticeMinutes: settings['min_notice_minutes'] as int,
     );
   }
 
-  Future<FareQuote> quote(GeoPoint pickup, GeoPoint dropoff, {int? fare}) async {
-    final json = await _client.rpc('fare_quote', params: {
+  Future<FuelQuote> quote(GeoPoint pickup, GeoPoint dropoff, {required String carId}) async {
+    final json = await _client.rpc('fuel_quote', params: {
       'pickup_lng': pickup.lng,
       'pickup_lat': pickup.lat,
       'dropoff_lng': dropoff.lng,
       'dropoff_lat': dropoff.lat,
-      'trip_fare': fare,
+      'vehicle': carId,
     });
-    return FareQuote.fromJson(json as Map<String, dynamic>);
+    return FuelQuote.fromJson(json as Map<String, dynamic>);
   }
+
+  /// Saves the car's fuel type and fuel use. This doesn't send the driver back to review.
+  Future<void> updateCarFuel(String carId, FuelDetails fuel) =>
+      _client.from('vehicles').update(fuel.toRow()).eq('id', carId);
 
   Future<void> post(RideDraft ride) => _client.from('rides').insert({
         'driver_id': _userId,
@@ -235,7 +261,7 @@ class RideRepository {
         'dropoff_label': ride.dropoffLabel.trim(),
         'departure_at': ride.departureAt.toUtc().toIso8601String(),
         'seats_offered': ride.seats,
-        'trip_fare_rwf': ride.tripFare,
+        // No price: the database works out the fuel cost.
       });
 
   /// Saves a repeating ride and returns how many rides the database made from it.
@@ -252,7 +278,6 @@ class RideRepository {
           'departure_time': '${_two(series.hour)}:${_two(series.minute)}',
           'repeat_days': (series.days.toList()..sort()),
           'seats_offered': series.seats,
-          'trip_fare_rwf': series.tripFare,
         })
         .select('id')
         .single();
@@ -265,7 +290,7 @@ class RideRepository {
     final now = DateTime.now().toUtc().toIso8601String();
     final rides = await _client
         .from('rides')
-        .select('id, departure_at, pickup_label, dropoff_label, seats_offered, trip_fare_rwf, series_id, '
+        .select('id, departure_at, pickup_label, dropoff_label, seats_offered, fuel_cost_rwf, series_id, '
             'vehicles(passenger_seats)')
         .eq('driver_id', _userId)
         .eq('status', 'scheduled')
@@ -288,7 +313,7 @@ class RideRepository {
             dropoffLabel: r['dropoff_label'] as String,
             seats: r['seats_offered'] as int,
             carSeats: (r['vehicles'] as Map<String, dynamic>)['passenger_seats'] as int,
-            tripFare: r['trip_fare_rwf'] as int,
+            fuelCost: r['fuel_cost_rwf'] as int,
             seriesId: r['series_id'] as String?,
           ),
       ],

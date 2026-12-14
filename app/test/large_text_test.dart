@@ -73,7 +73,7 @@ void main() {
               dropoffLabel: 'Kigali Convention Centre',
               seats: 3,
               carSeats: 4,
-              tripFare: 12500,
+              fuelCost: 12500,
               seriesId: 's',
             ))
             ..mySeries.add(const MySeries(

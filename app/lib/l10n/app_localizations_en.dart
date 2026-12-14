@@ -370,21 +370,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noCar => 'Add your car in your driver application first.';
 
   @override
-  String get fareSection => 'Trip fare';
-
-  @override
-  String get fareAfterPlaces =>
-      'Choose the pickup and destination to see the fare.';
-
-  @override
-  String suggestedFare(String amount) {
-    return 'Suggested fare: $amount';
-  }
-
-  @override
-  String get perSeatTitle => 'Each rider pays';
-
-  @override
   String ridersCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -393,15 +378,6 @@ class AppLocalizationsEn extends AppLocalizations {
       one: 'With 1 rider',
     );
     return '$_temp0';
-  }
-
-  @override
-  String get perSeatExplain =>
-      'The price per seat goes down as more riders join, never up.';
-
-  @override
-  String fareOutOfRange(String min, String max) {
-    return 'The fare must be between $min and $max.';
   }
 
   @override
@@ -565,4 +541,75 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openSettings => 'Settings';
+
+  @override
+  String get fuelSection => 'Fuel sharing';
+
+  @override
+  String get fuelAfterPlaces =>
+      'Choose the pickup and destination to see the fuel cost.';
+
+  @override
+  String fuelTripLine(String cost, String km) {
+    return 'Trip fuel $cost · $km km';
+  }
+
+  @override
+  String fuelCarLine(String fuel, String litres) {
+    return '$fuel, $litres L per 100 km';
+  }
+
+  @override
+  String get changeFuel => 'Change';
+
+  @override
+  String fuelShareFull(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Each person\'s share with $count riders',
+      one: 'Each person\'s share with 1 rider',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get perSeatTitle => 'Each person pays';
+
+  @override
+  String get fuelExplainShared =>
+      'You and your riders share the fuel. Riders pay you their share directly after the ride. Shares are rounded down, so you never make a profit.';
+
+  @override
+  String get fuelExplainRiders =>
+      'Your riders share the fuel. They pay you their share directly after the ride. Shares are rounded down, so you never make a profit.';
+
+  @override
+  String get fuelType => 'Fuel';
+
+  @override
+  String get petrol => 'Petrol';
+
+  @override
+  String get diesel => 'Diesel';
+
+  @override
+  String get litresPer100km => 'Fuel use (litres per 100 km)';
+
+  @override
+  String get litresHint => 'Most small cars use 6 to 9 litres.';
+
+  @override
+  String get litresInvalid => 'Enter a number between 3 and 30.';
+
+  @override
+  String get carFuelTitle => 'Your car\'s fuel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String myRideFuel(String amount) {
+    return 'Fuel $amount';
+  }
 }

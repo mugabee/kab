@@ -34,15 +34,17 @@ select is((select count(*)::int from public.profiles where id in (select id from
           'a profile is created for every new user');
 
 -- 2. Pricing (as postgres) -----------------------------------------------------
-select is(public.price_per_seat(3000, 1), 3000, 'one rider pays the whole trip fare');
-select is(public.price_per_seat(3000, 2), 1500, 'two riders split the fare');
-select is(public.price_per_seat(3000, 4), 750,  'four riders split the fare');
-select is(public.price_per_seat(1000, 3), 500,  'seat price never goes below the minimum (500 RWF)');
-select is(public.price_per_seat(4000, 3), 1350, 'seat price is rounded UP to the next 50 RWF (1333 -> 1350)');
-select ok(public.price_per_seat(3000, 3) <= public.price_per_seat(3000, 2),
-          'more riders never means a higher seat price');
-select ok((select public.suggest_trip_fare(kicukiro, kacyiru) from pts) between 3000 and 4500,
-          'suggested fare Kicukiro -> Kacyiru is in a sensible range');
+select is(public.fuel_share(3000, 1), 1500, 'with one rider, the driver and the rider split the fuel cost');
+select is(public.fuel_share(3000, 2), 1000, 'with two riders, three people share');
+select is(public.fuel_share(3000, 3), 750,  'with three riders, four people share');
+select is(public.fuel_share(1000, 2), 300,  'a share is rounded DOWN to 50 RWF (333 -> 300)');
+update public.settings set split_mode = 'riders_only';
+select is(public.fuel_share(3000, 2), 1500, 'when admins set riders_only, only the riders share');
+update public.settings set split_mode = 'all_occupants';
+select ok(public.fuel_share(3000, 3) <= public.fuel_share(3000, 2),
+          'more riders never means a higher share');
+select ok((select (fuel_cost(kicukiro, kacyiru, null)).fuel_cost_rwf from pts) between 1200 and 2200,
+          'fuel cost Kicukiro -> Kacyiru is in a sensible range');
 
 -- 3. Profiles as Alice ---------------------------------------------------------
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a"}', true);
@@ -60,8 +62,8 @@ select is((select first_name from public.public_profiles where id = '00000000-00
           'Bob', 'a user cannot edit someone else''s profile');
 select throws_ok($$ select public.approve_driver('00000000-0000-0000-0000-00000000000b', true) $$,
                  '42501', null, 'a non-admin cannot approve drivers');
-update public.settings set base_fare_rwf = 1;
-select isnt((select base_fare_rwf from public.settings), 1, 'a non-admin cannot change settings');
+update public.settings set petrol_price_rwf = 1;
+select isnt((select petrol_price_rwf from public.settings), 1, 'a non-admin cannot change settings');
 reset role;
 
 -- 4. Bob applies as a driver ----------------------------------------------------
@@ -81,7 +83,7 @@ select throws_ok($$ insert into public.rides (driver_id, vehicle_id, pickup, pic
                                               departure_at, seats_offered, trip_fare_rwf)
                     select auth.uid(), (select id from public.vehicles where plate = 'RAD123A'),
                            kicukiro, 'Kicukiro', kacyiru, 'Kacyiru', now() + interval '1 day', 3,
-                           public.suggest_trip_fare(kicukiro, kacyiru) from pts $$,
+                           0 from pts $$,
                  '42501', null, 'a pending driver cannot post rides');
 reset role;
 
@@ -105,25 +107,25 @@ select lives_ok($$ insert into public.rides (driver_id, vehicle_id, pickup, pick
                                              departure_at, seats_offered, trip_fare_rwf)
                    select auth.uid(), (select id from public.vehicles where plate = 'RAD123A'),
                           kicukiro, 'Kicukiro', kacyiru, 'Kacyiru', now() + interval '1 day', 3,
-                          public.suggest_trip_fare(kicukiro, kacyiru) from pts $$,
-                'an approved driver can post a ride at the suggested fare');
+                          0 from pts $$,
+                'an approved driver can post a ride');
 select throws_ok($$ insert into public.rides (driver_id, vehicle_id, pickup, pickup_label, dropoff, dropoff_label,
                                               departure_at, seats_offered, trip_fare_rwf)
                     select auth.uid(), (select id from public.vehicles where plate = 'RAD123A'),
-                           kicukiro, 'Kicukiro', kacyiru, 'Kacyiru', now() + interval '1 day', 3,
-                           public.suggest_trip_fare(kicukiro, kacyiru) * 2 from pts $$,
-                 '23514', null, 'a fare far above the suggested fare is rejected');
+                           kicukiro, 'Kicukiro', kicukiro, 'Kicukiro', now() + interval '1 day', 3,
+                           999999 from pts $$,
+                 '23514', null, 'a ride shorter than 500 m is refused');
 select throws_ok($$ insert into public.rides (driver_id, vehicle_id, pickup, pickup_label, dropoff, dropoff_label,
                                               departure_at, seats_offered, trip_fare_rwf)
                     select auth.uid(), (select id from public.vehicles where plate = 'RAD123A'),
                            kicukiro, 'Kicukiro', kacyiru, 'Kacyiru', now() + interval '1 day', 6,
-                           public.suggest_trip_fare(kicukiro, kacyiru) from pts $$,
+                           0 from pts $$,
                  '23514', null, 'a ride cannot offer more seats than the car has');
 select throws_ok($$ insert into public.rides (driver_id, vehicle_id, pickup, pickup_label, dropoff, dropoff_label,
                                               departure_at, seats_offered, trip_fare_rwf)
                     select auth.uid(), (select id from public.vehicles where plate = 'RAD123A'),
                            kicukiro, 'Kicukiro', kacyiru, 'Kacyiru', now() - interval '1 hour', 3,
-                           public.suggest_trip_fare(kicukiro, kacyiru) from pts $$,
+                           0 from pts $$,
                  '23514', null, 'a ride cannot depart in the past');
 
 -- Repeating ride: every weekday at 07:30 Kigali time
@@ -131,7 +133,7 @@ select lives_ok($$ insert into public.ride_series (driver_id, vehicle_id, pickup
                                                    departure_time, repeat_days, seats_offered, trip_fare_rwf)
                    select auth.uid(), (select id from public.vehicles where plate = 'RAD123A'),
                           kicukiro, 'Kicukiro', kacyiru, 'Kacyiru', '07:30', '{1,2,3,4,5}', 3,
-                          public.suggest_trip_fare(kicukiro, kacyiru) from pts $$,
+                          0 from pts $$,
                 'a driver can create a weekday repeating ride');
 reset role;
 

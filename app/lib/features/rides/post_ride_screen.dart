@@ -6,6 +6,8 @@ import '../../l10n/app_localizations.dart';
 import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
+import '../driver/fuel.dart';
+import '../driver/fuel_fields.dart';
 import '../driver/plate.dart';
 import 'map_picker.dart';
 import 'money.dart';
@@ -31,11 +33,8 @@ final dateTimePickersProvider = Provider<({DatePick date, TimePick time})>((ref)
           ),
     ));
 
-/// Pickup and destination closer than this are refused (not a real trip).
-const _minTripMetres = 500;
-
-/// "Post a ride": where, when, car and seats, and the trip fare.
-/// All prices shown come from the server (fare_quote); the app only displays them.
+/// "Post a ride": where, when, car and seats, and the fuel sharing.
+/// All amounts shown come from the server (fuel_quote); the app only displays them.
 class PostRideScreen extends ConsumerWidget {
   const PostRideScreen({super.key});
 
@@ -85,8 +84,7 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
   late DriverCar _car = widget.setup.cars.first;
   late int _seats = _car.passengerSeats;
 
-  FareQuote? _quote; // from the server, for the fare it was asked about
-  int? _fare; // the fare the driver has chosen (follows the slider)
+  FuelQuote? _quote; // from the server, for the chosen places and car
   bool _quoteLoading = false;
   bool _quoteFailed = false;
   int _quoteRequest = 0; // ignore answers to older requests
@@ -102,9 +100,9 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
     super.dispose();
   }
 
-  // --- Fare --------------------------------------------------------------------------
+  // --- Fuel cost ---------------------------------------------------------------------
 
-  Future<void> _loadQuote({int? fare}) async {
+  Future<void> _loadQuote() async {
     final pickup = _pickup, dropoff = _dropoff;
     if (pickup == null || dropoff == null) return;
     final request = ++_quoteRequest;
@@ -113,11 +111,10 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
       _quoteFailed = false;
     });
     try {
-      final quote = await ref.read(rideRepositoryProvider).quote(pickup, dropoff, fare: fare);
+      final quote = await ref.read(rideRepositoryProvider).quote(pickup, dropoff, carId: _car.id);
       if (!mounted || request != _quoteRequest) return;
       setState(() {
         _quote = quote;
-        _fare = quote.fare; // the server keeps it inside the allowed range
         _quoteLoading = false;
       });
     } catch (_) {
@@ -154,7 +151,6 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
         _dropoff = point;
       }
       _quote = null; // a new trip needs a new quote
-      _fare = null;
     });
     await _loadQuote();
   }
@@ -200,7 +196,7 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
   }
 
   String? get _tooCloseError =>
-      _quote != null && _quote!.distanceM < _minTripMetres ? context.l10n.placesTooClose : null;
+      _quote != null && _quote!.tooShort ? context.l10n.placesTooClose : null;
 
   String? get _whenError {
     final l10n = context.l10n;
@@ -222,8 +218,7 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
       _placeError(_dropoff, _dropoffLabel) == null &&
       _tooCloseError == null &&
       _whenError == null &&
-      _quote != null &&
-      _fare != null;
+      _quote != null;
 
   Future<void> _post() async {
     FocusScope.of(context).unfocus();
@@ -249,7 +244,6 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
           hour: _time!.hour,
           minute: _time!.minute,
           seats: _seats,
-          tripFare: _fare!,
         ));
         done = l10n.seriesSaved(made);
       } else {
@@ -261,7 +255,6 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
           dropoffLabel: _dropoffLabel.text,
           departureAt: _departure!,
           seats: _seats,
-          tripFare: _fare!,
         ));
         done = l10n.ridePosted;
       }
@@ -271,17 +264,13 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
     } catch (error) {
       if (!mounted) return;
       setState(() => _postError = _explain(l10n, postRideProblem(error)));
-      // The fare limits may have changed (an admin edited the settings): ask again.
-      if (postRideProblem(error) == PostRideProblem.fareOutOfRange) await _loadQuote(fare: _fare);
     } finally {
       if (mounted) setState(() => _posting = false);
     }
   }
 
   String _explain(AppLocalizations l10n, PostRideProblem problem) => switch (problem) {
-        PostRideProblem.fareOutOfRange => _quote == null
-            ? l10n.errorCouldNotSave
-            : l10n.fareOutOfRange(formatRwf(_quote!.min), formatRwf(_quote!.max)),
+        PostRideProblem.tooClose => l10n.placesTooClose,
         PostRideProblem.tooSoon => l10n.departureTooSoon(widget.setup.minNoticeMinutes),
         PostRideProblem.tooManySeats => l10n.tooManySeats(_car.passengerSeats),
         PostRideProblem.notApproved => l10n.notApprovedDriver,
@@ -425,10 +414,14 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
               for (final car in widget.setup.cars)
                 DropdownMenuItem(value: car, child: Text('${formatPlate(car.plate)} · ${car.makeModel}')),
             ],
-            onChanged: (car) => setState(() {
-              _car = car!;
-              _seats = _seats.clamp(1, car.passengerSeats);
-            }),
+            onChanged: (car) {
+              setState(() {
+                _car = car!;
+                _seats = _seats.clamp(1, car.passengerSeats);
+                _quote = null; // another car uses another amount of fuel
+              });
+              _loadQuote();
+            },
           ),
         const SizedBox(height: 8),
         Row(
@@ -451,83 +444,159 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
           ],
         ),
 
-        section(l10n.fareSection),
-        _fareBlock(context),
+        section(l10n.fuelSection),
+        _fuelBlock(context),
       ],
     );
   }
 
-  Widget _fareBlock(BuildContext context) {
+  /// Lets the driver correct their car's fuel type and fuel use, then asks for a new quote.
+  Future<void> _changeFuel() async {
+    _closeKeyboard();
+    final fuel = await showModalBottomSheet<FuelDetails>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _FuelSheet(initial: _car.fuel),
+    );
+    if (fuel == null || fuel == _car.fuel || !mounted) return;
+    try {
+      await ref.read(rideRepositoryProvider).updateCarFuel(_car.id, fuel);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.errorCouldNotSave)));
+      }
+      return;
+    }
+    if (!mounted) return;
+    setState(() {
+      _car = _car.withFuel(fuel);
+      _quote = null;
+    });
+    await _loadQuote();
+  }
+
+  Widget _fuelBlock(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final quote = _quote;
+    final fuelName = switch (_car.fuel.type) { FuelType.petrol => l10n.petrol, FuelType.diesel => l10n.diesel };
+
+    final carLine = Row(
+      children: [
+        Expanded(
+          child: Text(
+            l10n.fuelCarLine(fuelName, FuelDetails.formatLitres(_car.fuel.litresPer100km)),
+            key: const Key('fuel-car-line'),
+            style: theme.textTheme.bodyMedium,
+          ),
+        ),
+        TextButton(key: const Key('change-fuel'), onPressed: _changeFuel, child: Text(l10n.changeFuel)),
+      ],
+    );
 
     if (_pickup == null || _dropoff == null) {
-      return Text(l10n.fareAfterPlaces, key: const Key('fare-waiting'), style: theme.textTheme.bodyMedium);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          carLine,
+          Text(l10n.fuelAfterPlaces, key: const Key('fuel-waiting'), style: theme.textTheme.bodyMedium),
+        ],
+      );
     }
     if (quote == null) {
       if (_quoteFailed) {
         return Row(
           children: [
             Expanded(child: Text(l10n.errorGeneric)),
-            TextButton(onPressed: () => _loadQuote(fare: _fare), child: Text(l10n.tryAgain)),
+            TextButton(onPressed: _loadQuote, child: Text(l10n.tryAgain)),
           ],
         );
       }
       return const Center(child: Padding(padding: EdgeInsets.all(8), child: CircularProgressIndicator()));
     }
 
-    final fare = _fare ?? quote.fare;
-    final steps = ((quote.max - quote.min) / 50).round();
-    final riders = _seats < 4 ? _seats : 4;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(formatRwf(fare), key: const Key('fare-value'), style: theme.textTheme.headlineSmall),
-        Text(l10n.suggestedFare(formatRwf(quote.suggested)), style: theme.textTheme.bodySmall),
-        if (quote.max > quote.min)
-          Slider(
-            key: const Key('fare-slider'),
-            min: quote.min.toDouble(),
-            max: quote.max.toDouble(),
-            divisions: steps > 0 ? steps : null,
-            value: fare.clamp(quote.min, quote.max).toDouble(),
-            label: formatRwf(fare),
-            onChanged: (v) => setState(() => _fare = v.round()),
-            // Ask the server for the per-seat prices of the new fare.
-            onChangeEnd: (v) => _loadQuote(fare: v.round()),
+    final km = (quote.distanceM / 1000).toStringAsFixed(1);
+    return Opacity(
+      opacity: _quoteLoading ? 0.4 : 1, // being recalculated
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // The fuel share is the biggest number on the screen (project guide).
+          Text(l10n.fuelShareFull(_seats), style: muted),
+          Text(
+            formatRwf(quote.shareWith(_seats)),
+            key: const Key('fuel-share'),
+            style: theme.textTheme.displaySmall?.copyWith(color: theme.colorScheme.secondary),
           ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          const SizedBox(height: 4),
+          Text(l10n.fuelTripLine(formatRwf(quote.fuelCost), km), key: const Key('fuel-cost'), style: theme.textTheme.bodyMedium),
+          carLine,
+          const SizedBox(height: 8),
+          Text(l10n.perSeatTitle, style: theme.textTheme.titleSmall),
+          const SizedBox(height: 4),
+          for (var n = 1; n <= _seats; n++)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              child: Row(
+                children: [
+                  Expanded(child: Text(l10n.ridersCount(n))),
+                  Text(formatRwf(quote.shareWith(n)), key: Key('share-$n'), style: theme.textTheme.bodyLarge),
+                ],
+              ),
+            ),
+          const SizedBox(height: 4),
+          Text(quote.driverShares ? l10n.fuelExplainShared : l10n.fuelExplainRiders, style: muted),
+        ],
+      ),
+    );
+  }
+}
+
+/// The bottom sheet for changing the car's fuel details.
+class _FuelSheet extends StatefulWidget {
+  const _FuelSheet({required this.initial});
+
+  final FuelDetails initial;
+
+  @override
+  State<_FuelSheet> createState() => _FuelSheetState();
+}
+
+class _FuelSheetState extends State<_FuelSheet> {
+  late FuelDetails? _fuel = widget.initial;
+  bool _tried = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Padding(
+      // Above the keyboard while typing the litres.
+      padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + MediaQuery.viewInsetsOf(context).bottom),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(formatRwf(quote.min), style: theme.textTheme.bodySmall),
-            Text(formatRwf(quote.max), style: theme.textTheme.bodySmall),
+            Text(l10n.carFuelTitle, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 16),
+            FuelFields(initial: widget.initial, showErrors: _tried, onChanged: (f) => setState(() => _fuel = f)),
+            const SizedBox(height: 24),
+            FilledButton(
+              key: const Key('save-fuel'),
+              onPressed: () {
+                if (_fuel == null) {
+                  setState(() => _tried = true);
+                  return;
+                }
+                Navigator.of(context).pop(_fuel);
+              },
+              child: Text(l10n.save),
+            ),
           ],
         ),
-        const SizedBox(height: 16),
-        Text(l10n.perSeatTitle, style: theme.textTheme.titleSmall),
-        const SizedBox(height: 4),
-        Opacity(
-          opacity: _quoteLoading || quote.fare != fare ? 0.4 : 1, // being recalculated
-          child: Column(
-            children: [
-              for (var n = 1; n <= riders; n++)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 2),
-                  child: Row(
-                    children: [
-                      Expanded(child: Text(l10n.ridersCount(n))),
-                      Text(formatRwf(quote.perSeat[n - 1]), key: Key('per-seat-$n'), style: theme.textTheme.bodyLarge),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(l10n.perSeatExplain, style: theme.textTheme.bodySmall),
-      ],
+      ),
     );
   }
 }

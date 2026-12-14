@@ -3,6 +3,8 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'fuel.dart';
+
 enum DriverStatus { pending, approved, rejected }
 
 /// The three document photos, and their file names in the user's own folder
@@ -22,6 +24,7 @@ class Vehicle {
     required this.makeModel,
     required this.colour,
     required this.passengerSeats,
+    this.fuel = const FuelDetails(),
     this.registrationDocPath,
   });
 
@@ -29,6 +32,7 @@ class Vehicle {
   final String makeModel;
   final String colour;
   final int passengerSeats;
+  final FuelDetails fuel;
   final String? registrationDocPath;
 }
 
@@ -65,6 +69,7 @@ class DriverApplicationForm {
     required this.makeModel,
     required this.colour,
     required this.passengerSeats,
+    this.fuel = const FuelDetails(),
     required this.documentPaths,
   });
 
@@ -73,6 +78,7 @@ class DriverApplicationForm {
   final String makeModel;
   final String colour;
   final int passengerSeats;
+  final FuelDetails fuel;
   final Map<DriverDocument, String> documentPaths;
 }
 
@@ -101,7 +107,7 @@ class DriverRepository {
     final car = await _client
         .from('vehicles')
         .select(
-          'plate, make_model, colour, passenger_seats, registration_doc_path',
+          'plate, make_model, colour, passenger_seats, registration_doc_path, fuel_type, litres_per_100km',
         )
         .eq('driver_id', _userId)
         .eq('is_active', true)
@@ -122,6 +128,7 @@ class DriverRepository {
               makeModel: car['make_model'] as String,
               colour: car['colour'] as String,
               passengerSeats: car['passenger_seats'] as int,
+              fuel: FuelDetails.fromRow(car),
               registrationDocPath: car['registration_doc_path'] as String?,
             ),
     );
@@ -157,6 +164,7 @@ class DriverRepository {
       'colour': form.colour.trim(),
       'passenger_seats': form.passengerSeats,
       'registration_doc_path': form.documentPaths[DriverDocument.registration],
+      ...form.fuel.toRow(),
     },
   );
 

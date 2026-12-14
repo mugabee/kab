@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../profile/my_profile.dart';
 import 'driver_repository.dart';
+import 'fuel.dart';
 
 /// The signed-in user's driver application (null if they never applied).
 /// Reloads when the user signs in or out.
@@ -29,6 +30,7 @@ class MyDriver extends AsyncNotifier<DriverApplication?> {
     required String makeModel,
     required String colour,
     required int passengerSeats,
+    FuelDetails fuel = const FuelDetails(),
     required Map<DriverDocument, Uint8List> newPhotos,
   }) async {
     final current = state.value;
@@ -50,6 +52,7 @@ class MyDriver extends AsyncNotifier<DriverApplication?> {
         makeModel: makeModel,
         colour: colour,
         passengerSeats: passengerSeats,
+        fuel: fuel,
         documentPaths: paths,
       ),
     );

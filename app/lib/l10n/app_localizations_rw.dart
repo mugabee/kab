@@ -370,21 +370,6 @@ class AppLocalizationsRw extends AppLocalizations {
   String get noCar => 'Banza wongere imodoka yawe mu busabe bwawe bwo gutwara.';
 
   @override
-  String get fareSection => 'Igiciro cy\'urugendo';
-
-  @override
-  String get fareAfterPlaces =>
-      'Hitamo aho uhagurukira n\'aho ujya kugira ngo ubone igiciro.';
-
-  @override
-  String suggestedFare(String amount) {
-    return 'Igiciro gisabwa: $amount';
-  }
-
-  @override
-  String get perSeatTitle => 'Buri mugenzi yishyura';
-
-  @override
   String ridersCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -393,15 +378,6 @@ class AppLocalizationsRw extends AppLocalizations {
       one: 'Umugenzi 1',
     );
     return '$_temp0';
-  }
-
-  @override
-  String get perSeatExplain =>
-      'Igiciro cy\'umwanya kigabanuka uko abagenzi biyongera, ntikizamuka.';
-
-  @override
-  String fareOutOfRange(String min, String max) {
-    return 'Igiciro kigomba kuba hagati ya $min na $max.';
   }
 
   @override
@@ -568,4 +544,75 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get openSettings => 'Igenamiterere';
+
+  @override
+  String get fuelSection => 'Gusangira lisansi';
+
+  @override
+  String get fuelAfterPlaces =>
+      'Hitamo aho uhagurukira n\'aho ujya kugira ngo ubone ikiguzi cya lisansi.';
+
+  @override
+  String fuelTripLine(String cost, String km) {
+    return 'Lisansi y\'urugendo $cost · km $km';
+  }
+
+  @override
+  String fuelCarLine(String fuel, String litres) {
+    return '$fuel, litiro $litres ku km 100';
+  }
+
+  @override
+  String get changeFuel => 'Hindura';
+
+  @override
+  String fuelShareFull(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Umugabane wa buri wese n\'abagenzi $count',
+      one: 'Umugabane wa buri wese n\'umugenzi 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get perSeatTitle => 'Buri wese yishyura';
+
+  @override
+  String get fuelExplainShared =>
+      'Wowe n\'abagenzi bawe musangira lisansi. Abagenzi bakwishyura umugabane wabo nyuma y\'urugendo. Imigabane ishyirwa hasi, ku buryo utigera wunguka.';
+
+  @override
+  String get fuelExplainRiders =>
+      'Abagenzi bawe basangira lisansi. Bakwishyura umugabane wabo nyuma y\'urugendo. Imigabane ishyirwa hasi, ku buryo utigera wunguka.';
+
+  @override
+  String get fuelType => 'Ubwoko bwa lisansi';
+
+  @override
+  String get petrol => 'Esansi';
+
+  @override
+  String get diesel => 'Mazutu';
+
+  @override
+  String get litresPer100km => 'Lisansi ikoreshwa (litiro ku km 100)';
+
+  @override
+  String get litresHint => 'Imodoka nyinshi nto zikoresha litiro 6 kugeza 9.';
+
+  @override
+  String get litresInvalid => 'Andika umubare uri hagati ya 3 na 30.';
+
+  @override
+  String get carFuelTitle => 'Lisansi y\'imodoka yawe';
+
+  @override
+  String get save => 'Bika';
+
+  @override
+  String myRideFuel(String amount) {
+    return 'Lisansi $amount';
+  }
 }

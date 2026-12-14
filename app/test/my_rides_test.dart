@@ -42,7 +42,7 @@ void main() {
         dropoffLabel: 'Kacyiru',
         seats: seats,
         carSeats: 4,
-        tripFare: 3000,
+        fuelCost: 3000,
         seriesId: seriesId,
       );
 
@@ -95,7 +95,7 @@ void main() {
     expect(find.byKey(const Key('post-ride-form')), findsOneWidget);
   });
 
-  testWidgets('upcoming rides are listed with seats, fare and their repeating ride', (tester) async {
+  testWidgets('upcoming rides are listed with seats, fuel cost and their repeating ride', (tester) async {
     rides.myRides.addAll([ride('a'), ride('b', seriesId: 'series-1', later: const Duration(days: 1))]);
     rides.mySeries.add(weekdays);
     await openMyRides(tester);
@@ -103,7 +103,7 @@ void main() {
     expect(find.byKey(const Key('ride-b')), findsOneWidget);
     expect(find.text('Kicukiro → Kacyiru'), findsNWidgets(2));
     expect(find.text('3 seats'), findsNWidgets(2));
-    expect(find.text('3,000 RWF'), findsNWidgets(2));
+    expect(find.text('Fuel 3,000 RWF'), findsNWidgets(2));
     expect(find.text('Every Mon–Fri'), findsOneWidget, reason: 'only ride b repeats');
     expect(find.text('Mon–Fri · 07:00'), findsOneWidget);
   });

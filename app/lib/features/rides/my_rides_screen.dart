@@ -127,7 +127,7 @@ class _RideCard extends ConsumerWidget {
                 children: [
                   Text(l10n.seatsCount(ride.seats)),
                   Text(
-                    formatRwf(ride.tripFare),
+                    l10n.myRideFuel(formatRwf(ride.fuelCost)),
                     style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.secondary, fontWeight: FontWeight.w600),
                   ),
                   if (series != null)

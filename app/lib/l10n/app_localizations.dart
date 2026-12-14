@@ -740,47 +740,11 @@ abstract class AppLocalizations {
   /// **'Add your car in your driver application first.'**
   String get noCar;
 
-  /// No description provided for @fareSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Trip fare'**
-  String get fareSection;
-
-  /// No description provided for @fareAfterPlaces.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose the pickup and destination to see the fare.'**
-  String get fareAfterPlaces;
-
-  /// No description provided for @suggestedFare.
-  ///
-  /// In en, this message translates to:
-  /// **'Suggested fare: {amount}'**
-  String suggestedFare(String amount);
-
-  /// No description provided for @perSeatTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Each rider pays'**
-  String get perSeatTitle;
-
   /// No description provided for @ridersCount.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{With 1 rider} other{With {count} riders}}'**
   String ridersCount(int count);
-
-  /// No description provided for @perSeatExplain.
-  ///
-  /// In en, this message translates to:
-  /// **'The price per seat goes down as more riders join, never up.'**
-  String get perSeatExplain;
-
-  /// No description provided for @fareOutOfRange.
-  ///
-  /// In en, this message translates to:
-  /// **'The fare must be between {min} and {max}.'**
-  String fareOutOfRange(String min, String max);
 
   /// No description provided for @tooManySeats.
   ///
@@ -1027,6 +991,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get openSettings;
+
+  /// No description provided for @fuelSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel sharing'**
+  String get fuelSection;
+
+  /// No description provided for @fuelAfterPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the pickup and destination to see the fuel cost.'**
+  String get fuelAfterPlaces;
+
+  /// No description provided for @fuelTripLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip fuel {cost} · {km} km'**
+  String fuelTripLine(String cost, String km);
+
+  /// No description provided for @fuelCarLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{fuel}, {litres} L per 100 km'**
+  String fuelCarLine(String fuel, String litres);
+
+  /// No description provided for @changeFuel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get changeFuel;
+
+  /// No description provided for @fuelShareFull.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Each person\'s share with 1 rider} other{Each person\'s share with {count} riders}}'**
+  String fuelShareFull(int count);
+
+  /// No description provided for @perSeatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Each person pays'**
+  String get perSeatTitle;
+
+  /// No description provided for @fuelExplainShared.
+  ///
+  /// In en, this message translates to:
+  /// **'You and your riders share the fuel. Riders pay you their share directly after the ride. Shares are rounded down, so you never make a profit.'**
+  String get fuelExplainShared;
+
+  /// No description provided for @fuelExplainRiders.
+  ///
+  /// In en, this message translates to:
+  /// **'Your riders share the fuel. They pay you their share directly after the ride. Shares are rounded down, so you never make a profit.'**
+  String get fuelExplainRiders;
+
+  /// No description provided for @fuelType.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel'**
+  String get fuelType;
+
+  /// No description provided for @petrol.
+  ///
+  /// In en, this message translates to:
+  /// **'Petrol'**
+  String get petrol;
+
+  /// No description provided for @diesel.
+  ///
+  /// In en, this message translates to:
+  /// **'Diesel'**
+  String get diesel;
+
+  /// No description provided for @litresPer100km.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel use (litres per 100 km)'**
+  String get litresPer100km;
+
+  /// No description provided for @litresHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Most small cars use 6 to 9 litres.'**
+  String get litresHint;
+
+  /// No description provided for @litresInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number between 3 and 30.'**
+  String get litresInvalid;
+
+  /// No description provided for @carFuelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your car\'s fuel'**
+  String get carFuelTitle;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @myRideFuel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel {amount}'**
+  String myRideFuel(String amount);
 }
 
 class _AppLocalizationsDelegate

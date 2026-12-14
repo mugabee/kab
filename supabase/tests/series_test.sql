@@ -26,7 +26,7 @@ grant select on pts to authenticated;
 grant select, insert on series_ids to authenticated;
 
 -- Saves a series for Sam and remembers its id under a name.
-create or replace function pg_temp.save(name text, leaves time, days smallint[], fare_pct int default 100,
+create or replace function pg_temp.save(name text, leaves time, days smallint[], plate text default 'RAE101E',
                                         active boolean default true)
 returns void language plpgsql as $$
 declare
@@ -34,9 +34,9 @@ declare
 begin
   insert into public.ride_series (driver_id, vehicle_id, pickup, pickup_label, dropoff, dropoff_label,
                                   departure_time, repeat_days, seats_offered, trip_fare_rwf, is_active)
-  select auth.uid(), (select id from public.vehicles where driver_id = auth.uid()),
+  select auth.uid(), (select id from public.vehicles where driver_id = auth.uid() and vehicles.plate = public.normalize_plate(save.plate)),
          a, 'Kicukiro', b, 'Kacyiru', leaves, days, 3,
-         public.suggest_trip_fare(a, b) * fare_pct / 100, active
+         0, active  -- the fare sent is ignored: the database sets the fuel cost
   from pts
   returning id into new_id;
   insert into series_ids values (name, new_id);
@@ -88,14 +88,17 @@ select generate_series_rides();
 select is((select count(*)::int from public.rides r join series_ids s on s.id = r.series_id), (select n from before),
           'running the nightly job again makes no duplicates');
 
--- A series whose fare is no longer allowed is skipped, the others still get their rides.
+-- A series whose car is no longer active is skipped, the others still get their rides.
+insert into public.vehicles (driver_id, plate, make_model, colour, passenger_seats)
+  values ('00000000-0000-0000-0000-0000000000e1', 'RAE 102 E', 'Toyota Vitz', 'Blue', 4);
+update public.drivers set status = 'approved' where user_id = '00000000-0000-0000-0000-0000000000e1';
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000e1","role":"authenticated"}', true);
 set local role authenticated;
-select pg_temp.save('dear', '18:00', '{1,2,3,4,5,6,7}', fare_pct => 115);
+select pg_temp.save('dear', '18:00', '{1,2,3,4,5,6,7}', plate => 'RAE 102 E');
 select pg_temp.save('fair', '19:00', '{1,2,3,4,5,6,7}');
 reset role;
 delete from public.rides where series_id in (select id from series_ids where name in ('dear', 'fair'));
-update public.settings set driver_fare_max_pct = 105;  -- the 115% fare is now too high
+update public.vehicles set is_active = false where plate = 'RAE102E';  -- its car is taken off the road
 select lives_ok('select generate_series_rides()', 'the nightly job does not stop when one series fails');
 select is((select count(*)::int from pg_temp.rides_of('dear')), 0, 'the series that fails its checks is skipped');
 select ok((select count(*)::int from pg_temp.rides_of('fair')) >= 7, 'the other series still gets its rides');

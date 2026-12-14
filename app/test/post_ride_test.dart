@@ -30,7 +30,7 @@ void main() {
   test('database messages are turned into clear problems', () {
     PostRideProblem p(String message, [String? code]) =>
         postRideProblem(PostgrestException(message: message, code: code ?? '23514'));
-    expect(p('Trip fare 9999 RWF is outside the allowed range (2478 to 3716 RWF)'), PostRideProblem.fareOutOfRange);
+    expect(p('Pickup and destination are too close (at least 500 m apart)'), PostRideProblem.tooClose);
     expect(p('Departure must be at least 30 minutes from now'), PostRideProblem.tooSoon);
     expect(p('This vehicle has only 4 passenger seats'), PostRideProblem.tooManySeats);
     expect(p('new row violates row-level security policy for table "rides"', '42501'), PostRideProblem.notApproved);
@@ -127,8 +127,9 @@ void main() {
     await tester.scrollUntilVisible(find.text('RAD 512 B · Toyota Corolla'), 200,
         scrollable: find.byType(Scrollable).first);
     expect(find.text('RAD 512 B · Toyota Corolla'), findsOneWidget);
-    await show(tester, 'fare-waiting');
-    expect(inForm('fare-waiting'), findsOneWidget, reason: 'no fare before both places are chosen');
+    await show(tester, 'fuel-waiting');
+    expect(inForm('fuel-waiting'), findsOneWidget, reason: 'no fuel cost before both places are chosen');
+    expect(find.text('Petrol, 8 L per 100 km'), findsOneWidget);
   });
 
   testWidgets('a place found by search fills an empty name, never a typed one', (tester) async {
@@ -156,33 +157,51 @@ void main() {
     expect(find.text('Choose the date and time of departure.'), findsOneWidget);
   });
 
-  testWidgets('the fare and per-seat prices come from the server', (tester) async {
+  testWidgets("the fuel cost and each person's share come from the server", (tester) async {
     await openPostRide(tester);
     await fillEverything(tester);
-    await show(tester, 'per-seat-4');
-    expect(rides.quotes, [null], reason: 'one quote, for the suggested fare');
-    expect(find.text('3,000 RWF'), findsWidgets);
-    expect(tester.widget<Text>(inForm('per-seat-1')).data, '3,000 RWF');
-    expect(tester.widget<Text>(inForm('per-seat-2')).data, '1,500 RWF');
-    expect(tester.widget<Text>(inForm('per-seat-3')).data, '1,000 RWF');
-    expect(tester.widget<Text>(inForm('per-seat-4')).data, '750 RWF');
-
-    // The slider stops at the allowed range (2,400 to 3,600 RWF).
-    final slider = tester.widget<Slider>(inForm('fare-slider'));
-    expect(slider.min, 2400);
-    expect(slider.max, 3600);
+    await show(tester, 'share-4');
+    expect(rides.quotes, ['car-1'], reason: 'one quote, for the driver\'s car');
+    // 3,000 RWF of fuel; the driver is one of the people sharing; rounded down to 50.
+    expect(tester.widget<Text>(inForm('share-1')).data, '1,500 RWF');
+    expect(tester.widget<Text>(inForm('share-2')).data, '1,000 RWF');
+    expect(tester.widget<Text>(inForm('share-3')).data, '750 RWF');
+    expect(tester.widget<Text>(inForm('share-4')).data, '600 RWF');
+    await show(tester, 'fuel-share');
+    expect(tester.widget<Text>(inForm('fuel-share')).data, '600 RWF', reason: 'the big number: a full car (4 riders)');
+    expect(tester.widget<Text>(inForm('fuel-share')).style?.fontSize, 40);
+    expect(tester.widget<Text>(inForm('fuel-cost')).data, 'Trip fuel 3,000 RWF · 4.0 km');
   });
 
-  testWidgets('moving the fare asks the server again for the seat prices', (tester) async {
+  testWidgets('fewer seats shows the share for a smaller full car', (tester) async {
     await openPostRide(tester);
     await fillEverything(tester);
-    await show(tester, 'fare-slider');
-    await tester.drag(inForm('fare-slider'), const Offset(2000, 0)); // all the way right
+    await tapKey(tester, 'ride-seats-minus'); // 4 -> 3 seats
+    await show(tester, 'fuel-share');
+    expect(tester.widget<Text>(inForm('fuel-share')).data, '750 RWF');
+    expect(inForm('share-4'), findsNothing);
+  });
+
+  testWidgets('the driver can correct the car\'s fuel, and a new quote is asked', (tester) async {
+    await openPostRide(tester);
+    await fillEverything(tester);
+    await tapKey(tester, 'change-fuel');
+    await tester.tap(find.text('Diesel'));
     await tester.pumpAndSettle();
-    expect(rides.quotes.last, 3600);
-    expect(tester.widget<Text>(inForm('fare-value')).data, '3,600 RWF');
-    await show(tester, 'per-seat-3');
-    expect(tester.widget<Text>(inForm('per-seat-3')).data, '1,200 RWF');
+    await tester.enterText(find.byKey(const Key('litres-field')), '40');
+    await tester.tap(find.byKey(const Key('save-fuel')));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter a number between 3 and 30.'), findsOneWidget);
+    expect(rides.fuelUpdates, isEmpty);
+
+    await tester.enterText(find.byKey(const Key('litres-field')), '6,5');
+    await tester.tap(find.byKey(const Key('save-fuel')));
+    await tester.pumpAndSettle();
+    expect(rides.fuelUpdates.single.fuel.type.name, 'diesel');
+    expect(rides.fuelUpdates.single.fuel.litresPer100km, 6.5);
+    expect(rides.quotes.length, 2, reason: 'asked again with the new fuel');
+    await show(tester, 'fuel-car-line');
+    expect(find.text('Diesel, 6.5 L per 100 km'), findsOneWidget);
   });
 
   testWidgets('a full ride is posted with the chosen details', (tester) async {
@@ -196,7 +215,6 @@ void main() {
     expect(ride.pickupLabel, 'Kicukiro centre');
     expect(ride.dropoff, _kacyiru);
     expect(ride.seats, 3);
-    expect(ride.tripFare, 3000);
     expect(ride.carId, 'car-1');
     expect(ride.departureAt, kigaliToUtc(pickedDate, 8, 0));
     expect(find.text('Ride posted'), findsOneWidget);
@@ -211,6 +229,7 @@ void main() {
     expect(tester.testTextInput.isVisible, isTrue);
     await tapKey(tester, 'date-button');
     expect(tester.testTextInput.isVisible, isFalse, reason: 'closing the date picker must not reopen the keyboard');
+    await show(tester, 'dropoff-label');
     await tester.enterText(inForm('dropoff-label'), 'Kacyiru');
     await tapKey(tester, 'time-button');
     expect(tester.testTextInput.isVisible, isFalse, reason: 'closing the time picker must not reopen the keyboard');
@@ -243,7 +262,6 @@ void main() {
     expect(series.days, {2, 3, 4, 5, 6});
     expect((series.hour, series.minute), (8, 0));
     expect(series.seats, 4);
-    expect(series.tripFare, 3000);
     expect(series.pickupLabel, 'Kicukiro centre');
     expect(find.text('Repeating ride saved. 5 rides added for the next 7 days.'), findsOneWidget);
   });
@@ -285,14 +303,14 @@ void main() {
     expect(find.text('Pickup and destination are too close together.'), findsOneWidget);
   });
 
-  testWidgets('when the database refuses the fare, the screen says the allowed range', (tester) async {
+  testWidgets('when the database says the places are too close, the screen says so', (tester) async {
     rides.postError = const PostgrestException(
-        message: 'Trip fare 3000 RWF is outside the allowed range (2400 to 3600 RWF)', code: '23514');
+        message: 'Pickup and destination are too close (at least 500 m apart)', code: '23514');
     await openPostRide(tester);
     await fillEverything(tester);
     await tapKey(tester, 'post-ride-button');
     await show(tester, 'post-error');
-    expect(find.text('The fare must be between 2,400 RWF and 3,600 RWF.'), findsOneWidget);
+    expect(find.text('Pickup and destination are too close together.'), findsWidgets);
   });
 
   testWidgets('when the database says the car has fewer seats, the screen says so', (tester) async {

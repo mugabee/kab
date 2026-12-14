@@ -8,6 +8,8 @@ import '../../theme/kab_screen.dart';
 import '../../l10n/language.dart';
 import '../profile/pick_photo.dart';
 import 'driver_repository.dart';
+import 'fuel.dart';
+import 'fuel_fields.dart';
 import 'my_driver.dart';
 import 'plate.dart';
 
@@ -38,6 +40,8 @@ class _BecomeDriverScreenState extends ConsumerState<BecomeDriverScreen> {
   );
   late final _colour = TextEditingController(text: _sent?.vehicle?.colour);
   late int _seats = _sent?.vehicle?.passengerSeats ?? 4;
+  late final FuelDetails _savedFuel = _sent?.vehicle?.fuel ?? const FuelDetails();
+  late FuelDetails? _fuel = _savedFuel; // null while the litres can't be read
 
   /// Photos picked in this form (not uploaded yet).
   final _newPhotos = <DriverDocument, Uint8List>{};
@@ -78,6 +82,7 @@ class _BecomeDriverScreenState extends ConsumerState<BecomeDriverScreen> {
       _plateError(l10n) == null &&
       _requiredError(_makeModel, l10n) == null &&
       _requiredError(_colour, l10n) == null &&
+      _fuel != null &&
       DriverDocument.values.every(_hasPhoto);
 
   Future<void> _pick(DriverDocument doc) async {
@@ -106,6 +111,7 @@ class _BecomeDriverScreenState extends ConsumerState<BecomeDriverScreen> {
             makeModel: _makeModel.text,
             colour: _colour.text,
             passengerSeats: _seats,
+            fuel: _fuel!,
             newPhotos: _newPhotos,
           );
       if (mounted) context.pop();
@@ -278,6 +284,13 @@ class _BecomeDriverScreenState extends ConsumerState<BecomeDriverScreen> {
               icon: const Icon(Icons.add),
             ),
           ],
+        ),
+        const SizedBox(height: 16),
+        FuelFields(
+          initial: _savedFuel,
+          showErrors: _showErrors,
+          enabled: !_sending,
+          onChanged: (fuel) => setState(() => _fuel = fuel),
         ),
         const SizedBox(height: 16),
         _DocumentTile(

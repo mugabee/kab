@@ -36,12 +36,12 @@ set local role authenticated;
 insert into public.rides (driver_id, vehicle_id, pickup, pickup_label, dropoff, dropoff_label,
                           departure_at, seats_offered, trip_fare_rwf)
 select auth.uid(), (select id from public.vehicles where driver_id = auth.uid()),
-       a, 'Kicukiro', b, 'Kacyiru', now() + interval '1 day', 3, public.suggest_trip_fare(a, b)
+       a, 'Kicukiro', b, 'Kacyiru', now() + interval '1 day', 3, 0
 from pts;
 insert into public.ride_series (driver_id, vehicle_id, pickup, pickup_label, dropoff, dropoff_label,
                                 departure_time, repeat_days, seats_offered, trip_fare_rwf)
 select auth.uid(), (select id from public.vehicles where driver_id = auth.uid()),
-       a, 'Kimironko', b, 'Town', '12:00', '{1,2,3,4,5,6,7}', 3, public.suggest_trip_fare(a, b)
+       a, 'Kimironko', b, 'Town', '12:00', '{1,2,3,4,5,6,7}', 3, 0
 from pts;
 
 reset role;

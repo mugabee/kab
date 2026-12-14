@@ -9,6 +9,7 @@ import 'package:kab/features/auth/auth_repository.dart';
 import 'package:kab/features/driver/driver_repository.dart';
 import 'package:kab/features/home/server_status.dart';
 import 'package:kab/features/profile/profile_repository.dart';
+import 'package:kab/features/driver/fuel.dart';
 import 'package:kab/features/rides/ride_repository.dart';
 import 'package:kab/l10n/language.dart';
 
@@ -142,43 +143,48 @@ class FakeAdminRepository implements AdminRepository {
   }
 }
 
-/// Rides kept in memory. The quote imitates the database: suggested fare from the
-/// distance, allowed range 80–120 %, seat price = fare ÷ riders rounded up to 50,
-/// at least 500. Tests can make post() fail with a database message.
+/// Rides kept in memory. The quote imitates the database: each person's share is the
+/// fuel cost ÷ (riders + the driver), rounded down to 50. Tests can make post() fail
+/// with a database message.
 class FakeRideRepository implements RideRepository {
-  FakeRideRepository({List<DriverCar>? cars, this.minNoticeMinutes = 30, this.suggested = 3000})
-      : cars = cars ?? const [DriverCar(id: 'car-1', plate: 'RAD512B', makeModel: 'Toyota Corolla', passengerSeats: 4)];
+  FakeRideRepository({List<DriverCar>? cars, this.minNoticeMinutes = 30, this.fuelCost = 3000})
+      : cars = List.of(cars ?? const [DriverCar(id: 'car-1', plate: 'RAD512B', makeModel: 'Toyota Corolla', passengerSeats: 4)]);
 
   final List<DriverCar> cars;
   final int minNoticeMinutes;
-  int suggested;
+  int fuelCost;
   int distanceM = 4000;
   final posted = <RideDraft>[];
   final postedSeries = <SeriesDraft>[];
-  final quotes = <int?>[]; // the fare asked about in each quote
+  final quotes = <String>[]; // the car asked about in each quote
+  final fuelUpdates = <({String carId, FuelDetails fuel})>[];
   PostgrestException? postError;
 
-  static int _seat(int fare, int riders) {
-    final split = ((fare / riders) / 50).ceil() * 50;
-    return split < 500 ? 500 : split;
-  }
+  static int share(int cost, int riders) => (cost / (riders + 1) / 50).floor() * 50;
 
   @override
   Future<PostRideSetup> loadSetup() async => PostRideSetup(cars: cars, minNoticeMinutes: minNoticeMinutes);
 
   @override
-  Future<FareQuote> quote(GeoPoint pickup, GeoPoint dropoff, {int? fare}) async {
-    quotes.add(fare);
-    final min = (suggested * 0.8).ceil(), max = (suggested * 1.2).floor();
-    final f = (fare ?? suggested).clamp(min, max);
-    return FareQuote(
+  Future<FuelQuote> quote(GeoPoint pickup, GeoPoint dropoff, {required String carId}) async {
+    quotes.add(carId);
+    final car = cars.firstWhere((c) => c.id == carId);
+    return FuelQuote(
       distanceM: distanceM,
-      suggested: suggested,
-      min: min,
-      max: max,
-      fare: f,
-      perSeat: [for (var n = 1; n <= 4; n++) _seat(f, n)],
+      fuel: car.fuel,
+      pricePerLitre: 2938,
+      fuelCost: fuelCost,
+      driverShares: true,
+      tooShort: distanceM < 500,
+      shares: [for (var n = 1; n <= car.passengerSeats; n++) share(fuelCost, n)],
     );
+  }
+
+  @override
+  Future<void> updateCarFuel(String carId, FuelDetails fuel) async {
+    fuelUpdates.add((carId: carId, fuel: fuel));
+    final i = cars.indexWhere((c) => c.id == carId);
+    cars[i] = cars[i].withFuel(fuel);
   }
 
   @override
@@ -219,7 +225,7 @@ class FakeRideRepository implements RideRepository {
       dropoffLabel: r.dropoffLabel,
       seats: seats,
       carSeats: r.carSeats,
-      tripFare: r.tripFare,
+      fuelCost: r.fuelCost,
       seriesId: r.seriesId,
     );
   }
