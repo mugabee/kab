@@ -68,12 +68,20 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
   PlaceHit? _found; // the last place picked from the search
   bool _locating = false;
   bool _showMyLocation = false; // the blue dot, once the phone allowed location
+  // True while the map slides or is dragged. The pin's point is only final when the
+  // map stops, so "Use this place" waits for that (otherwise a quick tap would save
+  // a point halfway along the way to a searched place).
+  bool _moving = false;
 
   GeoPoint get _centrePoint => GeoPoint(_centre.latitude, _centre.longitude);
 
   Future<void> _moveTo(GeoPoint point, {double zoom = 17}) async {
     _centre = LatLng(point.lat, point.lng);
-    await _map?.animateCamera(CameraUpdate.newLatLngZoom(_centre, zoom));
+    final map = _map;
+    if (map == null) return;
+    // Mark the move now: the map reports its own start a moment later.
+    setState(() => _moving = true);
+    await map.animateCamera(CameraUpdate.newLatLngZoom(_centre, zoom));
   }
 
   Future<void> _useMyLocation() async {
@@ -114,6 +122,7 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
     return Scaffold(
       appBar: AppBar(title: Text(widget.title)),
       body: Stack(
@@ -121,7 +130,9 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
           GoogleMap(
             initialCameraPosition: CameraPosition(target: _centre, zoom: 15),
             onMapCreated: (controller) => _map = controller,
+            onCameraMoveStarted: () => setState(() => _moving = true),
             onCameraMove: (position) => _centre = position.target,
+            onCameraIdle: () => setState(() => _moving = false),
             myLocationEnabled: _showMyLocation,
             myLocationButtonEnabled: false,
             mapToolbarEnabled: false,
@@ -148,6 +159,9 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
               },
             ),
           ),
+          // Hidden while the keyboard is open: the driver is searching, and the
+          // list of places found needs the room.
+          if (!keyboardOpen)
           Positioned(
             left: 20,
             right: 20,
@@ -172,7 +186,7 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
                     width: double.infinity,
                     child: FilledButton(
                       key: const Key('use-this-place'),
-                      onPressed: _choose,
+                      onPressed: _moving ? null : _choose,
                       child: Text(l10n.useThisPlace),
                     ),
                   ),

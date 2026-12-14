@@ -49,6 +49,13 @@ void main() {
     ));
   }
 
+  testWidgets('the phone does not "correct" place names', (tester) async {
+    await show(tester);
+    final field = tester.widget<TextField>(find.byKey(const Key('place-search')));
+    expect(field.autocorrect, isFalse);
+    expect(field.enableSuggestions, isFalse);
+  });
+
   testWidgets('searches once, after typing stops, from 3 letters', (tester) async {
     await show(tester);
     await tester.enterText(find.byKey(const Key('place-search')), 'Ki');

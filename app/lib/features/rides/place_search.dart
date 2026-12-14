@@ -137,6 +137,10 @@ class _PlaceSearchBoxState extends ConsumerState<PlaceSearchBox> {
             controller: _text,
             onChanged: _changed,
             textInputAction: TextInputAction.search,
+            // Place names (often Kinyarwanda) must not be "corrected" by the phone.
+            autocorrect: false,
+            enableSuggestions: false,
+            textCapitalization: TextCapitalization.words,
             onSubmitted: (value) {
               if (value.trim().length >= 2) {
                 _wait?.cancel();
