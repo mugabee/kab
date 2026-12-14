@@ -6,6 +6,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/language.dart';
+import '../../theme/map_style.dart';
 import 'my_location.dart';
 import 'place_search.dart';
 import 'ride_repository.dart';
@@ -134,6 +135,7 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
             onCameraMove: (position) => _centre = position.target,
             onCameraIdle: () => setState(() => _moving = false),
             myLocationEnabled: _showMyLocation,
+            style: kabMapStyle(theme.brightness), // midnight map in the dark theme
             myLocationButtonEnabled: false,
             mapToolbarEnabled: false,
             zoomControlsEnabled: false,

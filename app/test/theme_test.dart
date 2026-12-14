@@ -1,8 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:kab/theme/kab_colors.dart';
 import 'package:kab/theme/kab_theme.dart';
+import 'package:kab/theme/map_style.dart';
 
 /// WCAG contrast ratio between two colours (1 to 21).
 double contrast(Color a, Color b) {
@@ -72,5 +75,18 @@ void main() {
     for (final style in styles) {
       expect([40.0, 32.0, 22.0, 17.0, 15.0, 13.0, 12.0], contains(style!.fontSize));
     }
+  });
+
+  test('the map is midnight in the dark theme and normal in the light theme', () {
+    expect(kabMapStyle(Brightness.light), isNull);
+    final rules = (jsonDecode(kabMapStyle(Brightness.dark)!) as List).cast<Map<String, dynamic>>();
+    final land = rules.firstWhere((r) => r['featureType'] == null && r['elementType'] == 'geometry');
+    expect(land['stylers'], [
+      {'color': '#0e1621'}, // midnight
+    ]);
+    final roads = rules.firstWhere((r) => r['featureType'] == 'road' && r['elementType'] == 'geometry');
+    expect(roads['stylers'], [
+      {'color': '#1a2330'}, // night card
+    ]);
   });
 }
