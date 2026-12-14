@@ -124,6 +124,8 @@ void main() {
 
   testWidgets('an approved driver opens "Post a ride" from Home', (tester) async {
     await openPostRide(tester);
+    await tester.scrollUntilVisible(find.text('RAD 512 B · Toyota Corolla'), 200,
+        scrollable: find.byType(Scrollable).first);
     expect(find.text('RAD 512 B · Toyota Corolla'), findsOneWidget);
     await show(tester, 'fare-waiting');
     expect(inForm('fare-waiting'), findsOneWidget, reason: 'no fare before both places are chosen');

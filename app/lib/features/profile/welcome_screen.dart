@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../theme/kab_screen.dart';
 import '../../l10n/language.dart';
 import 'avatar.dart';
 import 'my_profile.dart';
@@ -64,63 +65,52 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
-    return Scaffold(
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(24),
-          children: [
-            const SizedBox(height: 32),
-            Text(l10n.welcomeTitle, style: theme.textTheme.headlineMedium),
-            const SizedBox(height: 8),
-            Text(l10n.welcomeSubtitle),
-            const SizedBox(height: 32),
-            Center(
-              child: GestureDetector(
-                onTap: _saving ? null : _choosePhoto,
-                child: Avatar(bytes: _photo, name: _nameController.text, radius: 56),
-              ),
-            ),
-            Center(
-              child: TextButton.icon(
-                key: const Key('choose-photo-button'),
-                onPressed: _saving ? null : _choosePhoto,
-                icon: const Icon(Icons.photo_camera),
-                label: Text(_photo == null ? l10n.addPhotoOptional : l10n.changePhoto),
-              ),
-            ),
-            const SizedBox(height: 24),
-            TextField(
-              key: const Key('first-name-field'),
-              controller: _nameController,
-              textCapitalization: TextCapitalization.words,
-              textInputAction: TextInputAction.done,
-              maxLength: 50,
-              decoration: InputDecoration(
-                labelText: l10n.firstName,
-                border: const OutlineInputBorder(),
-                errorText: _nameError,
-              ),
-              onChanged: (_) => setState(() => _nameError = null),
-              onSubmitted: (_) => _continue(),
-            ),
-            if (_error != null) ...[
-              const SizedBox(height: 8),
-              Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
-            ],
-            const SizedBox(height: 16),
-            FilledButton(
-              key: const Key('welcome-continue-button'),
-              onPressed: _saving ? null : _continue,
-              child: _saving
-                  ? const SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Text(l10n.continueButton),
-            ),
-          ],
-        ),
+    return KabScreen(
+      title: l10n.welcomeTitle,
+      mainButton: FilledButton(
+        key: const Key('welcome-continue-button'),
+        onPressed: _saving ? null : _continue,
+        child: _saving
+            ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
+            : Text(l10n.continueButton),
       ),
+      children: [
+        Text(l10n.welcomeSubtitle),
+        const SizedBox(height: 32),
+        Center(
+          child: GestureDetector(
+            onTap: _saving ? null : _choosePhoto,
+            child: Avatar(bytes: _photo, name: _nameController.text, radius: 56),
+          ),
+        ),
+        Center(
+          child: TextButton.icon(
+            key: const Key('choose-photo-button'),
+            onPressed: _saving ? null : _choosePhoto,
+            icon: const Icon(Icons.photo_camera_outlined),
+            label: Text(_photo == null ? l10n.addPhotoOptional : l10n.changePhoto),
+          ),
+        ),
+        const SizedBox(height: 24),
+        TextField(
+          key: const Key('first-name-field'),
+          controller: _nameController,
+          textCapitalization: TextCapitalization.words,
+          textInputAction: TextInputAction.done,
+          maxLength: 50,
+          decoration: InputDecoration(
+            labelText: l10n.firstName,
+            border: const OutlineInputBorder(),
+            errorText: _nameError,
+          ),
+          onChanged: (_) => setState(() => _nameError = null),
+          onSubmitted: (_) => _continue(),
+        ),
+        if (_error != null) ...[
+          const SizedBox(height: 8),
+          Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
+        ],
+      ],
     );
   }
 }

@@ -68,6 +68,8 @@ void main() {
     // Signing out (from the profile screen) goes back to the phone screen.
     await tester.tap(find.byKey(const Key('profile-button')));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.byKey(const Key('sign-out-button')), 200,
+        scrollable: find.byType(Scrollable).first);
     await tester.tap(find.byKey(const Key('sign-out-button')));
     await tester.pumpAndSettle();
     expect(find.text('Enter your phone number'), findsOneWidget);

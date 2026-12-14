@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../theme/kab_screen.dart';
 import '../../l10n/language.dart';
 import 'auth_repository.dart';
 import 'phone_number.dart';
@@ -94,73 +95,60 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
-    return Scaffold(
-      appBar: AppBar(),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(24),
-          children: [
-            Text(l10n.codeTitle, style: theme.textTheme.headlineSmall),
-            const SizedBox(height: 8),
-            Text(
-              l10n.codeSentTo(formatRwandanPhone(widget.phone)),
-              style: theme.textTheme.bodyMedium,
-            ),
-            const SizedBox(height: 24),
-            TextField(
-              key: const Key('code-field'),
-              controller: _controller,
-              keyboardType: TextInputType.number,
-              autofocus: true,
-              autofillHints: const [AutofillHints.oneTimeCode],
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                LengthLimitingTextInputFormatter(6),
-              ],
-              textAlign: TextAlign.center,
-              style: theme.textTheme.headlineMedium?.copyWith(letterSpacing: 12),
-              decoration: const InputDecoration(
-                hintText: '------',
-                border: OutlineInputBorder(),
-              ),
-              onChanged: (value) {
-                setState(() => _error = null);
-                if (value.length == 6) _verify(); // check as soon as 6 digits are in
-              },
-            ),
-            if (_error != null) ...[
-              const SizedBox(height: 16),
-              Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
-            ],
-            if (_info != null) ...[
-              const SizedBox(height: 16),
-              Text(_info!),
-            ],
-            const SizedBox(height: 24),
-            FilledButton(
-              key: const Key('verify-button'),
-              onPressed: _controller.text.length == 6 && !_busy ? _verify : null,
-              child: _busy
-                  ? const SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Text(l10n.continueButton),
-            ),
-            const SizedBox(height: 8),
-            TextButton(
-              onPressed: _secondsLeft <= 0 && !_busy ? _resend : null,
-              child: Text(
-                _secondsLeft > 0 ? l10n.resendIn(_secondsLeft) : l10n.resendCode,
-              ),
-            ),
-            TextButton(
-              onPressed: _busy ? null : () => context.pop(),
-              child: Text(l10n.changePhone),
-            ),
-          ],
-        ),
+    return KabScreen(
+      title: l10n.codeTitle,
+      mainButton: FilledButton(
+        key: const Key('verify-button'),
+        onPressed: _controller.text.length == 6 && !_busy ? _verify : null,
+        child: _busy
+            ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
+            : Text(l10n.continueButton),
       ),
+      children: [
+        Text(l10n.codeSentTo(formatRwandanPhone(widget.phone)), style: theme.textTheme.bodyMedium),
+        const SizedBox(height: 24),
+        TextField(
+          key: const Key('code-field'),
+          controller: _controller,
+          keyboardType: TextInputType.number,
+          autofocus: true,
+          autofillHints: const [AutofillHints.oneTimeCode],
+          inputFormatters: [
+            FilteringTextInputFormatter.digitsOnly,
+            LengthLimitingTextInputFormatter(6),
+          ],
+          textAlign: TextAlign.center,
+          style: theme.textTheme.headlineMedium?.copyWith(letterSpacing: 12),
+          decoration: const InputDecoration(hintText: '------', border: OutlineInputBorder()),
+          onChanged: (value) {
+            setState(() => _error = null);
+            if (value.length == 6) _verify(); // check as soon as 6 digits are in
+          },
+        ),
+        if (_error != null) ...[
+          const SizedBox(height: 16),
+          Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
+        ],
+        if (_info != null) ...[
+          const SizedBox(height: 16),
+          Text(_info!),
+        ],
+        const SizedBox(height: 16),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton(
+            onPressed: _secondsLeft <= 0 && !_busy ? _resend : null,
+            child: Text(_secondsLeft > 0 ? l10n.resendIn(_secondsLeft) : l10n.resendCode),
+          ),
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton(
+            onPressed: _busy ? null : () => context.pop(),
+            child: Text(l10n.changePhone),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
+import '../../theme/kab_screen.dart';
 import '../driver/plate.dart';
 import 'map_picker.dart';
 import 'money.dart';
@@ -42,24 +43,22 @@ class PostRideScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final setup = ref.watch(postRideSetupProvider);
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.postRide)),
-      body: setup.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(l10n.errorGeneric),
-              const SizedBox(height: 12),
-              OutlinedButton(onPressed: () => ref.invalidate(postRideSetupProvider), child: Text(l10n.tryAgain)),
-            ],
+    return setup.when(
+      loading: () => KabScreen(title: l10n.postRide, children: const [Center(child: CircularProgressIndicator())]),
+      error: (_, _) => KabScreen(
+        title: l10n.postRide,
+        children: [
+          Text(l10n.errorGeneric),
+          const SizedBox(height: 12),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton(onPressed: () => ref.invalidate(postRideSetupProvider), child: Text(l10n.tryAgain)),
           ),
-        ),
-        data: (setup) => setup.cars.isEmpty
-            ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l10n.noCar)))
-            : _PostRideForm(setup: setup),
+        ],
       ),
+      data: (setup) => setup.cars.isEmpty
+          ? KabScreen(title: l10n.postRide, children: [Text(l10n.noCar)])
+          : _PostRideForm(setup: setup),
     );
   }
 }
@@ -302,134 +301,13 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
           child: Text(title, style: theme.textTheme.titleMedium),
         );
 
-    return SafeArea(
-      child: ListView(
-        key: const Key('post-ride-form'),
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+    return KabScreen(
+      scrollKey: const Key('post-ride-form'),
+      title: l10n.postRide,
+      // The error lines sit right above the button, where the driver is looking.
+      mainButton: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          section(l10n.whereSection),
-          _PlaceInput(
-            keyName: 'pickup',
-            title: l10n.pickupPlace,
-            chosen: _pickup != null,
-            label: _pickupLabel,
-            error: show ? _placeError(_pickup, _pickupLabel) : null,
-            onPick: () => _pickPlace(pickup: true),
-            onChanged: () => setState(() {}),
-          ),
-          const SizedBox(height: 16),
-          _PlaceInput(
-            keyName: 'dropoff',
-            title: l10n.destinationPlace,
-            chosen: _dropoff != null,
-            label: _dropoffLabel,
-            error: show ? _placeError(_dropoff, _dropoffLabel) : null,
-            onPick: () => _pickPlace(pickup: false),
-            onChanged: () => setState(() {}),
-          ),
-          if (_tooCloseError != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(_tooCloseError!, key: const Key('too-close'), style: TextStyle(color: theme.colorScheme.error)),
-            ),
-
-          section(l10n.whenSection),
-          SegmentedButton<bool>(
-            key: const Key('repeat-choice'),
-            segments: [
-              ButtonSegment(value: false, label: Text(l10n.repeatOnce)),
-              ButtonSegment(value: true, label: Text(l10n.repeatWeekly)),
-            ],
-            selected: {_repeat},
-            onSelectionChanged: (choice) => setState(() => _repeat = choice.first),
-          ),
-          const SizedBox(height: 12),
-          if (_repeat) ...[
-            _WeekdayChips(days: _days, onChanged: (days) => setState(() => _days = days)),
-            const SizedBox(height: 8),
-          ],
-          Row(
-            children: [
-              if (!_repeat) ...[
-                Expanded(
-                  child: OutlinedButton.icon(
-                    key: const Key('date-button'),
-                    onPressed: _pickDate,
-                    icon: const Icon(Icons.calendar_today, size: 18),
-                    label: Text(_date == null
-                        ? l10n.chooseDate
-                        : formatKigaliDate(kigaliToUtc(_date!, 12, 0))),
-                  ),
-                ),
-                const SizedBox(width: 12),
-              ],
-              Expanded(
-                child: OutlinedButton.icon(
-                  key: const Key('time-button'),
-                  onPressed: _pickTime,
-                  icon: const Icon(Icons.schedule, size: 18),
-                  label: Text(_time == null
-                      ? l10n.chooseTime
-                      : '${_time!.hour.toString().padLeft(2, '0')}:${_time!.minute.toString().padLeft(2, '0')}'),
-                ),
-              ),
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Text(
-              show && _whenError != null
-                  ? _whenError!
-                  : _repeat
-                      ? l10n.repeatNote
-                      : l10n.kigaliTimeNote(widget.setup.minNoticeMinutes),
-              key: const Key('when-note'),
-              style: theme.textTheme.bodySmall?.copyWith(color: show && _whenError != null ? theme.colorScheme.error : null),
-            ),
-          ),
-
-          section(l10n.carAndSeats),
-          if (widget.setup.cars.length == 1)
-            Text('${formatPlate(_car.plate)} · ${_car.makeModel}', style: theme.textTheme.bodyLarge)
-          else
-            DropdownButton<DriverCar>(
-              key: const Key('car-dropdown'),
-              isExpanded: true,
-              value: _car,
-              items: [
-                for (final car in widget.setup.cars)
-                  DropdownMenuItem(value: car, child: Text('${formatPlate(car.plate)} · ${car.makeModel}')),
-              ],
-              onChanged: (car) => setState(() {
-                _car = car!;
-                _seats = _seats.clamp(1, car.passengerSeats);
-              }),
-            ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(child: Text(l10n.seatsOffered)),
-              IconButton.outlined(
-                key: const Key('ride-seats-minus'),
-                onPressed: _seats > 1 ? () => setState(() => _seats--) : null,
-                icon: const Icon(Icons.remove),
-              ),
-              SizedBox(
-                width: 40,
-                child: Text('$_seats', key: const Key('ride-seats-value'), textAlign: TextAlign.center, style: theme.textTheme.titleLarge),
-              ),
-              IconButton.outlined(
-                key: const Key('ride-seats-plus'),
-                onPressed: _seats < _car.passengerSeats ? () => setState(() => _seats++) : null,
-                icon: const Icon(Icons.add),
-              ),
-            ],
-          ),
-
-          section(l10n.fareSection),
-          _fareBlock(context),
-
-          const SizedBox(height: 32),
           if (_triedToPost && !_formOk && _postError == null)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -449,6 +327,133 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
           ),
         ],
       ),
+      children: [
+        // The first heading sits right under the title, so no extra space above it.
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text(l10n.whereSection, style: theme.textTheme.titleMedium),
+        ),
+        _PlaceInput(
+          keyName: 'pickup',
+          title: l10n.pickupPlace,
+          chosen: _pickup != null,
+          label: _pickupLabel,
+          error: show ? _placeError(_pickup, _pickupLabel) : null,
+          onPick: () => _pickPlace(pickup: true),
+          onChanged: () => setState(() {}),
+        ),
+        const SizedBox(height: 16),
+        _PlaceInput(
+          keyName: 'dropoff',
+          title: l10n.destinationPlace,
+          chosen: _dropoff != null,
+          label: _dropoffLabel,
+          error: show ? _placeError(_dropoff, _dropoffLabel) : null,
+          onPick: () => _pickPlace(pickup: false),
+          onChanged: () => setState(() {}),
+        ),
+        if (_tooCloseError != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(_tooCloseError!, key: const Key('too-close'), style: TextStyle(color: theme.colorScheme.error)),
+          ),
+
+        section(l10n.whenSection),
+        SegmentedButton<bool>(
+          key: const Key('repeat-choice'),
+          segments: [
+            ButtonSegment(value: false, label: Text(l10n.repeatOnce)),
+            ButtonSegment(value: true, label: Text(l10n.repeatWeekly)),
+          ],
+          selected: {_repeat},
+          onSelectionChanged: (choice) => setState(() => _repeat = choice.first),
+        ),
+        const SizedBox(height: 12),
+        if (_repeat) ...[
+          _WeekdayChips(days: _days, onChanged: (days) => setState(() => _days = days)),
+          const SizedBox(height: 8),
+        ],
+        Row(
+          children: [
+            if (!_repeat) ...[
+              Expanded(
+                child: OutlinedButton.icon(
+                  key: const Key('date-button'),
+                  onPressed: _pickDate,
+                  icon: const Icon(Icons.calendar_today, size: 18),
+                  label: Text(_date == null
+                      ? l10n.chooseDate
+                      : formatKigaliDate(kigaliToUtc(_date!, 12, 0))),
+                ),
+              ),
+              const SizedBox(width: 12),
+            ],
+            Expanded(
+              child: OutlinedButton.icon(
+                key: const Key('time-button'),
+                onPressed: _pickTime,
+                icon: const Icon(Icons.schedule, size: 18),
+                label: Text(_time == null
+                    ? l10n.chooseTime
+                    : '${_time!.hour.toString().padLeft(2, '0')}:${_time!.minute.toString().padLeft(2, '0')}'),
+              ),
+            ),
+          ],
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Text(
+            show && _whenError != null
+                ? _whenError!
+                : _repeat
+                    ? l10n.repeatNote
+                    : l10n.kigaliTimeNote(widget.setup.minNoticeMinutes),
+            key: const Key('when-note'),
+            style: theme.textTheme.bodySmall?.copyWith(color: show && _whenError != null ? theme.colorScheme.error : null),
+          ),
+        ),
+
+        section(l10n.carAndSeats),
+        if (widget.setup.cars.length == 1)
+          Text('${formatPlate(_car.plate)} · ${_car.makeModel}', style: theme.textTheme.bodyLarge)
+        else
+          DropdownButton<DriverCar>(
+            key: const Key('car-dropdown'),
+            isExpanded: true,
+            value: _car,
+            items: [
+              for (final car in widget.setup.cars)
+                DropdownMenuItem(value: car, child: Text('${formatPlate(car.plate)} · ${car.makeModel}')),
+            ],
+            onChanged: (car) => setState(() {
+              _car = car!;
+              _seats = _seats.clamp(1, car.passengerSeats);
+            }),
+          ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(child: Text(l10n.seatsOffered)),
+            IconButton.outlined(
+              key: const Key('ride-seats-minus'),
+              onPressed: _seats > 1 ? () => setState(() => _seats--) : null,
+              icon: const Icon(Icons.remove),
+            ),
+            SizedBox(
+              width: 40,
+              child: Text('$_seats', key: const Key('ride-seats-value'), textAlign: TextAlign.center, style: theme.textTheme.titleLarge),
+            ),
+            IconButton.outlined(
+              key: const Key('ride-seats-plus'),
+              onPressed: _seats < _car.passengerSeats ? () => setState(() => _seats++) : null,
+              icon: const Icon(Icons.add),
+            ),
+          ],
+        ),
+
+        section(l10n.fareSection),
+        _fareBlock(context),
+      ],
     );
   }
 
@@ -597,10 +602,13 @@ class _PlaceInput extends StatelessWidget {
             // Flexible: with large text the button's words wrap instead of
             // pushing the row off the screen.
             Flexible(
-              child: TextButton(
-                key: Key('$keyName-map-button'),
-                onPressed: onPick,
-                child: Text(chosen ? l10n.changePlace : l10n.chooseOnMap, textAlign: TextAlign.end),
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton(
+                  key: Key('$keyName-map-button'),
+                  onPressed: onPick,
+                  child: Text(chosen ? l10n.changePlace : l10n.chooseOnMap, textAlign: TextAlign.end),
+                ),
               ),
             ),
           ],

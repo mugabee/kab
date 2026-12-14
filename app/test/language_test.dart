@@ -87,6 +87,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(profile.language, 'en');
     expect(find.text('Profile'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Sign out'), 200, scrollable: find.byType(Scrollable).first);
     expect(find.text('Sign out'), findsOneWidget);
   });
 

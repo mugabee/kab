@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../theme/kab_screen.dart';
 import '../../l10n/language.dart';
 import '../auth/auth_repository.dart';
 import 'avatar.dart';
@@ -88,75 +89,68 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final savedName = profile?.firstName ?? '';
     final nameChanged = _nameController.text.trim() != savedName;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.profileTitle)),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(24),
+    return KabScreen(
+      title: l10n.profileTitle,
+      mainButton: FilledButton(
+        key: const Key('save-name-button'),
+        onPressed: _busy || !nameChanged ? null : _saveName,
+        child: Text(l10n.saveName),
+      ),
+      children: [
+        Center(child: Avatar(photoPath: profile?.photoPath, name: savedName, radius: 56)),
+        // Wrap: with big text the two buttons go one under the other.
+        Wrap(
+          alignment: WrapAlignment.center,
           children: [
-            Center(
-              child: Avatar(photoPath: profile?.photoPath, name: savedName, radius: 56),
+            TextButton.icon(
+              key: const Key('change-photo-button'),
+              onPressed: _busy ? null : _changePhoto,
+              icon: const Icon(Icons.photo_camera_outlined),
+              label: Text(profile?.photoPath == null ? l10n.addPhoto : l10n.changePhoto),
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                TextButton.icon(
-                  key: const Key('change-photo-button'),
-                  onPressed: _busy ? null : _changePhoto,
-                  icon: const Icon(Icons.photo_camera),
-                  label: Text(profile?.photoPath == null ? l10n.addPhoto : l10n.changePhoto),
-                ),
-                if (profile?.photoPath != null)
-                  TextButton(
-                    key: const Key('remove-photo-button'),
-                    onPressed: _busy ? null : _removePhoto,
-                    child: Text(l10n.removePhoto),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 24),
-            TextField(
-              key: const Key('profile-name-field'),
-              controller: _nameController,
-              textCapitalization: TextCapitalization.words,
-              maxLength: 50,
-              decoration: InputDecoration(
-                labelText: l10n.firstName,
-                border: const OutlineInputBorder(),
-                errorText: _nameError,
+            if (profile?.photoPath != null)
+              TextButton(
+                key: const Key('remove-photo-button'),
+                onPressed: _busy ? null : _removePhoto,
+                child: Text(l10n.removePhoto),
               ),
-              onChanged: (_) => setState(() => _nameError = null),
-              onSubmitted: (_) => _saveName(),
-            ),
-            FilledButton(
-              key: const Key('save-name-button'),
-              onPressed: _busy || !nameChanged ? null : _saveName,
-              child: Text(l10n.saveName),
-            ),
-            const SizedBox(height: 32),
-            Text(l10n.language, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 8),
-            SegmentedButton<String>(
-              key: const Key('language-selector'),
-              segments: [
-                for (final code in supportedLanguages)
-                  ButtonSegment(value: code, label: Text(languageNames[code]!)),
-              ],
-              selected: {profile?.language ?? 'rw'},
-              showSelectedIcon: false,
-              onSelectionChanged: _busy ? null : (picked) => _setLanguage(picked.single),
-            ),
-            const SizedBox(height: 48),
-            OutlinedButton.icon(
-              key: const Key('sign-out-button'),
-              onPressed: _busy ? null : () => ref.read(authRepositoryProvider).signOut(),
-              icon: const Icon(Icons.logout),
-              label: Text(l10n.signOut),
-              style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
-            ),
           ],
         ),
-      ),
+        const SizedBox(height: 24),
+        TextField(
+          key: const Key('profile-name-field'),
+          controller: _nameController,
+          textCapitalization: TextCapitalization.words,
+          maxLength: 50,
+          decoration: InputDecoration(
+            labelText: l10n.firstName,
+            border: const OutlineInputBorder(),
+            errorText: _nameError,
+          ),
+          onChanged: (_) => setState(() => _nameError = null),
+          onSubmitted: (_) => _saveName(),
+        ),
+        const SizedBox(height: 24),
+        Text(l10n.language, style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        SegmentedButton<String>(
+          key: const Key('language-selector'),
+          segments: [
+            for (final code in supportedLanguages) ButtonSegment(value: code, label: Text(languageNames[code]!)),
+          ],
+          selected: {profile?.language ?? 'rw'},
+          showSelectedIcon: false,
+          onSelectionChanged: _busy ? null : (picked) => _setLanguage(picked.single),
+        ),
+        const SizedBox(height: 48),
+        OutlinedButton.icon(
+          key: const Key('sign-out-button'),
+          onPressed: _busy ? null : () => ref.read(authRepositoryProvider).signOut(),
+          icon: const Icon(Icons.logout),
+          label: Text(l10n.signOut),
+          style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
+        ),
+      ],
     );
   }
 }

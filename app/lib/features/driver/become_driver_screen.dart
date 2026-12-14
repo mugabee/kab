@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../theme/kab_screen.dart';
 import '../../l10n/language.dart';
 import '../profile/pick_photo.dart';
 import 'driver_repository.dart';
@@ -151,150 +152,147 @@ class _BecomeDriverScreenState extends ConsumerState<BecomeDriverScreen> {
       ),
     );
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.becomeDriver)),
-      body: SafeArea(
-        child: ListView(
-          key: const Key('apply-form'),
-          padding: const EdgeInsets.all(24),
-          children: [
-            Text(l10n.documentsSection, style: theme.textTheme.titleLarge),
-            const SizedBox(height: 4),
-            Text(l10n.documentsPrivate, style: theme.textTheme.bodySmall),
-            const SizedBox(height: 16),
-            field(
-              'licence-field',
-              _licence,
-              l10n.licenceNumber,
-              error: _licenceError(l10n),
-              caps: TextCapitalization.characters,
-            ),
-            _DocumentTile(
-              doc: DriverDocument.nationalId,
-              label: l10n.nationalIdPhoto,
-              newPhoto: _newPhotos[DriverDocument.nationalId],
-              savedPath: _sent?.pathOf(DriverDocument.nationalId),
-              error: show(
-                _hasPhoto(DriverDocument.nationalId)
-                    ? null
-                    : l10n.photoRequired,
-              ),
-              onTap: _sending ? null : () => _pick(DriverDocument.nationalId),
-            ),
-            _DocumentTile(
-              doc: DriverDocument.licence,
-              label: l10n.licencePhoto,
-              newPhoto: _newPhotos[DriverDocument.licence],
-              savedPath: _sent?.pathOf(DriverDocument.licence),
-              error: show(
-                _hasPhoto(DriverDocument.licence) ? null : l10n.photoRequired,
-              ),
-              onTap: _sending ? null : () => _pick(DriverDocument.licence),
-            ),
-            const SizedBox(height: 24),
-            Text(l10n.carSection, style: theme.textTheme.titleLarge),
-            const SizedBox(height: 16),
+    return KabScreen(
+      scrollKey: const Key('apply-form'),
+      title: l10n.becomeDriver,
+      // A problem with sending shows right above the button, where the driver is looking.
+      mainButton: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_error != null)
             Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: TextField(
-                key: const Key('plate-field'),
-                controller: _plate,
-                enabled: !_sending,
-                textCapitalization: TextCapitalization.characters,
-                inputFormatters: [
-                  FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9 \-]')),
-                  LengthLimitingTextInputFormatter(16),
-                ],
-                decoration: InputDecoration(
-                  labelText: l10n.plate,
-                  hintText: 'RAB 123 C',
-                  border: const OutlineInputBorder(),
-                  errorText: show(_plateError(l10n)),
-                ),
-                onChanged: (_) => setState(() {}),
-              ),
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Text(_error!, key: const Key('apply-error'), style: TextStyle(color: theme.colorScheme.error)),
             ),
-            field(
-              'make-model-field',
-              _makeModel,
-              l10n.makeModel,
-              hint: l10n.makeModelHint,
-              error: _requiredError(_makeModel, l10n),
-            ),
-            field(
-              'colour-field',
-              _colour,
-              l10n.colour,
-              error: _requiredError(_colour, l10n),
-            ),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.passengerSeats,
-                    style: theme.textTheme.bodyLarge,
-                  ),
-                ),
-                IconButton.outlined(
-                  key: const Key('seats-minus'),
-                  onPressed: _sending || _seats <= 1
-                      ? null
-                      : () => setState(() => _seats--),
-                  icon: const Icon(Icons.remove),
-                ),
-                SizedBox(
-                  width: 40,
-                  child: Text(
-                    '$_seats',
-                    key: const Key('seats-value'),
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleLarge,
-                  ),
-                ),
-                IconButton.outlined(
-                  key: const Key('seats-plus'),
-                  onPressed: _sending || _seats >= 7
-                      ? null
-                      : () => setState(() => _seats++),
-                  icon: const Icon(Icons.add),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            _DocumentTile(
-              doc: DriverDocument.registration,
-              label: l10n.registrationPhoto,
-              newPhoto: _newPhotos[DriverDocument.registration],
-              savedPath: _sent?.pathOf(DriverDocument.registration),
-              error: show(
-                _hasPhoto(DriverDocument.registration)
-                    ? null
-                    : l10n.photoRequired,
-              ),
-              onTap: _sending ? null : () => _pick(DriverDocument.registration),
-            ),
-            if (_error != null) ...[
-              const SizedBox(height: 8),
-              Text(
-                _error!,
-                key: const Key('apply-error'),
-                style: TextStyle(color: theme.colorScheme.error),
-              ),
+          FilledButton(
+            key: const Key('send-application-button'),
+            onPressed: _sending ? null : _send,
+            child: _sending
+                ? const SizedBox.square(
+                    dimension: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Text(l10n.sendApplication),
+          ),
+        ],
+      ),
+      children: [
+        Text(l10n.documentsSection, style: theme.textTheme.titleLarge),
+        const SizedBox(height: 4),
+        Text(l10n.documentsPrivate, style: theme.textTheme.bodySmall),
+        const SizedBox(height: 16),
+        field(
+          'licence-field',
+          _licence,
+          l10n.licenceNumber,
+          error: _licenceError(l10n),
+          caps: TextCapitalization.characters,
+        ),
+        _DocumentTile(
+          doc: DriverDocument.nationalId,
+          label: l10n.nationalIdPhoto,
+          newPhoto: _newPhotos[DriverDocument.nationalId],
+          savedPath: _sent?.pathOf(DriverDocument.nationalId),
+          error: show(
+            _hasPhoto(DriverDocument.nationalId)
+                ? null
+                : l10n.photoRequired,
+          ),
+          onTap: _sending ? null : () => _pick(DriverDocument.nationalId),
+        ),
+        _DocumentTile(
+          doc: DriverDocument.licence,
+          label: l10n.licencePhoto,
+          newPhoto: _newPhotos[DriverDocument.licence],
+          savedPath: _sent?.pathOf(DriverDocument.licence),
+          error: show(
+            _hasPhoto(DriverDocument.licence) ? null : l10n.photoRequired,
+          ),
+          onTap: _sending ? null : () => _pick(DriverDocument.licence),
+        ),
+        const SizedBox(height: 24),
+        Text(l10n.carSection, style: theme.textTheme.titleLarge),
+        const SizedBox(height: 16),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: TextField(
+            key: const Key('plate-field'),
+            controller: _plate,
+            enabled: !_sending,
+            textCapitalization: TextCapitalization.characters,
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9 \-]')),
+              LengthLimitingTextInputFormatter(16),
             ],
-            const SizedBox(height: 24),
-            FilledButton(
-              key: const Key('send-application-button'),
-              onPressed: _sending ? null : _send,
-              child: _sending
-                  ? const SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Text(l10n.sendApplication),
+            decoration: InputDecoration(
+              labelText: l10n.plate,
+              hintText: 'RAB 123 C',
+              border: const OutlineInputBorder(),
+              errorText: show(_plateError(l10n)),
+            ),
+            onChanged: (_) => setState(() {}),
+          ),
+        ),
+        field(
+          'make-model-field',
+          _makeModel,
+          l10n.makeModel,
+          hint: l10n.makeModelHint,
+          error: _requiredError(_makeModel, l10n),
+        ),
+        field(
+          'colour-field',
+          _colour,
+          l10n.colour,
+          error: _requiredError(_colour, l10n),
+        ),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.passengerSeats,
+                style: theme.textTheme.bodyLarge,
+              ),
+            ),
+            IconButton.outlined(
+              key: const Key('seats-minus'),
+              onPressed: _sending || _seats <= 1
+                  ? null
+                  : () => setState(() => _seats--),
+              icon: const Icon(Icons.remove),
+            ),
+            SizedBox(
+              width: 40,
+              child: Text(
+                '$_seats',
+                key: const Key('seats-value'),
+                textAlign: TextAlign.center,
+                style: theme.textTheme.titleLarge,
+              ),
+            ),
+            IconButton.outlined(
+              key: const Key('seats-plus'),
+              onPressed: _sending || _seats >= 7
+                  ? null
+                  : () => setState(() => _seats++),
+              icon: const Icon(Icons.add),
             ),
           ],
         ),
-      ),
+        const SizedBox(height: 16),
+        _DocumentTile(
+          doc: DriverDocument.registration,
+          label: l10n.registrationPhoto,
+          newPhoto: _newPhotos[DriverDocument.registration],
+          savedPath: _sent?.pathOf(DriverDocument.registration),
+          error: show(
+            _hasPhoto(DriverDocument.registration)
+                ? null
+                : l10n.photoRequired,
+          ),
+          onTap: _sending ? null : () => _pick(DriverDocument.registration),
+        ),
+      ],
     );
   }
 }

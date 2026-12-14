@@ -30,7 +30,7 @@ Future<Uint8List?> pickPhoto(
         mainAxisSize: MainAxisSize.min,
         children: [
           ListTile(
-            leading: const Icon(Icons.photo_camera),
+            leading: const Icon(Icons.photo_camera_outlined),
             title: Text(l10n.takePhoto),
             onTap: () => Navigator.pop(context, ImageSource.camera),
           ),

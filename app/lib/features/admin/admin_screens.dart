@@ -9,6 +9,7 @@ import '../driver/plate.dart';
 import '../profile/avatar.dart';
 import '../profile/my_profile.dart';
 import '../../theme/kab_colors.dart';
+import '../../theme/kab_screen.dart';
 import 'admin_repository.dart';
 
 // Temporary admin screens for approving drivers, inside the app until the
@@ -51,48 +52,43 @@ class ApplicationsScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final applications = ref.watch(pendingApplicationsProvider);
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.adminCardTitle)),
-      body: applications.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(l10n.errorGeneric),
-              const SizedBox(height: 12),
-              OutlinedButton(
-                onPressed: () => ref.invalidate(pendingApplicationsProvider),
-                child: Text(l10n.tryAgain),
-              ),
-            ],
+    return applications.when(
+      loading: () => KabScreen(title: l10n.adminCardTitle, children: const [Center(child: CircularProgressIndicator())]),
+      error: (_, _) => KabScreen(
+        title: l10n.adminCardTitle,
+        children: [
+          Text(l10n.errorGeneric),
+          const SizedBox(height: 12),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton(
+              onPressed: () => ref.invalidate(pendingApplicationsProvider),
+              child: Text(l10n.tryAgain),
+            ),
           ),
-        ),
-        data: (list) => list.isEmpty
-            ? Center(child: Text(l10n.adminNoPending, key: const Key('admin-empty')))
-            : RefreshIndicator(
-                onRefresh: () => ref.refresh(pendingApplicationsProvider.future),
-                child: ListView.separated(
-                  itemCount: list.length,
-                  separatorBuilder: (_, _) => const Divider(height: 1),
-                  itemBuilder: (context, i) {
-                    final app = list[i];
-                    final car = app.vehicle;
-                    return ListTile(
-                      key: Key('application-${app.userId}'),
-                      leading: Avatar(photoPath: app.photoPath, name: app.firstName),
-                      title: Text(app.firstName),
-                      subtitle: Text(
-                        '${car == null ? l10n.adminNoCar : '${formatPlate(car.plate)} · ${car.makeModel}'}\n'
-                        '${l10n.adminSentAt(formatKigali(app.submittedAt))}',
-                      ),
-                      isThreeLine: true,
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => context.push('/admin/drivers/${app.userId}'),
-                    );
-                  },
+        ],
+      ),
+      data: (list) => KabScreen(
+        title: l10n.adminCardTitle,
+        onRefresh: () => ref.refresh(pendingApplicationsProvider.future),
+        children: [
+          if (list.isEmpty) Text(l10n.adminNoPending, key: const Key('admin-empty')),
+          for (final app in list)
+            Card(
+              child: ListTile(
+                key: Key('application-${app.userId}'),
+                leading: Avatar(photoPath: app.photoPath, name: app.firstName),
+                title: Text(app.firstName),
+                subtitle: Text(
+                  '${app.vehicle == null ? l10n.adminNoCar : '${formatPlate(app.vehicle!.plate)} · ${app.vehicle!.makeModel}'}\n'
+                  '${l10n.adminSentAt(formatKigali(app.submittedAt))}',
                 ),
+                isThreeLine: true,
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/admin/drivers/${app.userId}'),
               ),
+            ),
+        ],
       ),
     );
   }
@@ -163,11 +159,8 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
     final app = list.value?.where((a) => a.userId == widget.userId).firstOrNull;
 
     if (app == null) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: Center(
-          child: list.isLoading ? const CircularProgressIndicator() : Text(l10n.adminNoPending),
-        ),
+      return KabScreen(
+        children: [list.isLoading ? const Center(child: CircularProgressIndicator()) : Text(l10n.adminNoPending)],
       );
     }
 
@@ -186,75 +179,56 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
           ),
         );
 
-    return Scaffold(
-      appBar: AppBar(title: Text(app.firstName)),
-      body: SafeArea(
-        child: ListView(
-          key: const Key('application-details'),
-          padding: const EdgeInsets.all(24),
-          children: [
-            Row(
-              children: [
-                Avatar(photoPath: app.photoPath, name: app.firstName, radius: 32),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(app.firstName, style: theme.textTheme.titleLarge),
-                      Text(l10n.adminSentAt(formatKigali(app.submittedAt)), style: theme.textTheme.bodySmall),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
-            Text(l10n.adminDocuments, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 8),
-            row(l10n.licenceNumber, app.licenceNumber),
-            const SizedBox(height: 8),
-            _DocumentPhoto(label: l10n.nationalIdPhoto, path: app.idDocumentPath),
-            _DocumentPhoto(label: l10n.licencePhoto, path: app.licenceDocPath),
-            const SizedBox(height: 16),
-            Text(l10n.adminCar, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 8),
-            if (car == null)
-              Text(l10n.adminNoCar)
-            else ...[
-              row(l10n.plate, formatPlate(car.plate)),
-              row(l10n.makeModel, car.makeModel),
-              row(l10n.colour, car.colour),
-              row(l10n.passengerSeats, '${car.passengerSeats}'),
-              const SizedBox(height: 8),
-              _DocumentPhoto(label: l10n.registrationPhoto, path: car.registrationDocPath),
-            ],
-            const SizedBox(height: 24),
-            if (isMine)
-              Text(l10n.adminOwnApplication, key: const Key('own-application'), textAlign: TextAlign.center)
-            else
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      key: const Key('reject-button'),
-                      style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
-                      onPressed: _busy ? null : () => _decide(app, approve: false),
-                      child: Text(l10n.adminReject),
-                    ),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: FilledButton(
-                      key: const Key('approve-button'),
-                      onPressed: _busy ? null : () => _decide(app, approve: true),
-                      child: Text(l10n.adminApprove),
-                    ),
-                  ),
-                ],
-              ),
-          ],
-        ),
+    return KabScreen(
+      scrollKey: const Key('application-details'),
+      header: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: Avatar(photoPath: app.photoPath, name: app.firstName, radius: 32),
       ),
+      label: l10n.adminSentAt(formatKigali(app.submittedAt)),
+      title: app.firstName,
+      // Approving is the main action; rejecting stays in the page, quieter.
+      mainButton: isMine
+          ? null
+          : FilledButton(
+              key: const Key('approve-button'),
+              onPressed: _busy ? null : () => _decide(app, approve: true),
+              child: Text(l10n.adminApprove),
+            ),
+      children: [
+        Text(l10n.adminDocuments, style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        row(l10n.licenceNumber, app.licenceNumber),
+        const SizedBox(height: 8),
+        _DocumentPhoto(label: l10n.nationalIdPhoto, path: app.idDocumentPath),
+        _DocumentPhoto(label: l10n.licencePhoto, path: app.licenceDocPath),
+        const SizedBox(height: 16),
+        Text(l10n.adminCar, style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        if (car == null)
+          Text(l10n.adminNoCar)
+        else ...[
+          row(l10n.plate, formatPlate(car.plate)),
+          row(l10n.makeModel, car.makeModel),
+          row(l10n.colour, car.colour),
+          row(l10n.passengerSeats, '${car.passengerSeats}'),
+          const SizedBox(height: 8),
+          _DocumentPhoto(label: l10n.registrationPhoto, path: car.registrationDocPath),
+        ],
+        const SizedBox(height: 24),
+        if (isMine)
+          Text(l10n.adminOwnApplication, key: const Key('own-application'), textAlign: TextAlign.center)
+        else
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton(
+              key: const Key('reject-button'),
+              style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
+              onPressed: _busy ? null : () => _decide(app, approve: false),
+              child: Text(l10n.adminReject),
+            ),
+          ),
+      ],
     );
   }
 }

@@ -41,7 +41,7 @@ void main() {
           child: const KabApp(),
         ));
         await tester.pumpAndSettle();
-        expect(find.byKey(const Key('phone-field')), findsOneWidget);
+        await scrollTo(tester, 'phone-field');
 
         await tester.enterText(find.byKey(const Key('phone-field')), '0780000001');
         await tester.pump();
@@ -99,6 +99,11 @@ void main() {
           if (path != '/') router.push(path);
           await tester.pumpAndSettle();
           expect(router.state.uri.path, path);
+          // Where a screen has a main button, it is on screen without scrolling.
+          for (final key in ['post-ride-button', 'my-rides-post-ride']) {
+            final button = find.byKey(Key(key));
+            if (button.evaluate().isNotEmpty) expect(tester.getRect(button).bottom, lessThanOrEqualTo(740));
+          }
           // Scroll to the bottom so everything below the fold is built and checked too.
           final scrollables = find.byType(Scrollable);
           if (scrollables.evaluate().isNotEmpty) {

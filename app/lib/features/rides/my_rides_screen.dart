@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
+import '../../theme/kab_screen.dart';
 import 'money.dart';
 import 'post_ride_screen.dart' show dateTimePickersProvider;
 import 'ride_repository.dart';
@@ -41,51 +42,46 @@ class MyRidesScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final mine = ref.watch(myRidesProvider);
-    return Scaffold(
-      appBar: AppBar(),
-      body: mine.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(l10n.errorGeneric),
+    // The main action of this screen: always at the bottom.
+    final postRide = FilledButton(
+      key: const Key('my-rides-post-ride'),
+      onPressed: () => context.pushReplacement('/rides/new'),
+      child: Text(l10n.postRide),
+    );
+    return mine.when(
+      loading: () => KabScreen(title: l10n.myRides, children: const [Center(child: CircularProgressIndicator())]),
+      error: (_, _) => KabScreen(
+        title: l10n.myRides,
+        children: [
+          Text(l10n.errorGeneric),
+          const SizedBox(height: 12),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton(onPressed: () => ref.invalidate(myRidesProvider), child: Text(l10n.tryAgain)),
+          ),
+        ],
+      ),
+      data: (mine) => KabScreen(
+        title: l10n.myRides,
+        onRefresh: () => ref.refresh(myRidesProvider.future),
+        mainButton: postRide,
+        children: [
+          if (mine.rides.isEmpty && mine.series.isEmpty)
+            Text(l10n.noRidesYet, key: const Key('no-rides'), style: theme.textTheme.bodyLarge),
+          for (final ride in mine.rides) ...[
+            _RideCard(ride: ride, series: _seriesOf(mine, ride)),
+            const SizedBox(height: 12),
+          ],
+          if (mine.series.isNotEmpty) ...[
+            const SizedBox(height: 20),
+            Text(l10n.repeatingRides, style: theme.textTheme.titleLarge),
+            const SizedBox(height: 12),
+            for (final series in mine.series) ...[
+              _SeriesCard(series: series, upcoming: mine.upcomingIn(series.id)),
               const SizedBox(height: 12),
-              OutlinedButton(onPressed: () => ref.invalidate(myRidesProvider), child: Text(l10n.tryAgain)),
             ],
-          ),
-        ),
-        data: (mine) => RefreshIndicator(
-          onRefresh: () => ref.refresh(myRidesProvider.future),
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
-            children: [
-              Text(l10n.myRides, style: theme.textTheme.headlineMedium),
-              const SizedBox(height: 24),
-              if (mine.rides.isEmpty && mine.series.isEmpty) ...[
-                Text(l10n.noRidesYet, key: const Key('no-rides'), style: theme.textTheme.bodyLarge),
-                const SizedBox(height: 24),
-                FilledButton(
-                  onPressed: () => context.pushReplacement('/rides/new'),
-                  child: Text(l10n.postRide),
-                ),
-              ],
-              for (final ride in mine.rides) ...[
-                _RideCard(ride: ride, series: _seriesOf(mine, ride)),
-                const SizedBox(height: 12),
-              ],
-              if (mine.series.isNotEmpty) ...[
-                const SizedBox(height: 20),
-                Text(l10n.repeatingRides, style: theme.textTheme.titleLarge),
-                const SizedBox(height: 12),
-                for (final series in mine.series) ...[
-                  _SeriesCard(series: series, upcoming: mine.upcomingIn(series.id)),
-                  const SizedBox(height: 12),
-                ],
-              ],
-            ],
-          ),
-        ),
+          ],
+        ],
       ),
     );
   }
