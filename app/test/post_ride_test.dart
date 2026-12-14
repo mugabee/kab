@@ -39,6 +39,7 @@ void main() {
 
   late FakeRideRepository rides;
   late List<GeoPoint> mapAnswers; // what the "map" returns, in order
+  late List<String?> mapNames; // the searched place's name for each answer (none by default)
   late DateTime pickedDate;
   late TimeOfDay pickedTime;
   late bool realDialogs; // open and close a real dialog, like the real pickers do
@@ -46,6 +47,7 @@ void main() {
   setUp(() {
     rides = FakeRideRepository();
     mapAnswers = [_kicukiro, _kacyiru];
+    mapNames = [];
     final tomorrow = nowInKigali().add(const Duration(days: 1));
     pickedDate = DateTime(tomorrow.year, tomorrow.month, tomorrow.day);
     pickedTime = const TimeOfDay(hour: 8, minute: 0);
@@ -71,7 +73,8 @@ void main() {
           ),
           rides: rides,
         ),
-        placePickerProvider.overrideWithValue((context, {required title, start}) async => mapAnswers.removeAt(0)),
+        placePickerProvider.overrideWithValue((context, {required title, start}) async =>
+            PickedPlace(mapAnswers.removeAt(0), name: mapNames.isEmpty ? null : mapNames.removeAt(0))),
         dateTimePickersProvider.overrideWithValue((
           date: (context, {required initial, required first, required last}) async {
             await openAndCloseDialog(context);
@@ -124,6 +127,18 @@ void main() {
     expect(find.text('RAD 512 B · Toyota Corolla'), findsOneWidget);
     await show(tester, 'fare-waiting');
     expect(inForm('fare-waiting'), findsOneWidget, reason: 'no fare before both places are chosen');
+  });
+
+  testWidgets('a place found by search fills an empty name, never a typed one', (tester) async {
+    mapNames = ['Kicukiro Centre', 'Kacyiru Police'];
+    await openPostRide(tester);
+    await tapKey(tester, 'pickup-map-button');
+    expect(tester.widget<TextField>(inForm('pickup-label')).controller!.text, 'Kicukiro Centre');
+
+    await show(tester, 'dropoff-label');
+    await tester.enterText(inForm('dropoff-label'), 'Office');
+    await tapKey(tester, 'dropoff-map-button');
+    expect(tester.widget<TextField>(inForm('dropoff-label')).controller!.text, 'Office');
   });
 
   testWidgets('nothing is posted until everything is filled in', (tester) async {

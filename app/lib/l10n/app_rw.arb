@@ -269,5 +269,26 @@
   "keepSeries": "Rugumishe",
   "@keepSeries": {"description": "TODO(rw): please check"},
   "seriesStopped": "Urugendo rusubirwamo rwahagaritswe",
-  "@seriesStopped": {"description": "TODO(rw): please check"}
+  "@seriesStopped": {"description": "TODO(rw): please check"},
+
+  "searchPlaceHint": "Shakisha ahantu",
+  "@searchPlaceHint": {"description": "TODO(rw): please check"},
+  "clearSearch": "Siba",
+  "@clearSearch": {"description": "TODO(rw): please check"},
+  "noPlacesFound": "Nta hantu habonetse. Gerageza irindi zina, cyangwa wimure ikarita.",
+  "@noPlacesFound": {"description": "TODO(rw): please check"},
+  "placeSearchFailed": "Gushakisha ntibikora ubu. Wimure ikarita ugere aho hantu.",
+  "@placeSearchFailed": {"description": "TODO(rw): please check"},
+  "useMyLocation": "Koresha aho ndi",
+  "@useMyLocation": {"description": "TODO(rw): please check"},
+  "locationOff": "Aho uri ntihagaragara. Bifungure mu igenamiterere rya telefoni.",
+  "@locationOff": {"description": "TODO(rw): please check"},
+  "locationDenied": "KAB ikeneye uruhushya rwawe kugira ngo ibone aho uri.",
+  "@locationDenied": {"description": "TODO(rw): please check"},
+  "locationDeniedForever": "KAB yabujijwe kubona aho uri. Bihindure mu igenamiterere.",
+  "@locationDeniedForever": {"description": "TODO(rw): please check"},
+  "locationFailed": "Aho uri ntihabonetse. Wimure ikarita.",
+  "@locationFailed": {"description": "TODO(rw): please check"},
+  "openSettings": "Igenamiterere",
+  "@openSettings": {"description": "TODO(rw): please check"}
 }

@@ -529,4 +529,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seriesStopped => 'Repeating ride stopped';
+
+  @override
+  String get searchPlaceHint => 'Search a place';
+
+  @override
+  String get clearSearch => 'Clear';
+
+  @override
+  String get noPlacesFound =>
+      'No places found. Try another name, or move the map.';
+
+  @override
+  String get placeSearchFailed =>
+      'Search isn\'t working right now. Move the map to the place instead.';
+
+  @override
+  String get useMyLocation => 'Use my location';
+
+  @override
+  String get locationOff =>
+      'Location is off. Turn it on in your phone\'s settings.';
+
+  @override
+  String get locationDenied =>
+      'KAB needs your permission to find your location.';
+
+  @override
+  String get locationDeniedForever =>
+      'Location is blocked for KAB. Allow it in Settings.';
+
+  @override
+  String get locationFailed =>
+      'Your location couldn\'t be found. Move the map instead.';
+
+  @override
+  String get openSettings => 'Settings';
 }

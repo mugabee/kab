@@ -533,4 +533,39 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get seriesStopped => 'Urugendo rusubirwamo rwahagaritswe';
+
+  @override
+  String get searchPlaceHint => 'Shakisha ahantu';
+
+  @override
+  String get clearSearch => 'Siba';
+
+  @override
+  String get noPlacesFound =>
+      'Nta hantu habonetse. Gerageza irindi zina, cyangwa wimure ikarita.';
+
+  @override
+  String get placeSearchFailed =>
+      'Gushakisha ntibikora ubu. Wimure ikarita ugere aho hantu.';
+
+  @override
+  String get useMyLocation => 'Koresha aho ndi';
+
+  @override
+  String get locationOff =>
+      'Aho uri ntihagaragara. Bifungure mu igenamiterere rya telefoni.';
+
+  @override
+  String get locationDenied =>
+      'KAB ikeneye uruhushya rwawe kugira ngo ibone aho uri.';
+
+  @override
+  String get locationDeniedForever =>
+      'KAB yabujijwe kubona aho uri. Bihindure mu igenamiterere.';
+
+  @override
+  String get locationFailed => 'Aho uri ntihabonetse. Wimure ikarita.';
+
+  @override
+  String get openSettings => 'Igenamiterere';
 }

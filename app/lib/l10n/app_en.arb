@@ -192,5 +192,16 @@
   "stopSeriesBody": "{count, plural, =0{No new rides will be added.} =1{No new rides will be added, and its upcoming ride will be cancelled.} other{No new rides will be added, and its {count} upcoming rides will be cancelled.}}",
   "@stopSeriesBody": {"placeholders": {"count": {"type": "int"}}},
   "keepSeries": "Keep it",
-  "seriesStopped": "Repeating ride stopped"
+  "seriesStopped": "Repeating ride stopped",
+
+  "searchPlaceHint": "Search a place",
+  "clearSearch": "Clear",
+  "noPlacesFound": "No places found. Try another name, or move the map.",
+  "placeSearchFailed": "Search isn't working right now. Move the map to the place instead.",
+  "useMyLocation": "Use my location",
+  "locationOff": "Location is off. Turn it on in your phone's settings.",
+  "locationDenied": "KAB needs your permission to find your location.",
+  "locationDeniedForever": "Location is blocked for KAB. Allow it in Settings.",
+  "locationFailed": "Your location couldn't be found. Move the map instead.",
+  "openSettings": "Settings"
 }

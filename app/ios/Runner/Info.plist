@@ -30,6 +30,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>KAB uses your camera to take your profile photo.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>KAB uses your location to put the map where you are when you choose a pickup or destination.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>KAB uses your photos so you can choose a profile photo.</string>
 	<key>UIApplicationSceneManifest</key>

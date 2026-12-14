@@ -135,7 +135,7 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
   Future<void> _pickPlace({required bool pickup}) async {
     FocusScope.of(context).unfocus();
     final l10n = context.l10n;
-    final point = await ref.read(placePickerProvider)(
+    final picked = await ref.read(placePickerProvider)(
       context,
       title: pickup ? l10n.pickupPlace : l10n.destinationPlace,
       start: (pickup ? _pickup : _dropoff) ?? (pickup ? _dropoff : _pickup),
@@ -143,7 +143,11 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
     if (!mounted) return;
     // Coming back, Flutter gives focus back to the last text field; keep the keyboard closed.
     FocusManager.instance.primaryFocus?.unfocus();
-    if (point == null) return;
+    if (picked == null) return;
+    final point = picked.point;
+    // A place found by search brings its name; it fills the name box only if that is still empty.
+    final label = pickup ? _pickupLabel : _dropoffLabel;
+    if (picked.name != null && label.text.trim().isEmpty) label.text = picked.name!;
     setState(() {
       if (pickup) {
         _pickup = point;
