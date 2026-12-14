@@ -193,6 +193,49 @@ class FakeRideRepository implements RideRepository {
     postedSeries.add(series);
     return series.days.length; // one ride per chosen day in the next week
   }
+
+  // --- Your rides ---------------------------------------------------------------------
+  final myRides = <MyRide>[];
+  final mySeries = <MySeries>[];
+  final updates = <({String id, int seats, DateTime? departureAt})>[];
+  final cancelled = <String>[];
+  final stopped = <String>[];
+  PostgrestException? updateError; // makes updateRide() fail like the database would
+
+  @override
+  Future<MyRides> loadMine() async =>
+      MyRides(rides: List.of(myRides), series: List.of(mySeries), minNoticeMinutes: minNoticeMinutes);
+
+  @override
+  Future<void> updateRide(String rideId, {required int seats, DateTime? departureAt}) async {
+    if (updateError != null) throw updateError!;
+    updates.add((id: rideId, seats: seats, departureAt: departureAt));
+    final i = myRides.indexWhere((r) => r.id == rideId);
+    final r = myRides[i];
+    myRides[i] = MyRide(
+      id: r.id,
+      departureAt: departureAt ?? r.departureAt,
+      pickupLabel: r.pickupLabel,
+      dropoffLabel: r.dropoffLabel,
+      seats: seats,
+      carSeats: r.carSeats,
+      tripFare: r.tripFare,
+      seriesId: r.seriesId,
+    );
+  }
+
+  @override
+  Future<void> cancelRide(String rideId) async {
+    cancelled.add(rideId);
+    myRides.removeWhere((r) => r.id == rideId);
+  }
+
+  @override
+  Future<void> stopSeries(String seriesId) async {
+    stopped.add(seriesId);
+    mySeries.removeWhere((s) => s.id == seriesId);
+    myRides.removeWhere((r) => r.seriesId == seriesId);
+  }
 }
 
 /// Overrides that swap the real server for the fakes above.

@@ -453,4 +453,84 @@ class AppLocalizationsRw extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get myRides => 'Ingendo zawe';
+
+  @override
+  String get noRidesYet =>
+      'Nta ngendo ziri imbere. Ingendo utangaje zigaragara hano.';
+
+  @override
+  String get repeatingRides => 'Ingendo zisubirwamo';
+
+  @override
+  String get everyDay => 'Buri munsi';
+
+  @override
+  String everyDays(String days) {
+    return 'Buri $days';
+  }
+
+  @override
+  String seatsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imyanya $count',
+      one: 'Umwanya 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get seriesTimeNote =>
+      'Uru rugendo rusubirwamo buri cyumweru. Kugira ngo uhindure isaha, hagarika urugendo rusubirwamo maze utangaze urundi.';
+
+  @override
+  String get saveChanges => 'Bika impinduka';
+
+  @override
+  String get rideSaved => 'Impinduka zabitswe';
+
+  @override
+  String get cancelRide => 'Hagarika urugendo';
+
+  @override
+  String get cancelRideQuestion => 'Uhagarike uru rugendo?';
+
+  @override
+  String get cancelRideBody =>
+      'Abagenzi ntibazongera kurubona. Urugendo rwahagaritswe ntirushobora kongera gufungurwa.';
+
+  @override
+  String get keepRide => 'Rugumishe';
+
+  @override
+  String get rideCancelled => 'Urugendo rwahagaritswe';
+
+  @override
+  String get stopSeries => 'Hagarika';
+
+  @override
+  String get stopSeriesQuestion => 'Uhagarike uru rugendo rusubirwamo?';
+
+  @override
+  String stopSeriesBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Nta ngendo nshya zizongerwaho, kandi ingendo zarwo $count ziri imbere zizahagarikwa.',
+      one: 'Nta ngendo nshya zizongerwaho, kandi urugendo rwarwo ruri imbere ruzahagarikwa.',
+      zero: 'Nta ngendo nshya zizongerwaho.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get keepSeries => 'Rugumishe';
+
+  @override
+  String get seriesStopped => 'Urugendo rusubirwamo rwahagaritswe';
 }

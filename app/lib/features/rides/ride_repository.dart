@@ -115,6 +115,62 @@ class SeriesDraft {
   final int tripFare;
 }
 
+/// One of the driver's upcoming rides, as shown on "Your rides".
+class MyRide {
+  const MyRide({
+    required this.id,
+    required this.departureAt,
+    required this.pickupLabel,
+    required this.dropoffLabel,
+    required this.seats,
+    required this.carSeats,
+    required this.tripFare,
+    this.seriesId,
+  });
+
+  final String id;
+  final DateTime departureAt; // UTC
+  final String pickupLabel;
+  final String dropoffLabel;
+  final int seats;
+  final int carSeats; // the most seats this ride's car can offer
+  final int tripFare;
+  final String? seriesId; // set when the ride comes from a repeating ride
+
+  bool get repeats => seriesId != null;
+}
+
+/// One of the driver's active repeating rides (a row in ride_series).
+class MySeries {
+  const MySeries({
+    required this.id,
+    required this.pickupLabel,
+    required this.dropoffLabel,
+    required this.days,
+    required this.hour,
+    required this.minute,
+  });
+
+  final String id;
+  final String pickupLabel;
+  final String dropoffLabel;
+  final Set<int> days; // 1 = Monday ... 7 = Sunday
+  final int hour; // Kigali time
+  final int minute;
+}
+
+/// Everything "Your rides" shows.
+class MyRides {
+  const MyRides({required this.rides, required this.series, required this.minNoticeMinutes});
+
+  final List<MyRide> rides; // upcoming, soonest first
+  final List<MySeries> series;
+  final int minNoticeMinutes;
+
+  /// How many of the upcoming rides come from [seriesId].
+  int upcomingIn(String seriesId) => rides.where((r) => r.seriesId == seriesId).length;
+}
+
 /// Why the database refused a ride, so the screen can say it clearly.
 enum PostRideProblem { fareOutOfRange, tooSoon, tooManySeats, notApproved, other }
 
@@ -202,6 +258,78 @@ class RideRepository {
         .single();
     final rides = await _client.from('rides').select('id').eq('series_id', row['id'] as String);
     return rides.length;
+  }
+
+  /// The driver's upcoming rides and active repeating rides.
+  Future<MyRides> loadMine() async {
+    final now = DateTime.now().toUtc().toIso8601String();
+    final rides = await _client
+        .from('rides')
+        .select('id, departure_at, pickup_label, dropoff_label, seats_offered, trip_fare_rwf, series_id, '
+            'vehicles(passenger_seats)')
+        .eq('driver_id', _userId)
+        .eq('status', 'scheduled')
+        .gt('departure_at', now)
+        .order('departure_at', ascending: true); // soonest first (the default is newest first)
+    final series = await _client
+        .from('ride_series')
+        .select('id, pickup_label, dropoff_label, repeat_days, departure_time')
+        .eq('driver_id', _userId)
+        .eq('is_active', true)
+        .order('departure_time', ascending: true);
+    final settings = await _client.from('settings').select('min_notice_minutes').single();
+    return MyRides(
+      rides: [
+        for (final r in rides)
+          MyRide(
+            id: r['id'] as String,
+            departureAt: DateTime.parse(r['departure_at'] as String).toUtc(),
+            pickupLabel: r['pickup_label'] as String,
+            dropoffLabel: r['dropoff_label'] as String,
+            seats: r['seats_offered'] as int,
+            carSeats: (r['vehicles'] as Map<String, dynamic>)['passenger_seats'] as int,
+            tripFare: r['trip_fare_rwf'] as int,
+            seriesId: r['series_id'] as String?,
+          ),
+      ],
+      series: [
+        for (final s in series)
+          MySeries(
+            id: s['id'] as String,
+            pickupLabel: s['pickup_label'] as String,
+            dropoffLabel: s['dropoff_label'] as String,
+            days: {for (final d in s['repeat_days'] as List) d as int},
+            // Postgres sends a time as "07:00:00".
+            hour: int.parse((s['departure_time'] as String).substring(0, 2)),
+            minute: int.parse((s['departure_time'] as String).substring(3, 5)),
+          ),
+      ],
+      minNoticeMinutes: settings['min_notice_minutes'] as int,
+    );
+  }
+
+  /// Changes a ride's seats and, for a one-off ride, its departure time.
+  /// The database checks the seats against the car and the time against the minimum notice.
+  Future<void> updateRide(String rideId, {required int seats, DateTime? departureAt}) =>
+      _client.from('rides').update({
+        'seats_offered': seats,
+        if (departureAt != null) 'departure_at': departureAt.toUtc().toIso8601String(),
+      }).eq('id', rideId);
+
+  /// Cancels a ride. A cancelled ride can't be reopened (the database refuses).
+  Future<void> cancelRide(String rideId) =>
+      _client.from('rides').update({'status': 'cancelled'}).eq('id', rideId);
+
+  /// Stops a repeating ride: no more rides are added at night, and its upcoming
+  /// rides are cancelled. Stopping first means the nightly job can't add a new one in between.
+  Future<void> stopSeries(String seriesId) async {
+    await _client.from('ride_series').update({'is_active': false}).eq('id', seriesId);
+    await _client
+        .from('rides')
+        .update({'status': 'cancelled'})
+        .eq('series_id', seriesId)
+        .eq('status', 'scheduled')
+        .gt('departure_at', DateTime.now().toUtc().toIso8601String());
   }
 
   static String _two(int n) => n.toString().padLeft(2, '0');

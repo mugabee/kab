@@ -11,6 +11,7 @@ import 'features/profile/loading_screen.dart';
 import 'features/profile/my_profile.dart';
 import 'features/profile/profile_screen.dart';
 import 'features/profile/welcome_screen.dart';
+import 'features/rides/my_rides_screen.dart';
 import 'features/rides/post_ride_screen.dart';
 
 /// All the app's screens and their addresses.
@@ -52,6 +53,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/welcome', builder: (context, state) => const WelcomeScreen()),
       GoRoute(path: '/profile', builder: (context, state) => const ProfileScreen()),
       GoRoute(path: '/driver/apply', builder: (context, state) => const BecomeDriverScreen()),
+      GoRoute(path: '/rides', builder: (context, state) => const MyRidesScreen()),
       GoRoute(path: '/rides/new', builder: (context, state) => const PostRideScreen()),
       GoRoute(
         path: '/admin/drivers',

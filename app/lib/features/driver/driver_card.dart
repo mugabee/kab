@@ -75,12 +75,26 @@ class DriverCard extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(body),
             const SizedBox(height: 12),
+            // Wrap, not Row: with large text the buttons go on two lines instead of overflowing.
             Align(
               alignment: Alignment.centerRight,
-              child: FilledButton.tonal(
-                key: const Key('driver-card-button'),
-                onPressed: openForm,
-                child: Text(button),
+              child: Wrap(
+                alignment: WrapAlignment.end,
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  if (app?.status == DriverStatus.approved)
+                    OutlinedButton(
+                      key: const Key('my-rides-button'),
+                      onPressed: () => context.push('/rides'),
+                      child: Text(l10n.myRides),
+                    ),
+                  FilledButton.tonal(
+                    key: const Key('driver-card-button'),
+                    onPressed: openForm,
+                    child: Text(button),
+                  ),
+                ],
               ),
             ),
           ],

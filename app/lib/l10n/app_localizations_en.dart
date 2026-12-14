@@ -450,4 +450,83 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get myRides => 'Your rides';
+
+  @override
+  String get noRidesYet => 'No upcoming rides. Rides you post appear here.';
+
+  @override
+  String get repeatingRides => 'Repeating rides';
+
+  @override
+  String get everyDay => 'Every day';
+
+  @override
+  String everyDays(String days) {
+    return 'Every $days';
+  }
+
+  @override
+  String seatsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seats',
+      one: '1 seat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get seriesTimeNote =>
+      'This ride repeats every week. To change its time, stop the repeating ride and post a new one.';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get rideSaved => 'Changes saved';
+
+  @override
+  String get cancelRide => 'Cancel ride';
+
+  @override
+  String get cancelRideQuestion => 'Cancel this ride?';
+
+  @override
+  String get cancelRideBody =>
+      'Riders will no longer see it. A cancelled ride can\'t be reopened.';
+
+  @override
+  String get keepRide => 'Keep ride';
+
+  @override
+  String get rideCancelled => 'Ride cancelled';
+
+  @override
+  String get stopSeries => 'Stop';
+
+  @override
+  String get stopSeriesQuestion => 'Stop this repeating ride?';
+
+  @override
+  String stopSeriesBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'No new rides will be added, and its $count upcoming rides will be cancelled.',
+      one: 'No new rides will be added, and its upcoming ride will be cancelled.',
+      zero: 'No new rides will be added.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get keepSeries => 'Keep it';
+
+  @override
+  String get seriesStopped => 'Repeating ride stopped';
 }

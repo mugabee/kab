@@ -853,6 +853,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Repeating ride saved. 1 ride added for the next 7 days.} other{Repeating ride saved. {count} rides added for the next 7 days.}}'**
   String seriesSaved(int count);
+
+  /// No description provided for @myRides.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rides'**
+  String get myRides;
+
+  /// No description provided for @noRidesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming rides. Rides you post appear here.'**
+  String get noRidesYet;
+
+  /// No description provided for @repeatingRides.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating rides'**
+  String get repeatingRides;
+
+  /// No description provided for @everyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get everyDay;
+
+  /// No description provided for @everyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {days}'**
+  String everyDays(String days);
+
+  /// No description provided for @seatsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 seat} other{{count} seats}}'**
+  String seatsCount(int count);
+
+  /// No description provided for @seriesTimeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This ride repeats every week. To change its time, stop the repeating ride and post a new one.'**
+  String get seriesTimeNote;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveChanges;
+
+  /// No description provided for @rideSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved'**
+  String get rideSaved;
+
+  /// No description provided for @cancelRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel ride'**
+  String get cancelRide;
+
+  /// No description provided for @cancelRideQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this ride?'**
+  String get cancelRideQuestion;
+
+  /// No description provided for @cancelRideBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Riders will no longer see it. A cancelled ride can\'t be reopened.'**
+  String get cancelRideBody;
+
+  /// No description provided for @keepRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep ride'**
+  String get keepRide;
+
+  /// No description provided for @rideCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride cancelled'**
+  String get rideCancelled;
+
+  /// No description provided for @stopSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopSeries;
+
+  /// No description provided for @stopSeriesQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop this repeating ride?'**
+  String get stopSeriesQuestion;
+
+  /// No description provided for @stopSeriesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No new rides will be added.} =1{No new rides will be added, and its upcoming ride will be cancelled.} other{No new rides will be added, and its {count} upcoming rides will be cancelled.}}'**
+  String stopSeriesBody(int count);
+
+  /// No description provided for @keepSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get keepSeries;
+
+  /// No description provided for @seriesStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating ride stopped'**
+  String get seriesStopped;
 }
 
 class _AppLocalizationsDelegate
