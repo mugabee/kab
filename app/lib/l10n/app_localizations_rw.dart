@@ -810,4 +810,110 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get changeSearch => 'Hindura';
+
+  @override
+  String get groupChat => 'Ikiganiro cy\'itsinda';
+
+  @override
+  String get chatEmpty =>
+      'Nta butumwa buraza. Vuga aho uri butegerereze, cyangwa ubaze ikibazo.';
+
+  @override
+  String get chatHint => 'Ubutumwa';
+
+  @override
+  String get chatSend => 'Ohereza';
+
+  @override
+  String get chatDriverTag => 'Umushoferi';
+
+  @override
+  String get chatNotSent =>
+      'Ubutumwa ntibwoherejwe. Reba murandasi wongere ugerageze.';
+
+  @override
+  String get chatNotMember =>
+      'Abari muri uru rugendo bonyine ni bo basoma iki kiganiro.';
+
+  @override
+  String get peopleInRide => 'Abari muri uru rugendo';
+
+  @override
+  String reportPerson(String name) {
+    return 'Tanga ikirego kuri $name';
+  }
+
+  @override
+  String reportIntro(String name) {
+    return 'Tubwire ibyabaye. $name ntazamenya uwatanze ikirego.';
+  }
+
+  @override
+  String get reasonUnsafeDriving => 'Gutwara nabi';
+
+  @override
+  String get reasonHarassment => 'Guhohotera cyangwa gutera ubwoba';
+
+  @override
+  String get reasonInappropriateMessages => 'Ubutumwa budakwiye';
+
+  @override
+  String get reasonNoShow => 'Ntiyaje';
+
+  @override
+  String get reasonOther => 'Ikindi';
+
+  @override
+  String get reportDetails => 'Ibyabaye (si ngombwa)';
+
+  @override
+  String get sendReport => 'Ohereza ikirego';
+
+  @override
+  String get reportSent =>
+      'Ikirego cyoherejwe. Murakoze, itsinda rya KAB rizakireba.';
+
+  @override
+  String get reportsTitle => 'Ibirego';
+
+  @override
+  String reportsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ibirego $count bifunguye',
+      one: 'Ikirego 1 gifunguye',
+      zero: 'Nta kirego gifunguye',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noOpenReports => 'Nta kirego gifunguye.';
+
+  @override
+  String reportLine(String reporter, String reported) {
+    return '$reporter yareze $reported';
+  }
+
+  @override
+  String get markResolved => 'Byakemutse';
+
+  @override
+  String suspendUser(String name) {
+    return 'Hagarika $name';
+  }
+
+  @override
+  String get userSuspended => 'Yahagaritswe';
+
+  @override
+  String suspendQuestion(String name) {
+    return 'Uhagarika $name?';
+  }
+
+  @override
+  String suspendBody(String name) {
+    return '$name ntazashobora gutanga, kwifatanya cyangwa kwandika mu biganiro kugeza umuyobozi akuyeho ihagarikwa.';
+  }
 }

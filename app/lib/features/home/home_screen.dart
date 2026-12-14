@@ -9,6 +9,7 @@ import '../driver/driver_card.dart';
 import '../trips/rider_card.dart';
 import '../profile/avatar.dart';
 import '../profile/my_profile.dart';
+import '../safety/reports_screen.dart';
 import '../../theme/kab_theme.dart';
 import 'server_status.dart';
 
@@ -38,7 +39,12 @@ class HomeScreen extends ConsumerWidget {
             const SizedBox(height: 24),
             const KabLogo(),
             const SizedBox(height: 32),
-            if (profile?.isAdmin ?? false) ...[const AdminCard(), const SizedBox(height: 16)],
+            if (profile?.isAdmin ?? false) ...[
+              const AdminCard(),
+              const SizedBox(height: 16),
+              const ReportsCard(),
+              const SizedBox(height: 16),
+            ],
             const RiderCard(),
             const SizedBox(height: 16),
             const DriverCard(),

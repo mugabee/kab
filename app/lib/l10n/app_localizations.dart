@@ -1393,6 +1393,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change'**
   String get changeSearch;
+
+  /// No description provided for @groupChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Group chat'**
+  String get groupChat;
+
+  /// No description provided for @chatEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet. Say where you will wait, or ask a question.'**
+  String get chatEmpty;
+
+  /// No description provided for @chatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get chatHint;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// No description provided for @chatDriverTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver'**
+  String get chatDriverTag;
+
+  /// No description provided for @chatNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Message not sent. Check your connection and try again.'**
+  String get chatNotSent;
+
+  /// No description provided for @chatNotMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Only people in this ride can read its chat.'**
+  String get chatNotMember;
+
+  /// No description provided for @peopleInRide.
+  ///
+  /// In en, this message translates to:
+  /// **'People in this ride'**
+  String get peopleInRide;
+
+  /// No description provided for @reportPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Report {name}'**
+  String reportPerson(String name);
+
+  /// No description provided for @reportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what happened. {name} will not see who reported them.'**
+  String reportIntro(String name);
+
+  /// No description provided for @reasonUnsafeDriving.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsafe driving'**
+  String get reasonUnsafeDriving;
+
+  /// No description provided for @reasonHarassment.
+  ///
+  /// In en, this message translates to:
+  /// **'Harassment or threats'**
+  String get reasonHarassment;
+
+  /// No description provided for @reasonInappropriateMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Inappropriate messages'**
+  String get reasonInappropriateMessages;
+
+  /// No description provided for @reasonNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not show up'**
+  String get reasonNoShow;
+
+  /// No description provided for @reasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get reasonOther;
+
+  /// No description provided for @reportDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened (optional)'**
+  String get reportDetails;
+
+  /// No description provided for @sendReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get sendReport;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent. Thank you, the KAB team will look at it.'**
+  String get reportSent;
+
+  /// No description provided for @reportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get reportsTitle;
+
+  /// No description provided for @reportsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No open reports} =1{1 open report} other{{count} open reports}}'**
+  String reportsWaiting(int count);
+
+  /// No description provided for @noOpenReports.
+  ///
+  /// In en, this message translates to:
+  /// **'No open reports.'**
+  String get noOpenReports;
+
+  /// No description provided for @reportLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{reporter} reported {reported}'**
+  String reportLine(String reporter, String reported);
+
+  /// No description provided for @markResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as resolved'**
+  String get markResolved;
+
+  /// No description provided for @suspendUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend {name}'**
+  String suspendUser(String name);
+
+  /// No description provided for @userSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get userSuspended;
+
+  /// No description provided for @suspendQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend {name}?'**
+  String suspendQuestion(String name);
+
+  /// No description provided for @suspendBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will not be able to post, join or write in chats until an admin lifts the suspension.'**
+  String suspendBody(String name);
 }
 
 class _AppLocalizationsDelegate

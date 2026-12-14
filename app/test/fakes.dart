@@ -12,6 +12,8 @@ import 'package:kab/features/profile/profile_repository.dart';
 import 'package:kab/features/driver/fuel.dart';
 import 'package:kab/features/rides/ride_repository.dart';
 import 'package:kab/features/trips/trip_repository.dart';
+import 'package:kab/features/chat/chat_repository.dart';
+import 'package:kab/features/safety/safety_repository.dart';
 import 'package:kab/l10n/language.dart';
 
 /// Sign-in: the code 123456 always works, nothing else does.
@@ -303,6 +305,82 @@ class FakeTripRepository implements TripRepository {
   Future<List<MyBooking>> myBookings() async => List.of(bookings);
 }
 
+/// A ride's group chat in memory. Sending adds the message and tells listeners, like Realtime.
+/// [incoming] imitates someone else writing.
+class FakeChatRepository implements ChatRepository {
+  FakeChatRepository({List<RideMember>? members}) : membersList = members ?? [];
+
+  final List<ChatMessage> messagesList = [];
+  final List<RideMember> membersList;
+  final _changes = StreamController<void>.broadcast();
+  bool failSend = false;
+
+  void incoming(String senderId, String firstName, String body, {bool isDriver = false}) {
+    messagesList.add(ChatMessage(
+      id: 'm${messagesList.length + 1}',
+      senderId: senderId,
+      firstName: firstName,
+      isDriver: isDriver,
+      mine: false,
+      body: body,
+      sentAt: DateTime.now().toUtc(),
+    ));
+    _changes.add(null);
+  }
+
+  @override
+  Future<List<ChatMessage>> messages(String rideId) async => List.of(messagesList);
+
+  @override
+  Future<void> send(String rideId, String body) async {
+    if (failSend) throw Exception('offline');
+    messagesList.add(ChatMessage(
+      id: 'm${messagesList.length + 1}',
+      senderId: 'user-1',
+      firstName: 'Me',
+      isDriver: false,
+      mine: true,
+      body: body,
+      sentAt: DateTime.now().toUtc(),
+    ));
+    _changes.add(null);
+  }
+
+  @override
+  Future<List<RideMember>> members(String rideId) async => List.of(membersList);
+
+  @override
+  Stream<void> changes(String rideId) => _changes.stream;
+}
+
+/// Reports in memory.
+class FakeSafetyRepository implements SafetyRepository {
+  FakeSafetyRepository([List<OpenReport>? open]) : open = open ?? [];
+
+  final List<OpenReport> open;
+  final reports = <({String userId, String rideId, ReportReason reason, String? details})>[];
+  final resolved = <String>[];
+  final suspended = <String>[];
+
+  @override
+  Future<void> report({required String userId, required String rideId, required ReportReason reason, String? details}) async =>
+      reports.add((userId: userId, rideId: rideId, reason: reason, details: details));
+
+  @override
+  Future<List<OpenReport>> openReports() async => List.of(open);
+
+  @override
+  Future<void> resolve(String reportId, {String? note}) async {
+    resolved.add(reportId);
+    open.removeWhere((r) => r.id == reportId);
+  }
+
+  @override
+  Future<void> setSuspended(String userId, bool suspended) async {
+    if (suspended) this.suspended.add(userId);
+  }
+}
+
 /// Overrides that swap the real server for the fakes above.
 /// [signedOutLanguage] is the language picked on the sign-in screen: most
 /// tests use English so they can look for English text; null = the real default.
@@ -315,8 +393,12 @@ List<Override> fakeServer(
   FakeAdminRepository? admin,
   FakeRideRepository? rides,
   FakeTripRepository? trips,
+  FakeChatRepository? chat,
+  FakeSafetyRepository? safety,
 }) =>
     [
+      chatRepositoryProvider.overrideWithValue(chat ?? FakeChatRepository()),
+      safetyRepositoryProvider.overrideWithValue(safety ?? FakeSafetyRepository()),
       tripRepositoryProvider.overrideWithValue(trips ?? FakeTripRepository()),
       rideRepositoryProvider.overrideWithValue(rides ?? FakeRideRepository()),
       adminRepositoryProvider.overrideWithValue(admin ?? FakeAdminRepository()),

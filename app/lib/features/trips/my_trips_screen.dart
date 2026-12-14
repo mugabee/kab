@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/language.dart';
@@ -230,16 +231,29 @@ class _TripCardState extends ConsumerState<_TripCard> {
               Text(l10n.pinNote, style: muted),
               Text(l10n.payDriverDirectly(_b.driverFirstName), style: muted),
               const SizedBox(height: 8),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: TextButton(
-                  key: Key('leave-${_b.bookingId}'),
-                  onPressed: _leaving ? null : _leave,
-                  style: TextButton.styleFrom(
-                    foregroundColor: theme.colorScheme.error,
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                children: [
+                  OutlinedButton.icon(
+                    key: Key('chat-${_b.bookingId}'),
+                    onPressed: () => context.push(
+                      '/chat/${_b.rideId}',
+                      extra: '${_b.pickupLabel} → ${_b.dropoffLabel}',
+                    ),
+                    icon: const Icon(Icons.chat_bubble_outline),
+                    label: Text(l10n.groupChat),
                   ),
-                  child: Text(l10n.leaveRide),
-                ),
+                  TextButton(
+                    key: Key('leave-${_b.bookingId}'),
+                    onPressed: _leaving ? null : _leave,
+                    style: TextButton.styleFrom(
+                      foregroundColor: theme.colorScheme.error,
+                    ),
+                    child: Text(l10n.leaveRide),
+                  ),
+                ],
               ),
             ] else ...[
               const SizedBox(height: 8),

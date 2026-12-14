@@ -807,4 +807,109 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get changeSearch => 'Change';
+
+  @override
+  String get groupChat => 'Group chat';
+
+  @override
+  String get chatEmpty =>
+      'No messages yet. Say where you will wait, or ask a question.';
+
+  @override
+  String get chatHint => 'Message';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String get chatDriverTag => 'Driver';
+
+  @override
+  String get chatNotSent =>
+      'Message not sent. Check your connection and try again.';
+
+  @override
+  String get chatNotMember => 'Only people in this ride can read its chat.';
+
+  @override
+  String get peopleInRide => 'People in this ride';
+
+  @override
+  String reportPerson(String name) {
+    return 'Report $name';
+  }
+
+  @override
+  String reportIntro(String name) {
+    return 'Tell us what happened. $name will not see who reported them.';
+  }
+
+  @override
+  String get reasonUnsafeDriving => 'Unsafe driving';
+
+  @override
+  String get reasonHarassment => 'Harassment or threats';
+
+  @override
+  String get reasonInappropriateMessages => 'Inappropriate messages';
+
+  @override
+  String get reasonNoShow => 'Did not show up';
+
+  @override
+  String get reasonOther => 'Something else';
+
+  @override
+  String get reportDetails => 'What happened (optional)';
+
+  @override
+  String get sendReport => 'Send report';
+
+  @override
+  String get reportSent =>
+      'Report sent. Thank you, the KAB team will look at it.';
+
+  @override
+  String get reportsTitle => 'Reports';
+
+  @override
+  String reportsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open reports',
+      one: '1 open report',
+      zero: 'No open reports',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noOpenReports => 'No open reports.';
+
+  @override
+  String reportLine(String reporter, String reported) {
+    return '$reporter reported $reported';
+  }
+
+  @override
+  String get markResolved => 'Mark as resolved';
+
+  @override
+  String suspendUser(String name) {
+    return 'Suspend $name';
+  }
+
+  @override
+  String get userSuspended => 'Suspended';
+
+  @override
+  String suspendQuestion(String name) {
+    return 'Suspend $name?';
+  }
+
+  @override
+  String suspendBody(String name) {
+    return '$name will not be able to post, join or write in chats until an admin lifts the suspension.';
+  }
 }

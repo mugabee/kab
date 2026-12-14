@@ -340,6 +340,17 @@ class _RideSheetState extends ConsumerState<_RideSheet> {
               Text(l10n.ridersJoined, style: theme.textTheme.titleMedium),
               const SizedBox(height: 8),
               _RidersList(rideId: _ride.id),
+              const SizedBox(height: 8),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: OutlinedButton.icon(
+                  key: const Key('ride-chat'),
+                  onPressed: () =>
+                      context.push('/chat/${_ride.id}', extra: '${_ride.pickupLabel} → ${_ride.dropoffLabel}'),
+                  icon: const Icon(Icons.chat_bubble_outline),
+                  label: Text(l10n.groupChat),
+                ),
+              ),
             ],
 
             if (_error != null) ...[

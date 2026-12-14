@@ -35,6 +35,8 @@ class AdminCard extends ConsumerWidget {
         subtitle: waiting == null ? null : Text(l10n.adminWaiting(waiting)),
         trailing: const Icon(Icons.chevron_right),
         onTap: () async {
+          // Load the list afresh: this card keeps the last answer, which may be old.
+          ref.invalidate(pendingApplicationsProvider);
           await context.push('/admin/drivers');
           ref.invalidate(pendingApplicationsProvider); // refresh the count
         },
