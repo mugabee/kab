@@ -594,10 +594,14 @@ class _PlaceInput extends StatelessWidget {
                 ],
               ),
             ),
-            TextButton(
-              key: Key('$keyName-map-button'),
-              onPressed: onPick,
-              child: Text(chosen ? l10n.changePlace : l10n.chooseOnMap),
+            // Flexible: with large text the button's words wrap instead of
+            // pushing the row off the screen.
+            Flexible(
+              child: TextButton(
+                key: Key('$keyName-map-button'),
+                onPressed: onPick,
+                child: Text(chosen ? l10n.changePlace : l10n.chooseOnMap, textAlign: TextAlign.end),
+              ),
             ),
           ],
         ),

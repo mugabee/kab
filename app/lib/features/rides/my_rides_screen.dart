@@ -140,7 +140,11 @@ class _RideCard extends ConsumerWidget {
                       children: [
                         Icon(Icons.repeat, size: 16, color: muted?.color),
                         const SizedBox(width: 4),
-                        Text(l10n.everyDays(formatDays(series!.days, _dayNames(context), l10n.everyDay)), style: muted),
+                        // Flexible: with large text the days wrap instead of running off the card.
+                        Flexible(
+                          child: Text(l10n.everyDays(formatDays(series!.days, _dayNames(context), l10n.everyDay)),
+                              style: muted),
+                        ),
                       ],
                     ),
                 ],
