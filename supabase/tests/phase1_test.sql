@@ -135,7 +135,9 @@ select lives_ok($$ insert into public.ride_series (driver_id, vehicle_id, pickup
                 'a driver can create a weekday repeating ride');
 reset role;
 
-select ok(public.generate_series_rides(7) between 4 and 6, 'the weekday series creates 4 to 6 rides over the next 8 days');
+select ok((select count(*)::int from public.rides r join public.vehicles v on v.id = r.vehicle_id
+           where r.series_id is not null and v.plate = 'RAD123A') between 4 and 6,
+          'saving the weekday series creates 4 to 6 rides over the next 8 days');
 select is(public.generate_series_rides(7), 0, 'running the generator again creates no duplicates');
 select is((select count(*)::int from public.rides r
            where r.series_id is not null

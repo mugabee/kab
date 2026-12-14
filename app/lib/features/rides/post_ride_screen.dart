@@ -81,6 +81,8 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
   GeoPoint? _dropoff;
   DateTime? _date; // a Kigali calendar day
   TimeOfDay? _time; // Kigali wall-clock time
+  bool _repeat = false; // false: once on _date; true: every week on _days
+  Set<int> _days = {1, 2, 3, 4, 5}; // 1 = Monday ... 7 = Sunday; weekdays to start with
   late DriverCar _car = widget.setup.cars.first;
   late int _seats = _car.passengerSeats;
 
@@ -199,6 +201,12 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
 
   String? get _whenError {
     final l10n = context.l10n;
+    if (_repeat) {
+      // Trips too soon are skipped by the database; it starts with the next one.
+      if (_days.isEmpty) return l10n.daysRequired;
+      if (_time == null) return l10n.timeRequired;
+      return null;
+    }
     final departure = _departure;
     if (departure == null) return l10n.whenRequired;
     final earliest = DateTime.now().add(Duration(minutes: widget.setup.minNoticeMinutes));
@@ -225,18 +233,37 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
     final l10n = context.l10n;
     setState(() => _posting = true);
     try {
-      await ref.read(rideRepositoryProvider).post(RideDraft(
-            carId: _car.id,
-            pickup: _pickup!,
-            pickupLabel: _pickupLabel.text,
-            dropoff: _dropoff!,
-            dropoffLabel: _dropoffLabel.text,
-            departureAt: _departure!,
-            seats: _seats,
-            tripFare: _fare!,
-          ));
+      final rides = ref.read(rideRepositoryProvider);
+      final String done;
+      if (_repeat) {
+        final made = await rides.postSeries(SeriesDraft(
+          carId: _car.id,
+          pickup: _pickup!,
+          pickupLabel: _pickupLabel.text,
+          dropoff: _dropoff!,
+          dropoffLabel: _dropoffLabel.text,
+          days: _days,
+          hour: _time!.hour,
+          minute: _time!.minute,
+          seats: _seats,
+          tripFare: _fare!,
+        ));
+        done = l10n.seriesSaved(made);
+      } else {
+        await rides.post(RideDraft(
+          carId: _car.id,
+          pickup: _pickup!,
+          pickupLabel: _pickupLabel.text,
+          dropoff: _dropoff!,
+          dropoffLabel: _dropoffLabel.text,
+          departureAt: _departure!,
+          seats: _seats,
+          tripFare: _fare!,
+        ));
+        done = l10n.ridePosted;
+      }
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.ridePosted)));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(done)));
       context.pop();
     } catch (error) {
       if (!mounted) return;
@@ -303,19 +330,35 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
             ),
 
           section(l10n.whenSection),
+          SegmentedButton<bool>(
+            key: const Key('repeat-choice'),
+            segments: [
+              ButtonSegment(value: false, label: Text(l10n.repeatOnce)),
+              ButtonSegment(value: true, label: Text(l10n.repeatWeekly)),
+            ],
+            selected: {_repeat},
+            onSelectionChanged: (choice) => setState(() => _repeat = choice.first),
+          ),
+          const SizedBox(height: 12),
+          if (_repeat) ...[
+            _WeekdayChips(days: _days, onChanged: (days) => setState(() => _days = days)),
+            const SizedBox(height: 8),
+          ],
           Row(
             children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  key: const Key('date-button'),
-                  onPressed: _pickDate,
-                  icon: const Icon(Icons.calendar_today, size: 18),
-                  label: Text(_date == null
-                      ? l10n.chooseDate
-                      : formatKigaliDate(kigaliToUtc(_date!, 12, 0))),
+              if (!_repeat) ...[
+                Expanded(
+                  child: OutlinedButton.icon(
+                    key: const Key('date-button'),
+                    onPressed: _pickDate,
+                    icon: const Icon(Icons.calendar_today, size: 18),
+                    label: Text(_date == null
+                        ? l10n.chooseDate
+                        : formatKigaliDate(kigaliToUtc(_date!, 12, 0))),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 12),
+                const SizedBox(width: 12),
+              ],
               Expanded(
                 child: OutlinedButton.icon(
                   key: const Key('time-button'),
@@ -331,7 +374,11 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Text(
-              show && _whenError != null ? _whenError! : l10n.kigaliTimeNote(widget.setup.minNoticeMinutes),
+              show && _whenError != null
+                  ? _whenError!
+                  : _repeat
+                      ? l10n.repeatNote
+                      : l10n.kigaliTimeNote(widget.setup.minNoticeMinutes),
               key: const Key('when-note'),
               style: theme.textTheme.bodySmall?.copyWith(color: show && _whenError != null ? theme.colorScheme.error : null),
             ),
@@ -471,6 +518,32 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
         ),
         const SizedBox(height: 4),
         Text(l10n.perSeatExplain, style: theme.textTheme.bodySmall),
+      ],
+    );
+  }
+}
+
+/// Monday to Sunday, each on or off. At least one must stay on (the screen says so if not).
+class _WeekdayChips extends StatelessWidget {
+  const _WeekdayChips({required this.days, required this.onChanged});
+
+  final Set<int> days;
+  final ValueChanged<Set<int>> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final names = context.l10n.weekdaysShort.split(','); // Monday first
+    return Wrap(
+      spacing: 8,
+      runSpacing: 4,
+      children: [
+        for (var day = 1; day <= 7; day++)
+          FilterChip(
+            key: Key('day-$day'),
+            label: Text(names[day - 1].trim()),
+            selected: days.contains(day),
+            onSelected: (on) => onChanged(on ? ({...days, day}) : (days.toSet()..remove(day))),
+          ),
       ],
     );
   }

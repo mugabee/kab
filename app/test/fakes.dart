@@ -154,6 +154,7 @@ class FakeRideRepository implements RideRepository {
   int suggested;
   int distanceM = 4000;
   final posted = <RideDraft>[];
+  final postedSeries = <SeriesDraft>[];
   final quotes = <int?>[]; // the fare asked about in each quote
   PostgrestException? postError;
 
@@ -184,6 +185,13 @@ class FakeRideRepository implements RideRepository {
   Future<void> post(RideDraft ride) async {
     if (postError != null) throw postError!;
     posted.add(ride);
+  }
+
+  @override
+  Future<int> postSeries(SeriesDraft series) async {
+    if (postError != null) throw postError!;
+    postedSeries.add(series);
+    return series.days.length; // one ride per chosen day in the next week
   }
 }
 

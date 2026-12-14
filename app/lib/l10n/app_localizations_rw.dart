@@ -421,4 +421,36 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get checkMarkedItems => 'Reba ibyanditswe mu ibara ritukura hejuru.';
+
+  @override
+  String get repeatOnce => 'Rimwe';
+
+  @override
+  String get repeatWeekly => 'Buri cyumweru';
+
+  @override
+  String get weekdaysShort =>
+      'Mbere,Kabiri,Gatatu,Kane,Gatanu,Gatandatu,Cyumweru';
+
+  @override
+  String get daysRequired => 'Hitamo nibura umunsi umwe.';
+
+  @override
+  String get timeRequired => 'Hitamo isaha yo guhaguruka.';
+
+  @override
+  String get repeatNote =>
+      'Isaha y\'i Kigali. Ingendo zishyirwaho iminsi 7 iri imbere, hanyuma buri joro.';
+
+  @override
+  String seriesSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Urugendo rusubirwamo rwabitswe. Ingendo $count zongewe mu minsi 7 iri imbere.',
+      one: 'Urugendo rusubirwamo rwabitswe. Urugendo 1 rwongewe mu minsi 7 iri imbere.',
+    );
+    return '$_temp0';
+  }
 }

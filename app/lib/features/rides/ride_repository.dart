@@ -87,6 +87,34 @@ class RideDraft {
   final int tripFare;
 }
 
+/// A ride that repeats every week on the chosen days (a row in ride_series).
+/// The database makes the actual rides from it, for the next 7 days and then every night.
+class SeriesDraft {
+  const SeriesDraft({
+    required this.carId,
+    required this.pickup,
+    required this.pickupLabel,
+    required this.dropoff,
+    required this.dropoffLabel,
+    required this.days,
+    required this.hour,
+    required this.minute,
+    required this.seats,
+    required this.tripFare,
+  });
+
+  final String carId;
+  final GeoPoint pickup;
+  final String pickupLabel;
+  final GeoPoint dropoff;
+  final String dropoffLabel;
+  final Set<int> days; // 1 = Monday ... 7 = Sunday
+  final int hour; // Kigali time
+  final int minute;
+  final int seats;
+  final int tripFare;
+}
+
 /// Why the database refused a ride, so the screen can say it clearly.
 enum PostRideProblem { fareOutOfRange, tooSoon, tooManySeats, notApproved, other }
 
@@ -153,6 +181,30 @@ class RideRepository {
         'seats_offered': ride.seats,
         'trip_fare_rwf': ride.tripFare,
       });
+
+  /// Saves a repeating ride and returns how many rides the database made from it.
+  Future<int> postSeries(SeriesDraft series) async {
+    final row = await _client
+        .from('ride_series')
+        .insert({
+          'driver_id': _userId,
+          'vehicle_id': series.carId,
+          'pickup': series.pickup.ewkt,
+          'pickup_label': series.pickupLabel.trim(),
+          'dropoff': series.dropoff.ewkt,
+          'dropoff_label': series.dropoffLabel.trim(),
+          'departure_time': '${_two(series.hour)}:${_two(series.minute)}',
+          'repeat_days': (series.days.toList()..sort()),
+          'seats_offered': series.seats,
+          'trip_fare_rwf': series.tripFare,
+        })
+        .select('id')
+        .single();
+    final rides = await _client.from('rides').select('id').eq('series_id', row['id'] as String);
+    return rides.length;
+  }
+
+  static String _two(int n) => n.toString().padLeft(2, '0');
 }
 
 final rideRepositoryProvider = Provider<RideRepository>(

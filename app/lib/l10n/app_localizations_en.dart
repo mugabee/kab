@@ -420,4 +420,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkMarkedItems => 'Check the items marked in red above.';
+
+  @override
+  String get repeatOnce => 'Once';
+
+  @override
+  String get repeatWeekly => 'Every week';
+
+  @override
+  String get weekdaysShort => 'Mon,Tue,Wed,Thu,Fri,Sat,Sun';
+
+  @override
+  String get daysRequired => 'Choose at least one day.';
+
+  @override
+  String get timeRequired => 'Choose the time of departure.';
+
+  @override
+  String get repeatNote =>
+      'Kigali time. Rides are added for the next 7 days, then every night.';
+
+  @override
+  String seriesSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Repeating ride saved. $count rides added for the next 7 days.',
+      one: 'Repeating ride saved. 1 ride added for the next 7 days.',
+    );
+    return '$_temp0';
+  }
 }

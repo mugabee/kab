@@ -160,5 +160,14 @@
   "notApprovedDriver": "Only approved drivers can post rides.",
   "postRideButton": "Post ride",
   "ridePosted": "Ride posted!",
-  "checkMarkedItems": "Check the items marked in red above."
+  "checkMarkedItems": "Check the items marked in red above.",
+  "repeatOnce": "Once",
+  "repeatWeekly": "Every week",
+  "weekdaysShort": "Mon,Tue,Wed,Thu,Fri,Sat,Sun",
+  "@weekdaysShort": { "description": "Short day names, Monday first, separated by commas" },
+  "daysRequired": "Choose at least one day.",
+  "timeRequired": "Choose the time of departure.",
+  "repeatNote": "Kigali time. Rides are added for the next 7 days, then every night.",
+  "seriesSaved": "{count, plural, =1{Repeating ride saved. 1 ride added for the next 7 days.} other{Repeating ride saved. {count} rides added for the next 7 days.}}",
+  "@seriesSaved": { "placeholders": { "count": { "type": "int" } } }
 }

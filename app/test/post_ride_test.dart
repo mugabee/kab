@@ -199,6 +199,53 @@ void main() {
     expect(tester.testTextInput.isVisible, isFalse, reason: 'closing the time picker must not reopen the keyboard');
   });
 
+  Future<void> chooseWeekly(WidgetTester tester) async {
+    await tapKey(tester, 'pickup-map-button');
+    await tester.enterText(inForm('pickup-label'), 'Kicukiro centre');
+    await tapKey(tester, 'dropoff-map-button');
+    await tester.enterText(inForm('dropoff-label'), 'Kacyiru');
+    await show(tester, 'repeat-choice');
+    await tester.tap(find.text('Every week'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('a weekly ride is saved with the chosen days and time', (tester) async {
+    await openPostRide(tester);
+    await chooseWeekly(tester);
+    expect(inForm('date-button'), findsNothing, reason: 'a weekly ride has days, not a date');
+    for (final day in [1, 2, 3, 4, 5]) {
+      expect(tester.widget<FilterChip>(inForm('day-$day')).selected, isTrue, reason: 'weekdays are on to start with');
+    }
+    await tapKey(tester, 'day-1'); // Monday off
+    await tapKey(tester, 'day-6'); // Saturday on
+    await tapKey(tester, 'time-button');
+    await tapKey(tester, 'post-ride-button');
+
+    expect(rides.posted, isEmpty, reason: 'no single ride');
+    final series = rides.postedSeries.single;
+    expect(series.days, {2, 3, 4, 5, 6});
+    expect((series.hour, series.minute), (8, 0));
+    expect(series.seats, 4);
+    expect(series.tripFare, 3000);
+    expect(series.pickupLabel, 'Kicukiro centre');
+    expect(find.text('Repeating ride saved. 5 rides added for the next 7 days.'), findsOneWidget);
+  });
+
+  testWidgets('a weekly ride needs at least one day and a time', (tester) async {
+    await openPostRide(tester);
+    await chooseWeekly(tester);
+    for (final day in [1, 2, 3, 4, 5]) {
+      await tapKey(tester, 'day-$day');
+    }
+    await tapKey(tester, 'post-ride-button');
+    await show(tester, 'when-note');
+    expect(find.text('Choose at least one day.'), findsOneWidget);
+    await tapKey(tester, 'day-3');
+    await show(tester, 'when-note');
+    expect(find.text('Choose the time of departure.'), findsOneWidget);
+    expect(rides.postedSeries, isEmpty);
+  });
+
   testWidgets('a time that is too soon is caught before sending', (tester) async {
     final today = nowInKigali();
     pickedDate = DateTime(today.year, today.month, today.day);

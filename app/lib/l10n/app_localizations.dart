@@ -811,6 +811,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check the items marked in red above.'**
   String get checkMarkedItems;
+
+  /// No description provided for @repeatOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Once'**
+  String get repeatOnce;
+
+  /// No description provided for @repeatWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get repeatWeekly;
+
+  /// Short day names, Monday first, separated by commas
+  ///
+  /// In en, this message translates to:
+  /// **'Mon,Tue,Wed,Thu,Fri,Sat,Sun'**
+  String get weekdaysShort;
+
+  /// No description provided for @daysRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one day.'**
+  String get daysRequired;
+
+  /// No description provided for @timeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the time of departure.'**
+  String get timeRequired;
+
+  /// No description provided for @repeatNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Kigali time. Rides are added for the next 7 days, then every night.'**
+  String get repeatNote;
+
+  /// No description provided for @seriesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Repeating ride saved. 1 ride added for the next 7 days.} other{Repeating ride saved. {count} rides added for the next 7 days.}}'**
+  String seriesSaved(int count);
 }
 
 class _AppLocalizationsDelegate

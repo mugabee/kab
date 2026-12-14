@@ -216,5 +216,19 @@
   "ridePosted": "Urugendo rwatangajwe!",
   "@ridePosted": { "description": "TODO(rw): please check" },
   "checkMarkedItems": "Reba ibyanditswe mu ibara ritukura hejuru.",
-  "@checkMarkedItems": { "description": "TODO(rw): please check" }
+  "@checkMarkedItems": { "description": "TODO(rw): please check" },
+  "repeatOnce": "Rimwe",
+  "@repeatOnce": { "description": "TODO(rw): please check" },
+  "repeatWeekly": "Buri cyumweru",
+  "@repeatWeekly": { "description": "TODO(rw): please check" },
+  "weekdaysShort": "Mbere,Kabiri,Gatatu,Kane,Gatanu,Gatandatu,Cyumweru",
+  "@weekdaysShort": { "description": "TODO(rw): please check" },
+  "daysRequired": "Hitamo nibura umunsi umwe.",
+  "@daysRequired": { "description": "TODO(rw): please check" },
+  "timeRequired": "Hitamo isaha yo guhaguruka.",
+  "@timeRequired": { "description": "TODO(rw): please check" },
+  "repeatNote": "Isaha y'i Kigali. Ingendo zishyirwaho iminsi 7 iri imbere, hanyuma buri joro.",
+  "@repeatNote": { "description": "TODO(rw): please check" },
+  "seriesSaved": "{count, plural, =1{Urugendo rusubirwamo rwabitswe. Urugendo 1 rwongewe mu minsi 7 iri imbere.} other{Urugendo rusubirwamo rwabitswe. Ingendo {count} zongewe mu minsi 7 iri imbere.}}",
+  "@seriesSaved": { "description": "TODO(rw): please check" }
 }
