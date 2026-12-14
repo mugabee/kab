@@ -3,9 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'l10n/language.dart';
 import 'router.dart';
-
-/// KAB's brand colour, used to generate the whole colour scheme.
-const _brandColor = Color(0xFF0B7A55); // green
+import 'theme/kab_theme.dart';
 
 class KabApp extends ConsumerWidget {
   const KabApp({super.key});
@@ -15,9 +13,10 @@ class KabApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'KAB',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: _brandColor),
-      ),
+      // Light or dark follows the phone's setting.
+      theme: KabTheme.light(),
+      darkTheme: KabTheme.dark(),
+      themeMode: ThemeMode.system,
       locale: Locale(ref.watch(appLanguageProvider)),
       supportedLocales: appSupportedLocales,
       localizationsDelegates: appLocalizationsDelegates,

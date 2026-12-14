@@ -70,7 +70,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save. Check your connection and try again.';
 
   @override
-  String get welcomeTitle => 'Welcome to KAB!';
+  String get welcomeTitle => 'Welcome to KAB';
 
   @override
   String get welcomeSubtitle =>
@@ -156,7 +156,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editApplication => 'Edit application';
 
   @override
-  String get driverApprovedTitle => 'You are a KAB driver!';
+  String get driverApprovedTitle => 'You are a KAB driver';
 
   @override
   String get driverApprovedBody =>
@@ -416,7 +416,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get postRideButton => 'Post ride';
 
   @override
-  String get ridePosted => 'Ride posted!';
+  String get ridePosted => 'Ride posted';
 
   @override
   String get checkMarkedItems => 'Check the items marked in red above.';

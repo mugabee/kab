@@ -70,7 +70,7 @@ class AppLocalizationsRw extends AppLocalizations {
       'Ntibyabitswe. Reba interineti yawe hanyuma wongere ugerageze.';
 
   @override
-  String get welcomeTitle => 'Murakaza neza kuri KAB!';
+  String get welcomeTitle => 'Murakaza neza kuri KAB';
 
   @override
   String get welcomeSubtitle =>
@@ -156,7 +156,7 @@ class AppLocalizationsRw extends AppLocalizations {
   String get editApplication => 'Hindura ubusabe';
 
   @override
-  String get driverApprovedTitle => 'Uri umushoferi wa KAB!';
+  String get driverApprovedTitle => 'Uri umushoferi wa KAB';
 
   @override
   String get driverApprovedBody =>
@@ -417,7 +417,7 @@ class AppLocalizationsRw extends AppLocalizations {
   String get postRideButton => 'Tangaza urugendo';
 
   @override
-  String get ridePosted => 'Urugendo rwatangajwe!';
+  String get ridePosted => 'Urugendo rwatangajwe';
 
   @override
   String get checkMarkedItems => 'Reba ibyanditswe mu ibara ritukura hejuru.';

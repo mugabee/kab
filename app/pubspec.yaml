@@ -63,6 +63,20 @@ flutter:
   # Builds the translation code from lib/l10n/*.arb
   generate: true
 
+  # KAB fonts (SIL Open Font License, see assets/fonts/*-OFL.txt and THIRD_PARTY_NOTICES.md).
+  # Inter is used on Android; iPhone uses its system font. Playfair Display is for the logo only.
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
+    - family: PlayfairDisplay
+      fonts:
+        - asset: assets/fonts/PlayfairDisplay.ttf
+
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.

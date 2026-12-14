@@ -182,7 +182,7 @@ void main() {
     expect(ride.tripFare, 3000);
     expect(ride.carId, 'car-1');
     expect(ride.departureAt, kigaliToUtc(pickedDate, 8, 0));
-    expect(find.text('Ride posted!'), findsOneWidget);
+    expect(find.text('Ride posted'), findsOneWidget);
     expect(find.byKey(const Key('post-ride-form')), findsNothing, reason: 'back on Home');
   });
 

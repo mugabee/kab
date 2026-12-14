@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/language.dart';
 import 'auth_repository.dart';
+import '../../theme/kab_theme.dart';
 import 'phone_number.dart';
 
 /// Step 1 of sign-in: the user types their phone number and we send a code.
@@ -74,13 +75,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
               ),
             ),
             const SizedBox(height: 8),
-            Text(
-              'KAB',
-              style: theme.textTheme.displaySmall?.copyWith(
-                color: theme.colorScheme.primary,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            const Align(alignment: AlignmentDirectional.centerStart, child: KabLogo(size: 44)),
             const SizedBox(height: 32),
             Text(l10n.phoneTitle, style: theme.textTheme.headlineSmall),
             const SizedBox(height: 8),

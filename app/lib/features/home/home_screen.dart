@@ -8,6 +8,7 @@ import '../admin/admin_screens.dart';
 import '../driver/driver_card.dart';
 import '../profile/avatar.dart';
 import '../profile/my_profile.dart';
+import '../../theme/kab_theme.dart';
 import 'server_status.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -15,7 +16,6 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
     final profile = ref.watch(myProfileProvider).value;
     return Scaffold(
       appBar: AppBar(
@@ -35,14 +35,7 @@ class HomeScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(24),
           children: [
             const SizedBox(height: 24),
-            Text(
-              'KAB',
-              textAlign: TextAlign.center,
-              style: theme.textTheme.displayMedium?.copyWith(
-                color: theme.colorScheme.primary,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            const KabLogo(),
             const SizedBox(height: 32),
             if (profile?.isAdmin ?? false) ...[const AdminCard(), const SizedBox(height: 16)],
             const DriverCard(),

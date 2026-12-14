@@ -2,8 +2,9 @@
 
 KAB includes or adapts code from the open-source projects below. Their licences require us to keep these notices.
 
-When you add code from another project, add an entry here: project name, link, licence, copyright line, and which KAB files use it. Only MIT, BSD or Apache 2.0 code may be used (see `docs/PROJECT_GUIDE.md`, "Reusing open-source code").
+When you add code from another project, add an entry here: project name, link, licence, copyright line, and which KAB files use it. Only MIT, BSD or Apache 2.0 code may be used; fonts may also use the SIL Open Font License (see `docs/PROJECT_GUIDE.md`, "Reusing open-source code").
 
 | Project | Link | Licence | Copyright | Used in |
 |---|---|---|---|---|
-| *(none yet)* | | | | |
+| Inter (font) | https://github.com/rsms/inter | SIL Open Font License 1.1 | Copyright (c) 2016 The Inter Project Authors | `app/assets/fonts/Inter-*.ttf` (licence: `app/assets/fonts/Inter-OFL.txt`) |
+| Playfair Display (font) | https://github.com/google/fonts/tree/main/ofl/playfairdisplay | SIL Open Font License 1.1 | Copyright 2017 The Playfair Display Project Authors | `app/assets/fonts/PlayfairDisplay.ttf` (licence: `app/assets/fonts/PlayfairDisplay-OFL.txt`) |

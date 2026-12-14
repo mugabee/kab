@@ -8,6 +8,7 @@ import '../driver/my_driver.dart';
 import '../driver/plate.dart';
 import '../profile/avatar.dart';
 import '../profile/my_profile.dart';
+import '../../theme/kab_colors.dart';
 import 'admin_repository.dart';
 
 // Temporary admin screens for approving drivers, inside the app until the
@@ -286,15 +287,15 @@ class _DocumentPhoto extends ConsumerWidget {
                 ? null
                 : () => showDialog<void>(
                       context: context,
-                      useSafeArea: false, // black edge to edge, no grey bands
+                      useSafeArea: false, // dark edge to edge, no grey bands
                       builder: (context) => Dialog.fullscreen(
-                        backgroundColor: Colors.black,
+                        backgroundColor: KabColors.midnight,
                         child: Stack(
                           children: [
                             InteractiveViewer(maxScale: 6, child: Center(child: image(BoxFit.contain))),
                             SafeArea(
                               child: IconButton(
-                                color: Colors.white,
+                                color: KabColors.ivory,
                                 icon: const Icon(Icons.close),
                                 onPressed: () => Navigator.pop(context),
                               ),

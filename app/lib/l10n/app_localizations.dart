@@ -203,7 +203,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to KAB!'**
+  /// **'Welcome to KAB'**
   String get welcomeTitle;
 
   /// No description provided for @welcomeSubtitle.
@@ -365,7 +365,7 @@ abstract class AppLocalizations {
   /// No description provided for @driverApprovedTitle.
   ///
   /// In en, this message translates to:
-  /// **'You are a KAB driver!'**
+  /// **'You are a KAB driver'**
   String get driverApprovedTitle;
 
   /// No description provided for @driverApprovedBody.
@@ -803,7 +803,7 @@ abstract class AppLocalizations {
   /// No description provided for @ridePosted.
   ///
   /// In en, this message translates to:
-  /// **'Ride posted!'**
+  /// **'Ride posted'**
   String get ridePosted;
 
   /// No description provided for @checkMarkedItems.

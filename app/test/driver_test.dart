@@ -271,7 +271,7 @@ void main() {
     );
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
-    expect(find.text('You are a KAB driver!'), findsOneWidget);
+    expect(find.text('You are a KAB driver'), findsOneWidget);
     // Approved drivers get the "Post a ride" button.
     expect(find.widgetWithText(FilledButton, 'Post a ride'), findsOneWidget);
   });

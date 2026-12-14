@@ -32,7 +32,7 @@ void main() {
     profile = FakeProfileRepository(); // no name yet
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
-    expect(find.text('Welcome to KAB!'), findsOneWidget);
+    expect(find.text('Welcome to KAB'), findsOneWidget);
 
     // Spaces only: refused, still on the welcome screen.
     await tester.enterText(find.byKey(const Key('first-name-field')), '   ');
@@ -54,7 +54,7 @@ void main() {
     profile = FakeProfileRepository(firstName: 'Bob');
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
-    expect(find.text('Welcome to KAB!'), findsNothing);
+    expect(find.text('Welcome to KAB'), findsNothing);
     expect(find.text('Hello, Bob'), findsOneWidget);
   });
 
