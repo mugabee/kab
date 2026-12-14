@@ -137,7 +137,7 @@ We strengthen KAB with code from existing open-source projects, but only this wa
 | Source | Licence | Use it for | When |
 |---|---|---|---|
 | [MOTIS ridesharing-flutter](https://github.com/motis-project/ridesharing-flutter) | MIT | Ideas for ride search, ride details, chat, reviews screens | Phases 2–3 |
-| [GoRide](https://github.com/samarthpathak62-cmyk/GoRide) | MIT per its README (confirm a LICENSE file first) | Live driver location, trip-step screens | Phase 3 |
+| [GoRide](https://github.com/samarthpathak62-cmyk/GoRide) | **None: no LICENSE file (checked 15 Dec 2026)** | **Not usable** under rule 1. Use only if a licence file is added; otherwise build live location and trip steps ourselves | — |
 | OSRM or Valhalla routing | BSD / MIT | Real road routes and distances, for more accurate fuel costs | After the beta |
 | [Uber H3](https://github.com/uber/h3) | Apache 2.0 | Grouping riders by area; spotting areas short of drivers | With many users |
 
