@@ -41,6 +41,7 @@ void main() {
   late List<GeoPoint> mapAnswers; // what the "map" returns, in order
   late DateTime pickedDate;
   late TimeOfDay pickedTime;
+  late bool realDialogs; // open and close a real dialog, like the real pickers do
 
   setUp(() {
     rides = FakeRideRepository();
@@ -48,7 +49,16 @@ void main() {
     final tomorrow = nowInKigali().add(const Duration(days: 1));
     pickedDate = DateTime(tomorrow.year, tomorrow.month, tomorrow.day);
     pickedTime = const TimeOfDay(hour: 8, minute: 0);
+    realDialogs = false;
   });
+
+  // Opens an empty dialog and closes it at once, so Flutter hands focus back afterwards.
+  Future<void> openAndCloseDialog(BuildContext context) async {
+    if (!realDialogs) return;
+    final closed = showDialog<void>(context: context, builder: (_) => const SizedBox());
+    Navigator.of(context, rootNavigator: true).pop();
+    await closed;
+  }
 
   Future<void> openPostRide(WidgetTester tester) async {
     final container = ProviderContainer(
@@ -63,8 +73,14 @@ void main() {
         ),
         placePickerProvider.overrideWithValue((context, {required title, start}) async => mapAnswers.removeAt(0)),
         dateTimePickersProvider.overrideWithValue((
-          date: (context, {required initial, required first, required last}) async => pickedDate,
-          time: (context, {required initial}) async => pickedTime,
+          date: (context, {required initial, required first, required last}) async {
+            await openAndCloseDialog(context);
+            return pickedDate;
+          },
+          time: (context, {required initial}) async {
+            await openAndCloseDialog(context);
+            return pickedTime;
+          },
         )),
       ],
     );
@@ -168,6 +184,19 @@ void main() {
     expect(ride.departureAt, kigaliToUtc(pickedDate, 8, 0));
     expect(find.text('Ride posted!'), findsOneWidget);
     expect(find.byKey(const Key('post-ride-form')), findsNothing, reason: 'back on Home');
+  });
+
+  testWidgets('the keyboard stays closed after choosing the date and time', (tester) async {
+    realDialogs = true;
+    await openPostRide(tester);
+    await show(tester, 'dropoff-label');
+    await tester.enterText(inForm('dropoff-label'), 'Kacyiru'); // keyboard opens
+    expect(tester.testTextInput.isVisible, isTrue);
+    await tapKey(tester, 'date-button');
+    expect(tester.testTextInput.isVisible, isFalse, reason: 'closing the date picker must not reopen the keyboard');
+    await tester.enterText(inForm('dropoff-label'), 'Kacyiru');
+    await tapKey(tester, 'time-button');
+    expect(tester.testTextInput.isVisible, isFalse, reason: 'closing the time picker must not reopen the keyboard');
   });
 
   testWidgets('a time that is too soon is caught before sending', (tester) async {

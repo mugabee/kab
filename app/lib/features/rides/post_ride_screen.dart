@@ -154,8 +154,12 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
     await _loadQuote();
   }
 
+  // Closing a picker gives focus back to the field that had it, which reopens the keyboard.
+  // Taking focus off the field itself (not just the screen) leaves nothing to give back.
+  void _closeKeyboard() => FocusManager.instance.primaryFocus?.unfocus();
+
   Future<void> _pickDate() async {
-    FocusScope.of(context).unfocus();
+    _closeKeyboard();
     final today = nowInKigali();
     final first = DateTime(today.year, today.month, today.day);
     final picked = await ref.read(dateTimePickersProvider).date(
@@ -168,7 +172,7 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
   }
 
   Future<void> _pickTime() async {
-    FocusScope.of(context).unfocus();
+    _closeKeyboard();
     final later = nowInKigali().add(Duration(minutes: widget.setup.minNoticeMinutes + 15));
     final picked = await ref.read(dateTimePickersProvider).time(
       context,
