@@ -16,7 +16,7 @@ abstract final class KabColors {
 
   // Dark-theme versions of red and plum: the guide's values are too faint for small text
   // on midnight (red is 3.2:1), so dark screens use these lighter shades.
-  static const redOnDark = Color(0xFFEF5350);
+  static const redOnDark = Color(0xFFF26B6B);
   static const plumOnDark = Color(0xFFD59AC6);
 
   // In-between shades for surfaces, borders and chips, mixed from the colours above.

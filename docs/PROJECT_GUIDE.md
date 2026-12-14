@@ -101,6 +101,7 @@ KAB looks premium and calm: Apple-style typography, the midnight-and-gold palett
 | Soft grey `#8E8A80` | muted text (dark) | Secondary text on midnight |
 | Night card `#1A2330` | surface (dark) | Inputs and chips on midnight |
 | Red `#C62828` | danger | SOS and serious errors only |
+| Light red `#F26B6B` | danger text (dark theme) | Error text on midnight and night card |
 | Plum `#7A3E6E` | women only | The women-only label only |
 
 - Gold is used sparingly: the logo, prices and one main action per screen. Never large gold areas or gold body text. Text on gold is always midnight.
