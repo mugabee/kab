@@ -146,6 +146,7 @@ class MyRide {
     required this.seats,
     required this.carSeats,
     required this.fuelCost,
+    this.seatsBooked = 0,
     this.seriesId,
   });
 
@@ -156,9 +157,20 @@ class MyRide {
   final int seats;
   final int carSeats; // the most seats this ride's car can offer
   final int fuelCost; // the whole trip, set by the database
+  final int seatsBooked; // riders who have joined
   final String? seriesId; // set when the ride comes from a repeating ride
 
   bool get repeats => seriesId != null;
+}
+
+/// A rider who joined one of the driver's rides: first name, photo and fuel share only.
+class RideRider {
+  const RideRider({required this.bookingId, required this.firstName, this.photoPath, required this.share});
+
+  final String bookingId;
+  final String firstName;
+  final String? photoPath;
+  final int share; // what they pay now (never more than they were quoted)
 }
 
 /// One of the driver's active repeating rides (a row in ride_series).
@@ -193,7 +205,7 @@ class MyRides {
 }
 
 /// Why the database refused a ride, so the screen can say it clearly.
-enum PostRideProblem { tooClose, tooSoon, tooManySeats, notApproved, other }
+enum PostRideProblem { tooClose, tooSoon, tooManySeats, fewerThanBooked, notApproved, other }
 
 PostRideProblem postRideProblem(Object error) {
   if (error is! PostgrestException) return PostRideProblem.other;
@@ -202,6 +214,7 @@ PostRideProblem postRideProblem(Object error) {
   if (message.contains('too close')) return PostRideProblem.tooClose;
   if (message.contains('minutes from now') || message.contains('must be in the future')) return PostRideProblem.tooSoon;
   if (message.contains('passenger seats')) return PostRideProblem.tooManySeats;
+  if (message.contains('rides_seats_booked_fit')) return PostRideProblem.fewerThanBooked;
   if (error.code == '42501') return PostRideProblem.notApproved; // row-level security
   return PostRideProblem.other;
 }
@@ -290,7 +303,7 @@ class RideRepository {
     final now = DateTime.now().toUtc().toIso8601String();
     final rides = await _client
         .from('rides')
-        .select('id, departure_at, pickup_label, dropoff_label, seats_offered, fuel_cost_rwf, series_id, '
+        .select('id, departure_at, pickup_label, dropoff_label, seats_offered, seats_booked, fuel_cost_rwf, series_id, '
             'vehicles(passenger_seats)')
         .eq('driver_id', _userId)
         .eq('status', 'scheduled')
@@ -314,6 +327,7 @@ class RideRepository {
             seats: r['seats_offered'] as int,
             carSeats: (r['vehicles'] as Map<String, dynamic>)['passenger_seats'] as int,
             fuelCost: r['fuel_cost_rwf'] as int,
+            seatsBooked: r['seats_booked'] as int,
             seriesId: r['series_id'] as String?,
           ),
       ],
@@ -340,6 +354,20 @@ class RideRepository {
         'seats_offered': seats,
         if (departureAt != null) 'departure_at': departureAt.toUtc().toIso8601String(),
       }).eq('id', rideId);
+
+  /// The riders who joined one of the driver's rides (the database leaves out their PINs).
+  Future<List<RideRider>> ridersOf(String rideId) async {
+    final rows = await _client.rpc('ride_riders', params: {'ride': rideId}) as List;
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        RideRider(
+          bookingId: r['booking_id'] as String,
+          firstName: r['first_name'] as String? ?? '',
+          photoPath: r['photo_path'] as String?,
+          share: r['share_rwf'] as int,
+        ),
+    ];
+  }
 
   /// Cancels a ride. A cancelled ride can't be reopened (the database refuses).
   Future<void> cancelRide(String rideId) =>

@@ -273,6 +273,7 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
         PostRideProblem.tooClose => l10n.placesTooClose,
         PostRideProblem.tooSoon => l10n.departureTooSoon(widget.setup.minNoticeMinutes),
         PostRideProblem.tooManySeats => l10n.tooManySeats(_car.passengerSeats),
+        PostRideProblem.fewerThanBooked => l10n.errorCouldNotSave, // only when editing a ride
         PostRideProblem.notApproved => l10n.notApprovedDriver,
         PostRideProblem.other => l10n.errorCouldNotSave,
       };

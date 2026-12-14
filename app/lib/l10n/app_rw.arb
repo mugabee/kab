@@ -314,5 +314,17 @@
   "save": "Bika",
   "@save": {"description": "TODO(rw): please check"},
   "myRideFuel": "Lisansi {amount}",
-  "@myRideFuel": {"description": "TODO(rw): please check"}
+  "@myRideFuel": {"description": "TODO(rw): please check"},
+  "seatsTaken": "Imyanya {taken} kuri {total} yafashwe",
+  "@seatsTaken": {"description": "TODO(rw): please check"},
+  "ridersJoined": "Abagenzi bifatanyije",
+  "@ridersJoined": {"description": "TODO(rw): please check"},
+  "noRidersYet": "Nta mugenzi uraza.",
+  "@noRidersYet": {"description": "TODO(rw): please check"},
+  "riderShare": "Umugabane wa lisansi {amount}",
+  "@riderShare": {"description": "TODO(rw): please check"},
+  "fewerSeatsThanRiders": "{count, plural, =1{Umugenzi 1 yamaze kwifatanya. Ntushobora kugabanya imyanya.} other{Abagenzi {count} bamaze kwifatanya. Ntushobora kugabanya imyanya.}}",
+  "@fewerSeatsThanRiders": {"description": "TODO(rw): please check"},
+  "cancelRideRidersNote": "Abagenzi bifatanyije bazabona ko urugendo rwahagaritswe.",
+  "@cancelRideRidersNote": {"description": "TODO(rw): please check"}
 }

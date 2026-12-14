@@ -201,6 +201,11 @@ class FakeRideRepository implements RideRepository {
   }
 
   // --- Your rides ---------------------------------------------------------------------
+  final riders = <String, List<RideRider>>{}; // ride id -> riders who joined
+
+  @override
+  Future<List<RideRider>> ridersOf(String rideId) async => riders[rideId] ?? const [];
+
   final myRides = <MyRide>[];
   final mySeries = <MySeries>[];
   final updates = <({String id, int seats, DateTime? departureAt})>[];
@@ -226,6 +231,7 @@ class FakeRideRepository implements RideRepository {
       seats: seats,
       carSeats: r.carSeats,
       fuelCost: r.fuelCost,
+      seatsBooked: r.seatsBooked,
       seriesId: r.seriesId,
     );
   }

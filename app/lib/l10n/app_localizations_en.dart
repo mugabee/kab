@@ -612,4 +612,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String myRideFuel(String amount) {
     return 'Fuel $amount';
   }
+
+  @override
+  String seatsTaken(int taken, int total) {
+    return '$taken of $total seats taken';
+  }
+
+  @override
+  String get ridersJoined => 'Riders who joined';
+
+  @override
+  String get noRidersYet => 'No riders yet.';
+
+  @override
+  String riderShare(String amount) {
+    return 'Fuel share $amount';
+  }
+
+  @override
+  String fewerSeatsThanRiders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count riders have joined. You can\'t offer fewer seats.',
+      one: '1 rider has joined. You can\'t offer fewer seats.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cancelRideRidersNote =>
+      'The riders who joined will see that the ride is cancelled.';
 }

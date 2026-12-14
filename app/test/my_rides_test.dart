@@ -35,7 +35,7 @@ void main() {
     pickedTime = const TimeOfDay(hour: 9, minute: 30);
   });
 
-  MyRide ride(String id, {String? seriesId, int seats = 3, Duration later = Duration.zero}) => MyRide(
+  MyRide ride(String id, {String? seriesId, int seats = 3, int booked = 0, Duration later = Duration.zero}) => MyRide(
         id: id,
         departureAt: tomorrow8.add(later),
         pickupLabel: 'Kicukiro',
@@ -43,6 +43,7 @@ void main() {
         seats: seats,
         carSeats: 4,
         fuelCost: 3000,
+        seatsBooked: booked,
         seriesId: seriesId,
       );
 
@@ -123,6 +124,32 @@ void main() {
     expect(rides.updates.single.departureAt, kigaliToUtc(pickedDate, 9, 30));
     expect(find.text('Changes saved'), findsOneWidget);
     expect(find.text('2 seats'), findsOneWidget, reason: 'the list reloads');
+  });
+
+  testWidgets('the driver sees who joined, and can\'t offer fewer seats than that', (tester) async {
+    rides.myRides.add(ride('a', booked: 2));
+    rides.riders['a'] = const [
+      RideRider(bookingId: 'b1', firstName: 'Rose', share: 750),
+      RideRider(bookingId: 'b2', firstName: 'Remy', share: 750),
+    ];
+    await openMyRides(tester);
+    expect(find.text('2 of 3 seats taken'), findsOneWidget);
+    await tap(tester, 'ride-a');
+    expect(find.text('Riders who joined'), findsOneWidget);
+    expect(find.text('Rose'), findsOneWidget);
+    expect(find.text('Remy'), findsOneWidget);
+    expect(find.text('Fuel share 750 RWF'), findsNWidgets(2));
+    await tap(tester, 'edit-seats-minus'); // 3 -> 2
+    expect(tester.widget<IconButton>(find.byKey(const Key('edit-seats-minus'))).onPressed, isNull,
+        reason: 'two riders have joined');
+  });
+
+  testWidgets('cancelling a ride with riders says they will see it', (tester) async {
+    rides.myRides.add(ride('a', booked: 1));
+    await openMyRides(tester);
+    await tap(tester, 'ride-a');
+    await tap(tester, 'cancel-ride');
+    expect(find.textContaining('The riders who joined will see that the ride is cancelled.'), findsOneWidget);
   });
 
   testWidgets('seats stop at the car\'s passenger seats', (tester) async {

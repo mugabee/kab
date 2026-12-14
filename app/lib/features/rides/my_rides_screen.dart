@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
+import '../profile/avatar.dart';
 import 'money.dart';
 import 'post_ride_screen.dart' show dateTimePickersProvider;
 import 'ride_repository.dart';
@@ -31,6 +32,11 @@ String _when(BuildContext context, DateTime at) =>
     '${_dayNames(context)[kigaliWeekday(at) - 1]} ${formatKigaliDate(at)} · ${formatKigaliTime(at)}';
 
 String _two(int n) => n.toString().padLeft(2, '0');
+
+/// The riders who joined a ride, for its sheet.
+final rideRidersProvider = FutureProvider.autoDispose.family<List<RideRider>, String>(
+  (ref, rideId) => ref.watch(rideRepositoryProvider).ridersOf(rideId),
+);
 
 /// "Your rides": upcoming rides (tap one to change seats or time, or cancel it)
 /// and repeating rides (stop one to cancel its upcoming rides too).
@@ -125,7 +131,10 @@ class _RideCard extends ConsumerWidget {
                 runSpacing: 4,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Text(l10n.seatsCount(ride.seats)),
+                  Text(
+                    ride.seatsBooked > 0 ? l10n.seatsTaken(ride.seatsBooked, ride.seats) : l10n.seatsCount(ride.seats),
+                    key: Key('ride-seats-${ride.id}'),
+                  ),
                   Text(
                     l10n.myRideFuel(formatRwf(ride.fuelCost)),
                     style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.secondary, fontWeight: FontWeight.w600),
@@ -233,6 +242,7 @@ class _RideSheetState extends ConsumerState<_RideSheet> {
         _error = switch (e is PostgrestException ? postRideProblem(e) : PostRideProblem.other) {
           PostRideProblem.tooSoon => l10n.departureTooSoon(widget.minNoticeMinutes),
           PostRideProblem.tooManySeats => l10n.tooManySeats(_ride.carSeats),
+          PostRideProblem.fewerThanBooked => l10n.fewerSeatsThanRiders(_ride.seatsBooked),
           _ => l10n.errorGeneric,
         };
       });
@@ -253,7 +263,7 @@ class _RideSheetState extends ConsumerState<_RideSheet> {
     final sure = await _confirm(
       context,
       title: l10n.cancelRideQuestion,
-      body: l10n.cancelRideBody,
+      body: _ride.seatsBooked > 0 ? '${l10n.cancelRideBody} ${l10n.cancelRideRidersNote}' : l10n.cancelRideBody,
       keep: l10n.keepRide,
       go: l10n.cancelRide,
       goKey: 'confirm-cancel-ride',
@@ -309,7 +319,8 @@ class _RideSheetState extends ConsumerState<_RideSheet> {
                 Expanded(child: Text(l10n.seatsOffered)),
                 IconButton.outlined(
                   key: const Key('edit-seats-minus'),
-                  onPressed: !_busy && _seats > 1 ? () => setState(() => _seats--) : null,
+                  // Never fewer seats than riders who have joined (the database refuses too).
+                  onPressed: !_busy && _seats > 1 && _seats > _ride.seatsBooked ? () => setState(() => _seats--) : null,
                   icon: const Icon(Icons.remove),
                 ),
                 SizedBox(
@@ -323,6 +334,13 @@ class _RideSheetState extends ConsumerState<_RideSheet> {
                 ),
               ],
             ),
+
+            if (_ride.seatsBooked > 0) ...[
+              const SizedBox(height: 20),
+              Text(l10n.ridersJoined, style: theme.textTheme.titleMedium),
+              const SizedBox(height: 8),
+              _RidersList(rideId: _ride.id),
+            ],
 
             if (_error != null) ...[
               const SizedBox(height: 12),
@@ -345,6 +363,45 @@ class _RideSheetState extends ConsumerState<_RideSheet> {
         ),
       ),
     );
+  }
+}
+
+/// First name, photo and fuel share of each rider who joined. No phone numbers, no PINs.
+class _RidersList extends ConsumerWidget {
+  const _RidersList({required this.rideId});
+
+  final String rideId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return ref.watch(rideRidersProvider(rideId)).when(
+          loading: () => const Center(child: Padding(padding: EdgeInsets.all(8), child: CircularProgressIndicator())),
+          error: (_, _) => Text(l10n.errorGeneric),
+          data: (riders) => riders.isEmpty
+              ? Text(l10n.noRidersYet, style: theme.textTheme.bodyMedium)
+              : Column(
+                  children: [
+                    for (final rider in riders)
+                      Padding(
+                        key: Key('rider-${rider.bookingId}'),
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: Row(
+                          children: [
+                            Avatar(photoPath: rider.photoPath, name: rider.firstName, radius: 20),
+                            const SizedBox(width: 12),
+                            Expanded(child: Text(rider.firstName, style: theme.textTheme.bodyLarge)),
+                            Text(
+                              l10n.riderShare(formatRwf(rider.share)),
+                              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.secondary),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+        );
   }
 }
 

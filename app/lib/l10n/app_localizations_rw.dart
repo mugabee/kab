@@ -615,4 +615,35 @@ class AppLocalizationsRw extends AppLocalizations {
   String myRideFuel(String amount) {
     return 'Lisansi $amount';
   }
+
+  @override
+  String seatsTaken(int taken, int total) {
+    return 'Imyanya $taken kuri $total yafashwe';
+  }
+
+  @override
+  String get ridersJoined => 'Abagenzi bifatanyije';
+
+  @override
+  String get noRidersYet => 'Nta mugenzi uraza.';
+
+  @override
+  String riderShare(String amount) {
+    return 'Umugabane wa lisansi $amount';
+  }
+
+  @override
+  String fewerSeatsThanRiders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Abagenzi $count bamaze kwifatanya. Ntushobora kugabanya imyanya.',
+      one: 'Umugenzi 1 yamaze kwifatanya. Ntushobora kugabanya imyanya.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cancelRideRidersNote =>
+      'Abagenzi bifatanyije bazabona ko urugendo rwahagaritswe.';
 }

@@ -217,5 +217,14 @@
   "carFuelTitle": "Your car's fuel",
   "save": "Save",
   "myRideFuel": "Fuel {amount}",
-  "@myRideFuel": { "placeholders": { "amount": { "type": "String" } } }
+  "@myRideFuel": { "placeholders": { "amount": { "type": "String" } } },
+  "seatsTaken": "{taken} of {total} seats taken",
+  "@seatsTaken": { "placeholders": { "taken": { "type": "int" }, "total": { "type": "int" } } },
+  "ridersJoined": "Riders who joined",
+  "noRidersYet": "No riders yet.",
+  "riderShare": "Fuel share {amount}",
+  "@riderShare": { "placeholders": { "amount": { "type": "String" } } },
+  "fewerSeatsThanRiders": "{count, plural, =1{1 rider has joined. You can't offer fewer seats.} other{{count} riders have joined. You can't offer fewer seats.}}",
+  "@fewerSeatsThanRiders": { "placeholders": { "count": { "type": "int" } } },
+  "cancelRideRidersNote": "The riders who joined will see that the ride is cancelled."
 }

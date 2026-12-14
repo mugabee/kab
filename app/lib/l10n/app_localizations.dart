@@ -1099,6 +1099,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fuel {amount}'**
   String myRideFuel(String amount);
+
+  /// No description provided for @seatsTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'{taken} of {total} seats taken'**
+  String seatsTaken(int taken, int total);
+
+  /// No description provided for @ridersJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Riders who joined'**
+  String get ridersJoined;
+
+  /// No description provided for @noRidersYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No riders yet.'**
+  String get noRidersYet;
+
+  /// No description provided for @riderShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel share {amount}'**
+  String riderShare(String amount);
+
+  /// No description provided for @fewerSeatsThanRiders.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 rider has joined. You can\'t offer fewer seats.} other{{count} riders have joined. You can\'t offer fewer seats.}}'**
+  String fewerSeatsThanRiders(int count);
+
+  /// No description provided for @cancelRideRidersNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The riders who joined will see that the ride is cancelled.'**
+  String get cancelRideRidersNote;
 }
 
 class _AppLocalizationsDelegate
