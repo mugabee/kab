@@ -5,13 +5,13 @@ The app shows Google Maps when a driver chooses the pickup and destination of a 
 ## 1. Get a key (once, in your browser)
 
 1. Open <https://console.cloud.google.com> and sign in.
-2. Create a project, for example **Twese**.
+2. Create a project, for example **KAB**.
 3. **Billing**: Google asks for a billing account (a card) before maps work. Showing maps inside a phone app is currently free; check Google's pricing page for the latest.
 4. **APIs & Services → Library**: turn on **Maps SDK for Android** and **Maps SDK for iOS**.
 5. **APIs & Services → Credentials → Create credentials → API key**.
 6. **Restrict the key** (important — a maps key is inside every installed app, so anyone could copy it; restrictions stop them using it):
    - *API restrictions*: only **Maps SDK for Android** and **Maps SDK for iOS**.
-   - *Application restrictions*: Android apps with package `rw.twese.twese` (plus your debug SHA-1 fingerprint), and iOS apps with bundle ID `rw.twese.twese`. Google allows one kind of application restriction per key, so you may make **two keys**: one for Android, one for iPhone.
+   - *Application restrictions*: Android apps with package `rw.kab.kab` (plus your debug SHA-1 fingerprint), and iOS apps with bundle ID `rw.kab.kab`. Google allows one kind of application restriction per key, so you may make **two keys**: one for Android, one for iPhone.
 
 ## 2. Put the key in the project (on your computer)
 

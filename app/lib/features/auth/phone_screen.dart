@@ -75,7 +75,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Twese',
+              'KAB',
               style: theme.textTheme.displaySmall?.copyWith(
                 color: theme.colorScheme.primary,
                 fontWeight: FontWeight.bold,

@@ -6,7 +6,7 @@ import '../../l10n/language.dart';
 import 'driver_repository.dart';
 import 'my_driver.dart';
 
-/// The "Drive with Twese" card on Home. Shows the driver application's status.
+/// The "Drive with KAB" card on Home. Shows the driver application's status.
 class DriverCard extends ConsumerWidget {
   const DriverCard({super.key});
 

@@ -1,4 +1,4 @@
--- Twese — posting a ride: the fare quote and the minimum notice (pgTAP). Run with: supabase test db
+-- KAB — posting a ride: the fare quote and the minimum notice (pgTAP). Run with: supabase test db
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;

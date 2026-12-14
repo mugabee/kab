@@ -27,7 +27,7 @@
   "errorGeneric": "Something went wrong. Please try again.",
   "errorCouldNotSave": "Could not save. Check your connection and try again.",
 
-  "welcomeTitle": "Welcome to Twese!",
+  "welcomeTitle": "Welcome to KAB!",
   "welcomeSubtitle": "Other riders and drivers will see your first name and photo.",
   "addPhotoOptional": "Add a photo (optional)",
   "addPhoto": "Add photo",
@@ -53,14 +53,14 @@
   },
   "profileLoadError": "Could not load your profile. Check your connection.",
   "tryAgain": "Try again",
-  "driverCardTitle": "Drive with Twese",
+  "driverCardTitle": "Drive with KAB",
   "driverCardBody": "Share the empty seats in your car and split the cost of your trips.",
   "becomeDriver": "Become a driver",
 
   "driverPendingTitle": "Application sent",
   "driverPendingBody": "We are checking your documents.",
   "editApplication": "Edit application",
-  "driverApprovedTitle": "You are a Twese driver!",
+  "driverApprovedTitle": "You are a KAB driver!",
   "driverApprovedBody": "You can now post rides and share your empty seats.",
   "driverRejectedTitle": "Your application was not approved",
   "driverRejectedReason": "Reason: {reason}",
@@ -70,7 +70,7 @@
   "fixAndResend": "Fix and send again",
 
   "documentsSection": "1. Your documents",
-  "documentsPrivate": "Only the Twese team can see these photos.",
+  "documentsPrivate": "Only the KAB team can see these photos.",
   "licenceNumber": "Driving licence number",
   "nationalIdPhoto": "National ID",
   "licencePhoto": "Driving licence",
@@ -87,7 +87,7 @@
   "fieldRequired": "Please fill this in.",
   "licenceInvalid": "Enter the number exactly as it is written on your licence.",
   "plateInvalid": "Enter a valid plate number, for example RAB 123 C.",
-  "plateTaken": "This plate is already registered with Twese.",
+  "plateTaken": "This plate is already registered with KAB.",
   "photoRequired": "Please add this photo.",
 
   "adminCardTitle": "Driver applications",

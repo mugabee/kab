@@ -70,7 +70,7 @@ class AppLocalizationsRw extends AppLocalizations {
       'Ntibyabitswe. Reba interineti yawe hanyuma wongere ugerageze.';
 
   @override
-  String get welcomeTitle => 'Murakaza neza kuri Twese!';
+  String get welcomeTitle => 'Murakaza neza kuri KAB!';
 
   @override
   String get welcomeSubtitle =>
@@ -137,7 +137,7 @@ class AppLocalizationsRw extends AppLocalizations {
   String get tryAgain => 'Ongera ugerageze';
 
   @override
-  String get driverCardTitle => 'Twara na Twese';
+  String get driverCardTitle => 'Twara na KAB';
 
   @override
   String get driverCardBody =>
@@ -156,7 +156,7 @@ class AppLocalizationsRw extends AppLocalizations {
   String get editApplication => 'Hindura ubusabe';
 
   @override
-  String get driverApprovedTitle => 'Uri umushoferi wa Twese!';
+  String get driverApprovedTitle => 'Uri umushoferi wa KAB!';
 
   @override
   String get driverApprovedBody =>
@@ -178,7 +178,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get documentsPrivate =>
-      'Abakozi ba Twese ni bo bonyine babona aya mafoto.';
+      'Abakozi ba KAB ni bo bonyine babona aya mafoto.';
 
   @override
   String get licenceNumber => 'Nimero y\'uruhushya rwo gutwara';
@@ -225,7 +225,7 @@ class AppLocalizationsRw extends AppLocalizations {
   String get plateInvalid => 'Andika puraki nyayo, urugero RAB 123 C.';
 
   @override
-  String get plateTaken => 'Iyi puraki isanzwe yanditse muri Twese.';
+  String get plateTaken => 'Iyi puraki isanzwe yanditse muri KAB.';
 
   @override
   String get photoRequired => 'Shyiraho iyi foto.';

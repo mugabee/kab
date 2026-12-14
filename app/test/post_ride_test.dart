@@ -3,13 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import 'package:twese/app.dart';
-import 'package:twese/features/driver/driver_repository.dart';
-import 'package:twese/features/rides/map_picker.dart';
-import 'package:twese/features/rides/money.dart';
-import 'package:twese/features/rides/post_ride_screen.dart';
-import 'package:twese/features/rides/ride_repository.dart';
-import 'package:twese/l10n/kigali_time.dart';
+import 'package:kab/app.dart';
+import 'package:kab/features/driver/driver_repository.dart';
+import 'package:kab/features/rides/map_picker.dart';
+import 'package:kab/features/rides/money.dart';
+import 'package:kab/features/rides/post_ride_screen.dart';
+import 'package:kab/features/rides/ride_repository.dart';
+import 'package:kab/l10n/kigali_time.dart';
 
 import 'fakes.dart';
 
@@ -69,7 +69,7 @@ void main() {
       ],
     );
     addTearDown(container.dispose);
-    await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const TweseApp()));
+    await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const KabApp()));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('driver-card-button')));
     await tester.pumpAndSettle();

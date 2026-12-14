@@ -36,7 +36,7 @@ class HomeScreen extends ConsumerWidget {
           children: [
             const SizedBox(height: 24),
             Text(
-              'Twese',
+              'KAB',
               textAlign: TextAlign.center,
               style: theme.textTheme.displayMedium?.copyWith(
                 color: theme.colorScheme.primary,

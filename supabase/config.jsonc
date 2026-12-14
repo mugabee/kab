@@ -4,7 +4,7 @@
   // https://supabase.com/docs/guides/local-development/cli/config
   // A string used to distinguish different Supabase projects on the same host. Defaults to the
   // working directory name when running `supabase init`.
-  "project_id": "twese",
+  "project_id": "kab",
 
   "api": {
     "enabled": true,
@@ -303,12 +303,12 @@
     "sms": {
       // Allow/disallow the phone provider. When false, users can't sign up or sign in with SMS.
       // To block new signups only, set enable_signup = false under [auth] instead.
-      // Twese signs users in with their phone number and an SMS code.
+      // KAB signs users in with their phone number and an SMS code.
       "enabled": true,
       // If enabled, users need to confirm their phone number before signing in.
       "enable_confirmations": false,
       // Template for sending OTP to users
-      "template": "Your Twese code is {{ .Code }}",
+      "template": "Your KAB code is {{ .Code }}",
       // Controls the minimum amount of time that must pass before sending another sms otp.
       "max_frequency": "5s",
 

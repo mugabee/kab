@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:twese/features/auth/phone_number.dart';
+import 'package:kab/features/auth/phone_number.dart';
 
 void main() {
   group('normalizeRwandanPhone accepts', () {

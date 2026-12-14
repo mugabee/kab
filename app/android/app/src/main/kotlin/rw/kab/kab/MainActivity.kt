@@ -1,4 +1,4 @@
-package rw.twese.twese
+package rw.kab.kab
 
 import io.flutter.embedding.android.FlutterActivity
 

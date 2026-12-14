@@ -2,9 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:twese/app.dart';
-import 'package:twese/features/profile/profile_repository.dart';
-import 'package:twese/l10n/app_localizations.dart';
+import 'package:kab/app.dart';
+import 'package:kab/features/profile/profile_repository.dart';
+import 'package:kab/l10n/app_localizations.dart';
 
 import 'fakes.dart';
 
@@ -24,7 +24,7 @@ void main() {
 
   Widget app() => ProviderScope(
         overrides: fakeServer(auth, profile),
-        child: const TweseApp(),
+        child: const KabApp(),
       );
 
   testWidgets('a new user must enter a first name before reaching Home', (tester) async {
@@ -32,7 +32,7 @@ void main() {
     profile = FakeProfileRepository(); // no name yet
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
-    expect(find.text('Welcome to Twese!'), findsOneWidget);
+    expect(find.text('Welcome to KAB!'), findsOneWidget);
 
     // Spaces only: refused, still on the welcome screen.
     await tester.enterText(find.byKey(const Key('first-name-field')), '   ');
@@ -54,7 +54,7 @@ void main() {
     profile = FakeProfileRepository(firstName: 'Bob');
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
-    expect(find.text('Welcome to Twese!'), findsNothing);
+    expect(find.text('Welcome to KAB!'), findsNothing);
     expect(find.text('Hello, Bob'), findsOneWidget);
   });
 

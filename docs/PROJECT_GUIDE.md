@@ -1,12 +1,12 @@
-# Twese — Project Guide
+# KAB — Project Guide
 
 This guide describes what we are building, the decisions already made, and the rules every contributor follows. Read it before your first change.
 
 **Project owner:** Mugabe Richard
 
-## What Twese is
+## What KAB is
 
-Twese is a shared-ride app for commuters in Kigali, Rwanda. Drivers post rides with free seats. Riders search, join a ride, and split the fare. The price per seat drops as more riders join. Everything happens inside the app.
+KAB is a shared-ride app for commuters in Kigali, Rwanda. Drivers post rides with free seats. Riders search, join a ride, and split the fare. The price per seat drops as more riders join. Everything happens inside the app.
 
 The full requirements are in `docs/SRS.pdf` (Software Requirements Specification v1.0). We are building a **smaller first version** of it, listed below. Features outside this list are not built until the project owner agrees.
 

@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:twese/app.dart';
+import 'package:kab/app.dart';
 
 import 'fakes.dart';
 
@@ -26,7 +26,7 @@ void main() {
   testWidgets('the app opens in Kinyarwanda', (tester) async {
     await tester.pumpWidget(ProviderScope(
       overrides: fakeServer(FakeAuthRepository(), FakeProfileRepository(), signedOutLanguage: null),
-      child: const TweseApp(),
+      child: const KabApp(),
     ));
     await tester.pumpAndSettle();
     expect(find.text('Andika nimero ya telefoni yawe'), findsOneWidget);
@@ -35,7 +35,7 @@ void main() {
   testWidgets('the sign-in screen can switch to English and back', (tester) async {
     await tester.pumpWidget(ProviderScope(
       overrides: fakeServer(FakeAuthRepository(), FakeProfileRepository(), signedOutLanguage: null),
-      child: const TweseApp(),
+      child: const KabApp(),
     ));
     await tester.pumpAndSettle();
 
@@ -53,7 +53,7 @@ void main() {
     final profile = FakeProfileRepository(firstName: 'Aline', language: 'rw'); // the database default
     await tester.pumpWidget(ProviderScope(
       overrides: fakeServer(auth, profile, signedOutLanguage: null),
-      child: const TweseApp(),
+      child: const KabApp(),
     ));
     await tester.pumpAndSettle();
 
@@ -74,7 +74,7 @@ void main() {
     final profile = FakeProfileRepository(firstName: 'Bob', language: 'rw');
     await tester.pumpWidget(ProviderScope(
       overrides: fakeServer(FakeAuthRepository(signedIn: true), profile, signedOutLanguage: null),
-      child: const TweseApp(),
+      child: const KabApp(),
     ));
     await tester.pumpAndSettle();
     expect(find.text('Muraho, Bob'), findsOneWidget);
@@ -95,7 +95,7 @@ void main() {
     await tester.pumpWidget(ProviderScope(
       overrides: fakeServer(auth, FakeProfileRepository(firstName: 'Bob', language: 'en'),
           signedOutLanguage: null),
-      child: const TweseApp(),
+      child: const KabApp(),
     ));
     await tester.pumpAndSettle();
     expect(find.text('Hello, Bob'), findsOneWidget);
@@ -110,7 +110,7 @@ void main() {
     final profile = FakeProfileRepository(firstName: 'Bob', language: 'en');
     await tester.pumpWidget(ProviderScope(
       overrides: fakeServer(auth, profile, signedOutLanguage: null),
-      child: const TweseApp(),
+      child: const KabApp(),
     ));
     await tester.pumpAndSettle();
     await auth.signOut();

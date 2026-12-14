@@ -1,6 +1,6 @@
-# Contributing to Twese
+# Contributing to KAB
 
-Thanks for helping build Twese. This project is owned by **Mugabe Richard**. The repository is public to read, but collaborators are added by invitation.
+Thanks for helping build KAB. This project is owned by **Mugabe Richard**. The repository is public to read, but collaborators are added by invitation.
 
 ## Before you start
 

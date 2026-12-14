@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:twese/app.dart';
+import 'package:kab/app.dart';
 
 import 'fakes.dart';
 
@@ -12,7 +12,7 @@ void main() {
 
   Widget app() => ProviderScope(
         overrides: fakeServer(auth, profile),
-        child: const TweseApp(),
+        child: const KabApp(),
       );
 
   setUp(() {

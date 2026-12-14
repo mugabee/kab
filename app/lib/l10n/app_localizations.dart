@@ -203,7 +203,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Twese!'**
+  /// **'Welcome to KAB!'**
   String get welcomeTitle;
 
   /// No description provided for @welcomeSubtitle.
@@ -329,7 +329,7 @@ abstract class AppLocalizations {
   /// No description provided for @driverCardTitle.
   ///
   /// In en, this message translates to:
-  /// **'Drive with Twese'**
+  /// **'Drive with KAB'**
   String get driverCardTitle;
 
   /// No description provided for @driverCardBody.
@@ -365,7 +365,7 @@ abstract class AppLocalizations {
   /// No description provided for @driverApprovedTitle.
   ///
   /// In en, this message translates to:
-  /// **'You are a Twese driver!'**
+  /// **'You are a KAB driver!'**
   String get driverApprovedTitle;
 
   /// No description provided for @driverApprovedBody.
@@ -401,7 +401,7 @@ abstract class AppLocalizations {
   /// No description provided for @documentsPrivate.
   ///
   /// In en, this message translates to:
-  /// **'Only the Twese team can see these photos.'**
+  /// **'Only the KAB team can see these photos.'**
   String get documentsPrivate;
 
   /// No description provided for @licenceNumber.
@@ -491,7 +491,7 @@ abstract class AppLocalizations {
   /// No description provided for @plateTaken.
   ///
   /// In en, this message translates to:
-  /// **'This plate is already registered with Twese.'**
+  /// **'This plate is already registered with KAB.'**
   String get plateTaken;
 
   /// No description provided for @photoRequired.

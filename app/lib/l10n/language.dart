@@ -57,7 +57,7 @@ final appLanguageProvider = Provider<String>((ref) {
 /// Everything MaterialApp needs to show the app in Kinyarwanda or English.
 ///
 /// Flutter's own built-in texts (for example "Back" or "Copy") do not exist in
-/// Kinyarwanda, so for those we use the English ones. All of Twese's own texts
+/// Kinyarwanda, so for those we use the English ones. All of KAB's own texts
 /// come from lib/l10n/app_rw.arb and app_en.arb.
 final appLocalizationsDelegates = <LocalizationsDelegate<dynamic>>[
   AppLocalizations.delegate,

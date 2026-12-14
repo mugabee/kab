@@ -24,7 +24,7 @@ class Profile {
   /// 'rw' (Kinyarwanda) or 'en' (English).
   final String language;
 
-  /// True for Twese team members. Only decides what the app shows: the
+  /// True for KAB team members. Only decides what the app shows: the
   /// database checks again for every admin action.
   final bool isAdmin;
 

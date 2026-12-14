@@ -4,13 +4,13 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthException, PostgrestException;
-import 'package:twese/features/admin/admin_repository.dart';
-import 'package:twese/features/auth/auth_repository.dart';
-import 'package:twese/features/driver/driver_repository.dart';
-import 'package:twese/features/home/server_status.dart';
-import 'package:twese/features/profile/profile_repository.dart';
-import 'package:twese/features/rides/ride_repository.dart';
-import 'package:twese/l10n/language.dart';
+import 'package:kab/features/admin/admin_repository.dart';
+import 'package:kab/features/auth/auth_repository.dart';
+import 'package:kab/features/driver/driver_repository.dart';
+import 'package:kab/features/home/server_status.dart';
+import 'package:kab/features/profile/profile_repository.dart';
+import 'package:kab/features/rides/ride_repository.dart';
+import 'package:kab/l10n/language.dart';
 
 /// Sign-in: the code 123456 always works, nothing else does.
 class FakeAuthRepository implements AuthRepository {

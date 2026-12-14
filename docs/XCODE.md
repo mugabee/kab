@@ -34,7 +34,7 @@ The first build takes a few minutes; later ones are quicker. If you changed Dart
 2. In the left panel click **Runner** (blue icon) → target **Runner** → **Signing & Capabilities**:
    - tick **Automatically manage signing**;
    - **Team**: choose *Your Name (Personal Team)*.
-   - If Xcode says the bundle identifier is taken, change `rw.twese.twese` to something unique such as `rw.twese.twese.yourname` (only on your machine; don't commit that change).
+   - If Xcode says the bundle identifier is taken, change `rw.kab.kab` to something unique such as `rw.kab.kab.yourname` (only on your machine; don't commit that change).
 3. Connect the iPhone with a cable, unlock it and tap **Trust**.
 4. On the iPhone: **Settings → Privacy & Security → Developer Mode → On** (it restarts).
 5. In Xcode choose your iPhone as the destination and press **▶ Run**.

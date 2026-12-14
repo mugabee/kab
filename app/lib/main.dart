@@ -15,5 +15,5 @@ Future<void> main() async {
   );
 
   // ProviderScope makes Riverpod providers available to the whole app.
-  runApp(const ProviderScope(child: TweseApp()));
+  runApp(const ProviderScope(child: KabApp()));
 }

@@ -4,16 +4,16 @@ import 'package:material_ui/material_ui.dart';
 import 'l10n/language.dart';
 import 'router.dart';
 
-/// Twese's brand colour, used to generate the whole colour scheme.
+/// KAB's brand colour, used to generate the whole colour scheme.
 const _brandColor = Color(0xFF0B7A55); // green
 
-class TweseApp extends ConsumerWidget {
-  const TweseApp({super.key});
+class KabApp extends ConsumerWidget {
+  const KabApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
-      title: 'Twese',
+      title: 'KAB',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: _brandColor),

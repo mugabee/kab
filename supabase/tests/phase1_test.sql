@@ -1,4 +1,4 @@
--- Twese — Phase 1 database tests (pgTAP). Run with: supabase test db
+-- KAB — Phase 1 database tests (pgTAP). Run with: supabase test db
 -- Everything runs inside a transaction and is rolled back at the end.
 begin;
 create extension if not exists pgtap with schema extensions;

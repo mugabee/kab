@@ -2,7 +2,7 @@
     <!-- The app talks to the Supabase server. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="Twese"
+        android:label="KAB"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <!-- Google Maps key, filled in from android/local.properties at build time (see docs/MAPS.md). -->

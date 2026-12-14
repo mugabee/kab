@@ -1,4 +1,4 @@
--- Twese — file storage security tests (pgTAP). Run with: supabase test db
+-- KAB — file storage security tests (pgTAP). Run with: supabase test db
 -- Profile photos: you can only upload into your own folder; everyone signed in can see them.
 -- Driver documents: only the owner (and admins) can see them.
 begin;

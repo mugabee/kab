@@ -70,7 +70,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save. Check your connection and try again.';
 
   @override
-  String get welcomeTitle => 'Welcome to Twese!';
+  String get welcomeTitle => 'Welcome to KAB!';
 
   @override
   String get welcomeSubtitle =>
@@ -137,7 +137,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tryAgain => 'Try again';
 
   @override
-  String get driverCardTitle => 'Drive with Twese';
+  String get driverCardTitle => 'Drive with KAB';
 
   @override
   String get driverCardBody =>
@@ -156,7 +156,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editApplication => 'Edit application';
 
   @override
-  String get driverApprovedTitle => 'You are a Twese driver!';
+  String get driverApprovedTitle => 'You are a KAB driver!';
 
   @override
   String get driverApprovedBody =>
@@ -177,7 +177,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentsSection => '1. Your documents';
 
   @override
-  String get documentsPrivate => 'Only the Twese team can see these photos.';
+  String get documentsPrivate => 'Only the KAB team can see these photos.';
 
   @override
   String get licenceNumber => 'Driving licence number';
@@ -224,7 +224,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enter a valid plate number, for example RAB 123 C.';
 
   @override
-  String get plateTaken => 'This plate is already registered with Twese.';
+  String get plateTaken => 'This plate is already registered with KAB.';
 
   @override
   String get photoRequired => 'Please add this photo.';

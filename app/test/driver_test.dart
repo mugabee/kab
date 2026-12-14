@@ -4,10 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:twese/app.dart';
-import 'package:twese/features/driver/become_driver_screen.dart';
-import 'package:twese/features/driver/driver_repository.dart';
-import 'package:twese/features/driver/plate.dart';
+import 'package:kab/app.dart';
+import 'package:kab/features/driver/become_driver_screen.dart';
+import 'package:kab/features/driver/driver_repository.dart';
+import 'package:kab/features/driver/plate.dart';
 
 import 'fakes.dart';
 
@@ -130,7 +130,7 @@ void main() {
       // Picking a photo returns a tiny pretend picture.
       documentPickerProvider.overrideWithValue((_) async => _tinyPng),
     ],
-    child: const TweseApp(),
+    child: const KabApp(),
   );
 
   Future<void> openForm(WidgetTester tester) async {
@@ -231,7 +231,7 @@ void main() {
     await openForm(tester);
     await tapSend(tester);
     expect(
-      find.text('This plate is already registered with Twese.'),
+      find.text('This plate is already registered with KAB.'),
       findsOneWidget,
     );
   });
@@ -271,7 +271,7 @@ void main() {
     );
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
-    expect(find.text('You are a Twese driver!'), findsOneWidget);
+    expect(find.text('You are a KAB driver!'), findsOneWidget);
     // Approved drivers get the "Post a ride" button.
     expect(find.widgetWithText(FilledButton, 'Post a ride'), findsOneWidget);
   });

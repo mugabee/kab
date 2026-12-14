@@ -3,11 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:twese/app.dart';
-import 'package:twese/features/admin/admin_repository.dart';
-import 'package:twese/features/driver/driver_repository.dart';
-import 'package:twese/l10n/kigali_time.dart';
-import 'package:twese/router.dart';
+import 'package:kab/app.dart';
+import 'package:kab/features/admin/admin_repository.dart';
+import 'package:kab/features/driver/driver_repository.dart';
+import 'package:kab/l10n/kigali_time.dart';
+import 'package:kab/router.dart';
 
 import 'fakes.dart';
 
@@ -44,7 +44,7 @@ void main() {
         admin: admin,
       ),
     );
-    await tester.pumpWidget(UncontrolledProviderScope(container: c, child: const TweseApp()));
+    await tester.pumpWidget(UncontrolledProviderScope(container: c, child: const KabApp()));
     await tester.pumpAndSettle();
   }
 
