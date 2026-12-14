@@ -1,0 +1,244 @@
+import 'package:flutter/foundation.dart' show Factory;
+import 'package:flutter/gestures.dart' show EagerGestureRecognizer, OneSequenceGestureRecognizer;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/kigali_time.dart';
+import '../../l10n/language.dart';
+import '../../theme/kab_screen.dart';
+import '../../theme/map_style.dart';
+import '../profile/avatar.dart';
+import '../rides/money.dart';
+import '../rides/ride_repository.dart' show GeoPoint;
+import 'ride_widgets.dart';
+import 'trip_repository.dart';
+
+/// The rides found for a search, as a list or on the map. Tap one to see it and join.
+class RideResultsScreen extends ConsumerStatefulWidget {
+  const RideResultsScreen({super.key, required this.search});
+
+  final RideSearch search;
+
+  @override
+  ConsumerState<RideResultsScreen> createState() => _RideResultsScreenState();
+}
+
+class _RideResultsScreenState extends ConsumerState<RideResultsScreen> {
+  bool _onMap = false;
+
+  void _open(RideMatch match) => context.push('/find/ride', extra: match);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final found = ref.watch(rideSearchProvider(widget.search));
+    final label = '${widget.search.pickupName} → ${widget.search.dropoffName}';
+
+    return found.when(
+      loading: () => KabScreen(label: label, title: l10n.whereTo, children: const [
+        Center(child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator())),
+      ]),
+      error: (_, _) => KabScreen(label: label, title: l10n.whereTo, children: [
+        Text(l10n.errorGeneric),
+        const SizedBox(height: 12),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton(
+            onPressed: () => ref.invalidate(rideSearchProvider(widget.search)),
+            child: Text(l10n.tryAgain),
+          ),
+        ),
+      ]),
+      data: (matches) => KabScreen(
+        label: label,
+        title: l10n.ridesFound(matches.length),
+        onRefresh: () => ref.refresh(rideSearchProvider(widget.search).future),
+        children: [
+          if (matches.isEmpty)
+            Text(l10n.noRidesFound, key: const Key('no-rides-found'), style: theme.textTheme.bodyLarge)
+          else ...[
+            SegmentedButton<bool>(
+              key: const Key('results-view'),
+              segments: [
+                ButtonSegment(value: false, label: Text(l10n.listView), icon: const Icon(Icons.list_outlined)),
+                ButtonSegment(value: true, label: Text(l10n.mapView), icon: const Icon(Icons.map_outlined)),
+              ],
+              selected: {_onMap},
+              onSelectionChanged: (s) => setState(() => _onMap = s.first),
+            ),
+            const SizedBox(height: 16),
+            if (_onMap)
+              _ResultsMap(search: widget.search, matches: matches, onOpen: _open)
+            else
+              for (final match in matches) ...[
+                _MatchCard(match: match, onTap: () => _open(match)),
+                const SizedBox(height: 12),
+              ],
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// One ride in the list: driver, car, time, seats, and what the rider would pay.
+class _MatchCard extends StatelessWidget {
+  const _MatchCard({required this.match, required this.onTap});
+
+  final RideMatch match;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    return Card(
+      key: Key('match-${match.rideId}'),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Avatar(photoPath: match.driverPhotoPath, name: match.driverFirstName, radius: 22),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(match.driverFirstName, style: theme.textTheme.titleMedium),
+                        Text('${l10n.carLine(match.carMakeModel, match.carColour)} · ${l10n.newDriver}', style: muted),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  // The rider's fuel share: the number that matters most on this card.
+                  // Flexible: with very large text it wraps instead of running off the card.
+                  Flexible(
+                    child: Text(
+                      formatRwf(match.shareIfJoin),
+                      key: Key('match-share-${match.rideId}'),
+                      textAlign: TextAlign.end,
+                      style: theme.textTheme.titleLarge?.copyWith(color: theme.colorScheme.secondary),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(l10n.leavesAt(formatKigaliTime(match.departureAt)), style: theme.textTheme.bodyLarge),
+              Text('${match.pickupLabel} → ${match.dropoffLabel}', style: theme.textTheme.bodyMedium),
+              Text(l10n.walkToRoute(match.pickupWalkM), style: muted),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 12,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  SeatIndicator(offered: match.seatsOffered, left: match.seatsLeft),
+                  if (match.womenOnly) const WomenOnlyLabel(),
+                  if (match.alreadyJoined)
+                    Text(l10n.joinedLabel, style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.secondary)),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The rides on a map: each driver's route as a line from their pickup, and the rider's own
+/// pickup and destination. Tap a ride's label to open it.
+class _ResultsMap extends StatelessWidget {
+  const _ResultsMap({required this.search, required this.matches, required this.onOpen});
+
+  final RideSearch search;
+  final List<RideMatch> matches;
+  final ValueChanged<RideMatch> onOpen;
+
+  static LatLng _ll(GeoPoint p) => LatLng(p.lat, p.lng);
+
+  /// The smallest box holding the rider's two places and every ride's route.
+  LatLngBounds _bounds() {
+    final points = [search.pickup, search.dropoff, for (final m in matches) ...[m.pickup, m.dropoff]];
+    var south = points.first.lat, north = south, west = points.first.lng, east = west;
+    for (final p in points) {
+      if (p.lat < south) south = p.lat;
+      if (p.lat > north) north = p.lat;
+      if (p.lng < west) west = p.lng;
+      if (p.lng > east) east = p.lng;
+    }
+    return LatLngBounds(southwest: LatLng(south, west), northeast: LatLng(north, east));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = context.l10n;
+    final route = theme.colorScheme.secondary;
+    return SizedBox(
+      height: 420,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: GoogleMap(
+          key: const Key('results-map'),
+          initialCameraPosition: CameraPosition(target: _ll(search.pickup), zoom: 13),
+          // Zoom so every route and the rider's own places are in view.
+          onMapCreated: (map) => Future<void>.delayed(
+            const Duration(milliseconds: 300),
+            () => map.animateCamera(CameraUpdate.newLatLngBounds(_bounds(), 48)),
+          ),
+          // The map sits in a scrolling page: let it have the drag gestures.
+          gestureRecognizers: {Factory<OneSequenceGestureRecognizer>(EagerGestureRecognizer.new)},
+          style: kabMapStyle(theme.brightness),
+          myLocationButtonEnabled: false,
+          mapToolbarEnabled: false,
+          zoomControlsEnabled: false,
+          markers: {
+            Marker(
+              markerId: const MarkerId('you-pickup'),
+              position: _ll(search.pickup),
+              icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueAzure),
+              infoWindow: InfoWindow(title: l10n.pickupPlace, snippet: search.pickupName),
+            ),
+            Marker(
+              markerId: const MarkerId('you-dropoff'),
+              position: _ll(search.dropoff),
+              icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueAzure),
+              infoWindow: InfoWindow(title: l10n.destinationPlace, snippet: search.dropoffName),
+            ),
+            for (final m in matches)
+              Marker(
+                markerId: MarkerId('ride-${m.rideId}'),
+                position: _ll(m.pickup),
+                icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueOrange),
+                infoWindow: InfoWindow(
+                  title: '${formatKigaliTime(m.departureAt)} · ${m.driverFirstName}',
+                  snippet: formatRwf(m.shareIfJoin),
+                  onTap: () => onOpen(m),
+                ),
+              ),
+          },
+          polylines: {
+            for (final m in matches)
+              Polyline(
+                polylineId: PolylineId('route-${m.rideId}'),
+                points: [_ll(m.pickup), _ll(m.dropoff)],
+                color: route,
+                width: 4,
+              ),
+          },
+        ),
+      ),
+    );
+  }
+}

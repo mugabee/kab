@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:kab/app.dart';
 import 'package:kab/features/driver/driver_repository.dart';
 import 'package:kab/features/rides/ride_repository.dart';
+import 'package:kab/features/trips/trip_repository.dart';
 import 'package:kab/l10n/kigali_time.dart';
 import 'package:kab/router.dart';
 
@@ -61,7 +62,7 @@ void main() {
       });
 
       // A signed-in driver (and admin) with one repeating ride: each screen gets its own test.
-      for (final path in ['/', '/profile', '/rides', '/rides/new', '/admin/drivers']) {
+      for (final path in ['/', '/profile', '/rides', '/rides/new', '/admin/drivers', '/find', '/find/results', '/find/ride', '/trips']) {
         testWidgets('screen $path', (tester) async {
           smallPhoneBigText(tester);
           final departs = kigaliToUtc(DateTime.now().add(const Duration(days: 1)), 8, 0);
@@ -84,7 +85,37 @@ void main() {
               hour: 7,
               minute: 30,
             ));
+          // A ride found by a search (with long names), joined once for Your trips.
+          final match = RideMatch(
+            rideId: 'r',
+            departureAt: departs,
+            pickupLabel: 'Kimironko Market, KG 11 Ave',
+            dropoffLabel: 'Kigali Convention Centre',
+            pickup: const GeoPoint(-1.9496, 30.1260),
+            dropoff: const GeoPoint(-1.9545, 30.0930),
+            seatsOffered: 4,
+            seatsLeft: 3,
+            fuelCost: 12500,
+            shareIfJoin: 2500,
+            womenOnly: true,
+            alreadyJoined: false,
+            pickupWalkM: 350,
+            dropoffWalkM: 120,
+            driverFirstName: 'Marie-Claire',
+            carMakeModel: 'Toyota RAV4 Hybrid',
+            carColour: 'Dark grey',
+          );
+          final trips = FakeTripRepository(matches: [match]);
+          if (path == '/trips') await trips.join('r');
+          final search = RideSearch(
+            pickup: match.pickup,
+            pickupName: match.pickupLabel,
+            dropoff: match.dropoff,
+            dropoffName: match.dropoffLabel,
+            leaveAt: departs,
+          );
           final container = ProviderContainer(overrides: fakeServer(
+            trips: trips,
             FakeAuthRepository(signedIn: true),
             FakeProfileRepository(firstName: 'Jean-Bosco', language: language, isAdmin: true),
             driver: FakeDriverRepository(
@@ -96,11 +127,13 @@ void main() {
           await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const KabApp()));
           await tester.pumpAndSettle();
           final router = container.read(routerProvider);
-          if (path != '/') router.push(path);
+          if (path != '/') {
+            router.push(path, extra: switch (path) { '/find/results' => search, '/find/ride' => match, _ => null });
+          }
           await tester.pumpAndSettle();
           expect(router.state.uri.path, path);
           // Where a screen has a main button, it is on screen without scrolling.
-          for (final key in ['post-ride-button', 'my-rides-post-ride']) {
+          for (final key in ['post-ride-button', 'my-rides-post-ride', 'find-rides-button', 'reserve-seat']) {
             final button = find.byKey(Key(key));
             if (button.evaluate().isNotEmpty) expect(tester.getRect(button).bottom, lessThanOrEqualTo(740));
           }

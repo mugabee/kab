@@ -10,6 +10,7 @@ import '../profile/avatar.dart';
 import 'money.dart';
 import 'post_ride_screen.dart' show dateTimePickersProvider;
 import 'ride_repository.dart';
+import 'ride_time.dart';
 
 /// The driver's upcoming rides and repeating rides. Reloaded every time the screen opens.
 final myRidesProvider = FutureProvider.autoDispose<MyRides>(
@@ -28,8 +29,7 @@ String formatDays(Set<int> days, List<String> names, String everyDay) {
 List<String> _dayNames(BuildContext context) => [for (final n in context.l10n.weekdaysShort.split(',')) n.trim()];
 
 /// "Tue 15/12/2026 · 07:00" in Kigali time.
-String _when(BuildContext context, DateTime at) =>
-    '${_dayNames(context)[kigaliWeekday(at) - 1]} ${formatKigaliDate(at)} · ${formatKigaliTime(at)}';
+String _when(BuildContext context, DateTime at) => rideWhen(context, at);
 
 String _two(int n) => n.toString().padLeft(2, '0');
 

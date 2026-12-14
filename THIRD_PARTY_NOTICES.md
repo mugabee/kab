@@ -8,3 +8,4 @@ When you add code from another project, add an entry here: project name, link, l
 |---|---|---|---|---|
 | Inter (font) | https://github.com/rsms/inter | SIL Open Font License 1.1 | Copyright (c) 2016 The Inter Project Authors | `app/assets/fonts/Inter-*.ttf` (licence: `app/assets/fonts/Inter-OFL.txt`) |
 | Playfair Display (font) | https://github.com/google/fonts/tree/main/ofl/playfairdisplay | SIL Open Font License 1.1 | Copyright 2017 The Playfair Display Project Authors | `app/assets/fonts/PlayfairDisplay.ttf` (licence: `app/assets/fonts/PlayfairDisplay-OFL.txt`) |
+| MOTIS ridesharing-flutter (ideas, rewritten) | https://github.com/motis-project/ridesharing-flutter | MIT | Copyright (c) 2023 MOTIS-Mitfahr-App | `app/lib/features/trips/ride_widgets.dart` (seat indicator), layout ideas for `ride_results_screen.dart` and `ride_details_screen.dart` |

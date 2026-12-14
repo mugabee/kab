@@ -13,6 +13,11 @@ import 'features/profile/profile_screen.dart';
 import 'features/profile/welcome_screen.dart';
 import 'features/rides/my_rides_screen.dart';
 import 'features/rides/post_ride_screen.dart';
+import 'features/trips/find_ride_screen.dart';
+import 'features/trips/my_trips_screen.dart';
+import 'features/trips/ride_details_screen.dart';
+import 'features/trips/ride_results_screen.dart';
+import 'features/trips/trip_repository.dart';
 
 /// All the app's screens and their addresses.
 ///
@@ -55,6 +60,20 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/driver/apply', builder: (context, state) => const BecomeDriverScreen()),
       GoRoute(path: '/rides', builder: (context, state) => const MyRidesScreen()),
       GoRoute(path: '/rides/new', builder: (context, state) => const PostRideScreen()),
+      GoRoute(path: '/find', builder: (context, state) => const FindRideScreen()),
+      // Results and details need the search or ride they show; without it (e.g. after the app
+      // restarts on that address) go back to "Where to?".
+      GoRoute(
+        path: '/find/results',
+        redirect: (context, state) => state.extra is RideSearch ? null : '/find',
+        builder: (context, state) => RideResultsScreen(search: state.extra! as RideSearch),
+      ),
+      GoRoute(
+        path: '/find/ride',
+        redirect: (context, state) => state.extra is RideMatch ? null : '/find',
+        builder: (context, state) => RideDetailsScreen(match: state.extra! as RideMatch),
+      ),
+      GoRoute(path: '/trips', builder: (context, state) => const MyTripsScreen()),
       GoRoute(
         path: '/admin/drivers',
         builder: (context, state) => const ApplicationsScreen(),

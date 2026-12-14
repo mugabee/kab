@@ -1,0 +1,236 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../rides/ride_repository.dart' show GeoPoint;
+
+/// What a rider is looking for: from where, to where, leaving around when.
+class RideSearch {
+  const RideSearch({
+    required this.pickup,
+    required this.pickupName,
+    required this.dropoff,
+    required this.dropoffName,
+    required this.leaveAt,
+  });
+
+  final GeoPoint pickup;
+  final String pickupName;
+  final GeoPoint dropoff;
+  final String dropoffName;
+  final DateTime leaveAt; // UTC
+
+  @override
+  bool operator ==(Object other) =>
+      other is RideSearch && other.pickup == pickup && other.dropoff == dropoff && other.leaveAt == leaveAt;
+
+  @override
+  int get hashCode => Object.hash(pickup, dropoff, leaveAt);
+}
+
+/// A ride found by the search (see search_rides() in the database). Everything a rider may
+/// see before joining: the driver's first name and photo and the car, but no plate or phone number.
+class RideMatch {
+  const RideMatch({
+    required this.rideId,
+    required this.departureAt,
+    required this.pickupLabel,
+    required this.dropoffLabel,
+    required this.pickup,
+    required this.dropoff,
+    required this.seatsOffered,
+    required this.seatsLeft,
+    required this.fuelCost,
+    required this.shareIfJoin,
+    required this.womenOnly,
+    required this.alreadyJoined,
+    required this.pickupWalkM,
+    required this.dropoffWalkM,
+    required this.driverFirstName,
+    this.driverPhotoPath,
+    required this.carMakeModel,
+    required this.carColour,
+  });
+
+  factory RideMatch.fromJson(Map<String, dynamic> r) => RideMatch(
+        rideId: r['ride_id'] as String,
+        departureAt: DateTime.parse(r['departure_at'] as String).toUtc(),
+        pickupLabel: r['pickup_label'] as String,
+        dropoffLabel: r['dropoff_label'] as String,
+        pickup: GeoPoint((r['pickup_lat'] as num).toDouble(), (r['pickup_lng'] as num).toDouble()),
+        dropoff: GeoPoint((r['dropoff_lat'] as num).toDouble(), (r['dropoff_lng'] as num).toDouble()),
+        seatsOffered: r['seats_offered'] as int,
+        seatsLeft: r['seats_left'] as int,
+        fuelCost: r['fuel_cost_rwf'] as int,
+        shareIfJoin: r['share_if_join_rwf'] as int,
+        womenOnly: r['women_only'] as bool,
+        alreadyJoined: r['already_joined'] as bool,
+        pickupWalkM: r['pickup_walk_m'] as int,
+        dropoffWalkM: r['dropoff_walk_m'] as int,
+        driverFirstName: r['driver_first_name'] as String? ?? '',
+        driverPhotoPath: r['driver_photo_path'] as String?,
+        carMakeModel: r['car_make_model'] as String,
+        carColour: r['car_colour'] as String,
+      );
+
+  final String rideId;
+  final DateTime departureAt; // UTC
+  final String pickupLabel;
+  final String dropoffLabel;
+  final GeoPoint pickup;
+  final GeoPoint dropoff;
+  final int seatsOffered;
+  final int seatsLeft;
+  final int fuelCost;
+  final int shareIfJoin; // what this rider would pay if they joined now (at most)
+  final bool womenOnly;
+  final bool alreadyJoined;
+  final int pickupWalkM; // from the rider's pickup to the driver's route
+  final int dropoffWalkM;
+  final String driverFirstName;
+  final String? driverPhotoPath;
+  final String carMakeModel;
+  final String carColour;
+}
+
+/// What joining gives the rider (see book_ride() in the database).
+class Booked {
+  const Booked({required this.bookingId, required this.pin, required this.quotedShare});
+
+  final String bookingId;
+  final String pin;
+  final int quotedShare;
+}
+
+enum BookingStatus { booked, cancelled }
+
+enum RideStatus { scheduled, inProgress, completed, cancelled }
+
+/// One of the rider's bookings (see my_bookings() in the database).
+class MyBooking {
+  const MyBooking({
+    required this.bookingId,
+    required this.status,
+    required this.pin,
+    required this.share,
+    required this.quotedShare,
+    required this.rideId,
+    required this.rideStatus,
+    required this.departureAt,
+    required this.pickupLabel,
+    required this.dropoffLabel,
+    required this.womenOnly,
+    required this.driverFirstName,
+    this.driverPhotoPath,
+    required this.carMakeModel,
+    required this.carColour,
+    required this.carPlate,
+  });
+
+  factory MyBooking.fromJson(Map<String, dynamic> r) => MyBooking(
+        bookingId: r['booking_id'] as String,
+        status: BookingStatus.values.byName(r['status'] as String),
+        pin: r['pin'] as String,
+        share: r['share_rwf'] as int,
+        quotedShare: r['quoted_share_rwf'] as int,
+        rideId: r['ride_id'] as String,
+        rideStatus: switch (r['ride_status'] as String) {
+          'in_progress' => RideStatus.inProgress,
+          final s => RideStatus.values.byName(s),
+        },
+        departureAt: DateTime.parse(r['departure_at'] as String).toUtc(),
+        pickupLabel: r['pickup_label'] as String,
+        dropoffLabel: r['dropoff_label'] as String,
+        womenOnly: r['women_only'] as bool,
+        driverFirstName: r['driver_first_name'] as String? ?? '',
+        driverPhotoPath: r['driver_photo_path'] as String?,
+        carMakeModel: r['car_make_model'] as String,
+        carColour: r['car_colour'] as String,
+        carPlate: r['car_plate'] as String,
+      );
+
+  final String bookingId;
+  final BookingStatus status;
+  final String pin;
+  final int share; // what the rider pays now: never more than quotedShare
+  final int quotedShare;
+  final String rideId;
+  final RideStatus rideStatus;
+  final DateTime departureAt; // UTC
+  final String pickupLabel;
+  final String dropoffLabel;
+  final bool womenOnly;
+  final String driverFirstName;
+  final String? driverPhotoPath;
+  final String carMakeModel;
+  final String carColour;
+  final String carPlate;
+
+  /// Still going ahead, and the rider is on it.
+  bool get active => status == BookingStatus.booked && rideStatus != RideStatus.cancelled;
+
+  bool get upcoming => active && departureAt.isAfter(DateTime.now());
+}
+
+/// Why the database refused to let the rider join, so the screen can say it clearly.
+enum JoinProblem { full, gone, alreadyJoined, womenOnly, other }
+
+JoinProblem joinProblem(Object error) {
+  if (error is! PostgrestException) return JoinProblem.other;
+  final message = error.message;
+  // Messages come from book_ride() (see the migrations).
+  if (message.contains('is full')) return JoinProblem.full;
+  if (message.contains('no longer available')) return JoinProblem.gone;
+  if (message.contains('already joined')) return JoinProblem.alreadyJoined;
+  if (message.contains('women only')) return JoinProblem.womenOnly;
+  return JoinProblem.other;
+}
+
+/// Finding and joining rides. Money and seats are decided by the database functions.
+class TripRepository {
+  TripRepository(this._client);
+
+  final SupabaseClient _client;
+
+  Future<List<RideMatch>> search(RideSearch search) async {
+    final rows = await _client.rpc('search_rides', params: {
+      'pickup_lng': search.pickup.lng,
+      'pickup_lat': search.pickup.lat,
+      'dropoff_lng': search.dropoff.lng,
+      'dropoff_lat': search.dropoff.lat,
+      'leave_at': search.leaveAt.toUtc().toIso8601String(),
+    }) as List;
+    return [for (final r in rows.cast<Map<String, dynamic>>()) RideMatch.fromJson(r)];
+  }
+
+  Future<Booked> join(String rideId) async {
+    final rows = await _client.rpc('book_ride', params: {'ride': rideId});
+    // A function with OUT parameters answers with one row.
+    final r = (rows is List ? rows.first : rows) as Map<String, dynamic>;
+    return Booked(
+      bookingId: r['booking_id'] as String,
+      pin: r['pin'] as String,
+      quotedShare: r['quoted_share_rwf'] as int,
+    );
+  }
+
+  Future<void> leave(String bookingId) => _client.rpc('cancel_booking', params: {'booking': bookingId});
+
+  Future<List<MyBooking>> myBookings() async {
+    final rows = await _client.rpc('my_bookings') as List;
+    return [for (final r in rows.cast<Map<String, dynamic>>()) MyBooking.fromJson(r)];
+  }
+}
+
+final tripRepositoryProvider = Provider<TripRepository>(
+  (ref) => TripRepository(Supabase.instance.client),
+);
+
+/// The results of a search. Searched again when the screen reopens.
+final rideSearchProvider = FutureProvider.autoDispose.family<List<RideMatch>, RideSearch>(
+  (ref, search) => ref.watch(tripRepositoryProvider).search(search),
+);
+
+/// The rider's bookings, newest ride first.
+final myBookingsProvider = FutureProvider.autoDispose<List<MyBooking>>(
+  (ref) => ref.watch(tripRepositoryProvider).myBookings(),
+);

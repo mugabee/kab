@@ -646,4 +646,168 @@ class AppLocalizationsRw extends AppLocalizations {
   @override
   String get cancelRideRidersNote =>
       'Abagenzi bifatanyije bazabona ko urugendo rwahagaritswe.';
+
+  @override
+  String get findRideTitle => 'Ukeneye kugenda?';
+
+  @override
+  String get findRideBody =>
+      'Shaka umushoferi ujya aho ujya, musangire lisansi.';
+
+  @override
+  String get whereTo => 'Ujya he?';
+
+  @override
+  String get yourTrips => 'Ingendo zanjye';
+
+  @override
+  String get leaveAround => 'Igihe cyo kugenda';
+
+  @override
+  String get findRides => 'Shaka ingendo';
+
+  @override
+  String get searchNeedsPlaces => 'Hitamo aho uhagurukira n\'aho ujya.';
+
+  @override
+  String ridesFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ingendo $count zica inzira yawe',
+      one: 'Urugendo 1 ruca inzira yawe',
+      zero: 'Nta rugendo rubonetse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noRidesFound =>
+      'Nta rugendo ruca inzira yawe icyo gihe. Gerageza ikindi gihe, cyangwa wongere urebe nyuma.';
+
+  @override
+  String get listView => 'Urutonde';
+
+  @override
+  String get mapView => 'Ikarita';
+
+  @override
+  String leavesAt(String time) {
+    return 'Ihaguruka $time';
+  }
+
+  @override
+  String seatsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hasigaye imyanya $count',
+      one: 'Hasigaye umwanya 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String walkToRoute(int metres) {
+    return 'm $metres uvuye aho uhagurukira';
+  }
+
+  @override
+  String get newDriver => 'Umushoferi mushya';
+
+  @override
+  String get womenOnly => 'Abagore gusa';
+
+  @override
+  String get joinedLabel => 'Wifatanyije';
+
+  @override
+  String carLine(String model, String colour) {
+    return '$model · $colour';
+  }
+
+  @override
+  String get yourFuelShare => 'Umugabane wawe wa lisansi';
+
+  @override
+  String get shareNote =>
+      'Ugabanuka iyo abandi bagenzi bifatanyije. Ntuzigera wishyura ibirenze ibi.';
+
+  @override
+  String payDriverDirectly(String name) {
+    return 'Wishyura $name nyuma y\'urugendo, kuri MoMo cyangwa mu ntoki.';
+  }
+
+  @override
+  String tripFuelTotal(String amount) {
+    return 'Lisansi y\'urugendo rwose: $amount';
+  }
+
+  @override
+  String get reserveSeat => 'Fata umwanya';
+
+  @override
+  String seatReserved(String pin) {
+    return 'Umwanya wafashwe. PIN yawe ni $pin.';
+  }
+
+  @override
+  String get alreadyJoinedNote =>
+      'Wamaze kwifatanya n\'uru rugendo. Rureba mu Ngendo zanjye.';
+
+  @override
+  String get openYourTrips => 'Fungura ingendo zanjye';
+
+  @override
+  String get joinFull => 'Uru rugendo rwuzuye.';
+
+  @override
+  String get joinGone => 'Uru rugendo ntirukibonetse.';
+
+  @override
+  String get joinWomenOnly => 'Uru rugendo ni urw\'abagore gusa.';
+
+  @override
+  String get noTripsYet => 'Ntiwari wifatanya n\'urugendo.';
+
+  @override
+  String get upcomingTrips => 'Biri imbere';
+
+  @override
+  String get pastTrips => 'Byashize';
+
+  @override
+  String get boardingPin => 'PIN yo kwinjira';
+
+  @override
+  String get pinNote => 'Bwira umushoferi iyi PIN igihe winjiye.';
+
+  @override
+  String plateLine(String plate) {
+    return 'Pulake $plate';
+  }
+
+  @override
+  String get leaveRide => 'Va kuri uru rugendo';
+
+  @override
+  String get leaveRideQuestion => 'Uva kuri uru rugendo?';
+
+  @override
+  String get leaveRideBody => 'Umwanya wawe usubira ku bandi bagenzi.';
+
+  @override
+  String get keepSeat => 'Guma ku mwanya';
+
+  @override
+  String get rideLeft => 'Wavuye ku rugendo';
+
+  @override
+  String get tripCancelledByDriver => 'Umushoferi yahagaritse uru rugendo.';
+
+  @override
+  String get tripYouLeft => 'Wavuye kuri uru rugendo.';
+
+  @override
+  String get changeSearch => 'Hindura';
 }

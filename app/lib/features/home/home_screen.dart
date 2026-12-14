@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/language.dart';
 import '../admin/admin_screens.dart';
 import '../driver/driver_card.dart';
+import '../trips/rider_card.dart';
 import '../profile/avatar.dart';
 import '../profile/my_profile.dart';
 import '../../theme/kab_theme.dart';
@@ -38,6 +39,8 @@ class HomeScreen extends ConsumerWidget {
             const KabLogo(),
             const SizedBox(height: 32),
             if (profile?.isAdmin ?? false) ...[const AdminCard(), const SizedBox(height: 16)],
+            const RiderCard(),
+            const SizedBox(height: 16),
             const DriverCard(),
             // Developer check only: never shown in the real (release) app.
             if (kDebugMode) ...[

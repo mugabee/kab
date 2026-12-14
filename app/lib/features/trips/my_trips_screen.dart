@@ -1,0 +1,260 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/language.dart';
+import '../../theme/kab_screen.dart';
+import '../profile/avatar.dart';
+import '../rides/money.dart';
+import '../rides/ride_time.dart';
+import 'ride_widgets.dart';
+import 'trip_repository.dart';
+
+/// "Your trips": the rides the rider has joined. Upcoming ones show the boarding PIN,
+/// the driver, car and plate, and the rider's fuel share; the rider can leave before departure.
+class MyTripsScreen extends ConsumerWidget {
+  const MyTripsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final bookings = ref.watch(myBookingsProvider);
+    return KabScreen(
+      title: l10n.yourTrips,
+      onRefresh: () => ref.refresh(myBookingsProvider.future),
+      children: switch (bookings) {
+        AsyncData(:final value) when value.isEmpty => [
+          Text(
+            l10n.noTripsYet,
+            key: const Key('no-trips'),
+            style: theme.textTheme.bodyLarge,
+          ),
+        ],
+        AsyncData(:final value) => () {
+          final upcoming = value.where((b) => b.upcoming).toList()
+            ..sort((a, b) => a.departureAt.compareTo(b.departureAt));
+          final earlier = value.where((b) => !b.upcoming).toList();
+          return [
+            if (upcoming.isNotEmpty) ...[
+              Text(l10n.upcomingTrips, style: theme.textTheme.titleMedium),
+              const SizedBox(height: 8),
+              for (final b in upcoming) ...[
+                _TripCard(booking: b),
+                const SizedBox(height: 12),
+              ],
+            ],
+            if (earlier.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(l10n.pastTrips, style: theme.textTheme.titleMedium),
+              const SizedBox(height: 8),
+              for (final b in earlier) ...[
+                _TripCard(booking: b),
+                const SizedBox(height: 12),
+              ],
+            ],
+          ];
+        }(),
+        AsyncError() => [
+          Text(l10n.errorGeneric),
+          const SizedBox(height: 12),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton(
+              onPressed: () => ref.invalidate(myBookingsProvider),
+              child: Text(l10n.tryAgain),
+            ),
+          ),
+        ],
+        _ => [
+          const Center(
+            child: Padding(
+              padding: EdgeInsets.all(24),
+              child: CircularProgressIndicator(),
+            ),
+          ),
+        ],
+      },
+    );
+  }
+}
+
+class _TripCard extends ConsumerStatefulWidget {
+  const _TripCard({required this.booking});
+
+  final MyBooking booking;
+
+  @override
+  ConsumerState<_TripCard> createState() => _TripCardState();
+}
+
+class _TripCardState extends ConsumerState<_TripCard> {
+  bool _leaving = false;
+
+  MyBooking get _b => widget.booking;
+
+  Future<void> _leave() async {
+    final l10n = context.l10n;
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.leaveRideQuestion),
+        content: Text(l10n.leaveRideBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.keepSeat),
+          ),
+          TextButton(
+            key: const Key('confirm-leave'),
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.leaveRide),
+          ),
+        ],
+      ),
+    );
+    if (sure != true || !mounted) return;
+    setState(() => _leaving = true);
+    try {
+      await ref.read(tripRepositoryProvider).leave(_b.bookingId);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.rideLeft)));
+      ref.invalidate(myBookingsProvider);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _leaving = false);
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.errorCouldNotSave)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    final upcoming = _b.upcoming;
+    return Card(
+      key: Key('trip-${_b.bookingId}'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(rideWhen(context, _b.departureAt), style: muted),
+            const SizedBox(height: 2),
+            Text(
+              '${_b.pickupLabel} → ${_b.dropoffLabel}',
+              style: theme.textTheme.titleMedium,
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Avatar(
+                  photoPath: _b.driverPhotoPath,
+                  name: _b.driverFirstName,
+                  radius: 20,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        _b.driverFirstName,
+                        style: theme.textTheme.bodyLarge,
+                      ),
+                      Text(
+                        l10n.carLine(_b.carMakeModel, _b.carColour),
+                        style: muted,
+                      ),
+                      Text(
+                        l10n.plateLine(_b.carPlate),
+                        key: Key('trip-plate-${_b.bookingId}'),
+                        style: muted,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            if (_b.womenOnly) ...[
+              const SizedBox(height: 8),
+              const WomenOnlyLabel(),
+            ],
+            if (upcoming) ...[
+              const SizedBox(height: 16),
+              // Share on the left, PIN on the right; one under the other when the text is very large.
+              SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.end,
+                  spacing: 16,
+                  runSpacing: 8,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(l10n.yourFuelShare, style: muted),
+                        Text(
+                          formatRwf(_b.share),
+                          key: Key('trip-share-${_b.bookingId}'),
+                          style: theme.textTheme.headlineMedium?.copyWith(
+                            color: theme.colorScheme.secondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(l10n.boardingPin, style: muted),
+                        Text(
+                          _b.pin,
+                          key: Key('trip-pin-${_b.bookingId}'),
+                          style: theme.textTheme.headlineMedium?.copyWith(
+                            letterSpacing: 6,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(l10n.pinNote, style: muted),
+              Text(l10n.payDriverDirectly(_b.driverFirstName), style: muted),
+              const SizedBox(height: 8),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton(
+                  key: Key('leave-${_b.bookingId}'),
+                  onPressed: _leaving ? null : _leave,
+                  style: TextButton.styleFrom(
+                    foregroundColor: theme.colorScheme.error,
+                  ),
+                  child: Text(l10n.leaveRide),
+                ),
+              ),
+            ] else ...[
+              const SizedBox(height: 8),
+              Text(
+                _b.status == BookingStatus.cancelled
+                    ? l10n.tripYouLeft
+                    : _b.rideStatus == RideStatus.cancelled
+                    ? l10n.tripCancelledByDriver
+                    : '${l10n.yourFuelShare} ${formatRwf(_b.share)}',
+                style: muted,
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}

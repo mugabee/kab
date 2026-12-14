@@ -1135,6 +1135,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The riders who joined will see that the ride is cancelled.'**
   String get cancelRideRidersNote;
+
+  /// No description provided for @findRideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Need a ride?'**
+  String get findRideTitle;
+
+  /// No description provided for @findRideBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a driver going your way and share the fuel.'**
+  String get findRideBody;
+
+  /// No description provided for @whereTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to?'**
+  String get whereTo;
+
+  /// No description provided for @yourTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trips'**
+  String get yourTrips;
+
+  /// No description provided for @leaveAround.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave around'**
+  String get leaveAround;
+
+  /// No description provided for @findRides.
+  ///
+  /// In en, this message translates to:
+  /// **'Find rides'**
+  String get findRides;
+
+  /// No description provided for @searchNeedsPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where you start and where you are going.'**
+  String get searchNeedsPlaces;
+
+  /// No description provided for @ridesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No rides found} =1{1 ride along your way} other{{count} rides along your way}}'**
+  String ridesFound(int count);
+
+  /// No description provided for @noRidesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No rides along your way at that time. Try another time, or check again later.'**
+  String get noRidesFound;
+
+  /// No description provided for @listView.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get listView;
+
+  /// No description provided for @mapView.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get mapView;
+
+  /// No description provided for @leavesAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaves {time}'**
+  String leavesAt(String time);
+
+  /// No description provided for @seatsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 seat left} other{{count} seats left}}'**
+  String seatsLeft(int count);
+
+  /// No description provided for @walkToRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'{metres} m from your pickup'**
+  String walkToRoute(int metres);
+
+  /// No description provided for @newDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'New driver'**
+  String get newDriver;
+
+  /// No description provided for @womenOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Women only'**
+  String get womenOnly;
+
+  /// No description provided for @joinedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get joinedLabel;
+
+  /// No description provided for @carLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{model} · {colour}'**
+  String carLine(String model, String colour);
+
+  /// No description provided for @yourFuelShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Your fuel share'**
+  String get yourFuelShare;
+
+  /// No description provided for @shareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes down if more riders join. You never pay more than this.'**
+  String get shareNote;
+
+  /// No description provided for @payDriverDirectly.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {name} directly after the ride, by MoMo or cash.'**
+  String payDriverDirectly(String name);
+
+  /// No description provided for @tripFuelTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel for the whole trip: {amount}'**
+  String tripFuelTotal(String amount);
+
+  /// No description provided for @reserveSeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve seat'**
+  String get reserveSeat;
+
+  /// No description provided for @seatReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Seat reserved. Your boarding PIN is {pin}.'**
+  String seatReserved(String pin);
+
+  /// No description provided for @alreadyJoinedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You have joined this ride. See it in Your trips.'**
+  String get alreadyJoinedNote;
+
+  /// No description provided for @openYourTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your trips'**
+  String get openYourTrips;
+
+  /// No description provided for @joinFull.
+  ///
+  /// In en, this message translates to:
+  /// **'This ride is full.'**
+  String get joinFull;
+
+  /// No description provided for @joinGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This ride is no longer available.'**
+  String get joinGone;
+
+  /// No description provided for @joinWomenOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This ride is for women only.'**
+  String get joinWomenOnly;
+
+  /// No description provided for @noTripsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t joined a ride yet.'**
+  String get noTripsYet;
+
+  /// No description provided for @upcomingTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get upcomingTrips;
+
+  /// No description provided for @pastTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get pastTrips;
+
+  /// No description provided for @boardingPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Boarding PIN'**
+  String get boardingPin;
+
+  /// No description provided for @pinNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the driver this PIN when you get in.'**
+  String get pinNote;
+
+  /// No description provided for @plateLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Plate {plate}'**
+  String plateLine(String plate);
+
+  /// No description provided for @leaveRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this ride'**
+  String get leaveRide;
+
+  /// No description provided for @leaveRideQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this ride?'**
+  String get leaveRideQuestion;
+
+  /// No description provided for @leaveRideBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your seat goes back to other riders.'**
+  String get leaveRideBody;
+
+  /// No description provided for @keepSeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my seat'**
+  String get keepSeat;
+
+  /// No description provided for @rideLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'You left the ride'**
+  String get rideLeft;
+
+  /// No description provided for @tripCancelledByDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver cancelled this ride.'**
+  String get tripCancelledByDriver;
+
+  /// No description provided for @tripYouLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'You left this ride.'**
+  String get tripYouLeft;
+
+  /// No description provided for @changeSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get changeSearch;
 }
 
 class _AppLocalizationsDelegate

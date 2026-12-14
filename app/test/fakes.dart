@@ -11,6 +11,7 @@ import 'package:kab/features/home/server_status.dart';
 import 'package:kab/features/profile/profile_repository.dart';
 import 'package:kab/features/driver/fuel.dart';
 import 'package:kab/features/rides/ride_repository.dart';
+import 'package:kab/features/trips/trip_repository.dart';
 import 'package:kab/l10n/language.dart';
 
 /// Sign-in: the code 123456 always works, nothing else does.
@@ -250,6 +251,58 @@ class FakeRideRepository implements RideRepository {
   }
 }
 
+/// Finding and joining rides. [matches] are what every search returns; joining one makes a
+/// booking with PIN 4821 (or fails with [joinError]).
+class FakeTripRepository implements TripRepository {
+  FakeTripRepository({List<RideMatch>? matches}) : matches = matches ?? [];
+
+  final List<RideMatch> matches;
+  final List<RideSearch> searches = [];
+  final List<MyBooking> bookings = [];
+  final List<String> left = [];
+  Object? joinError;
+
+  @override
+  Future<List<RideMatch>> search(RideSearch search) async {
+    searches.add(search);
+    return matches;
+  }
+
+  @override
+  Future<Booked> join(String rideId) async {
+    if (joinError != null) throw joinError!;
+    final m = matches.firstWhere((m) => m.rideId == rideId);
+    final id = 'booking-${bookings.length + 1}';
+    bookings.add(MyBooking(
+      bookingId: id,
+      status: BookingStatus.booked,
+      pin: '4821',
+      share: m.shareIfJoin,
+      quotedShare: m.shareIfJoin,
+      rideId: rideId,
+      rideStatus: RideStatus.scheduled,
+      departureAt: m.departureAt,
+      pickupLabel: m.pickupLabel,
+      dropoffLabel: m.dropoffLabel,
+      womenOnly: m.womenOnly,
+      driverFirstName: m.driverFirstName,
+      carMakeModel: m.carMakeModel,
+      carColour: m.carColour,
+      carPlate: 'RAD 512 B',
+    ));
+    return Booked(bookingId: id, pin: '4821', quotedShare: m.shareIfJoin);
+  }
+
+  @override
+  Future<void> leave(String bookingId) async {
+    left.add(bookingId);
+    bookings.removeWhere((b) => b.bookingId == bookingId);
+  }
+
+  @override
+  Future<List<MyBooking>> myBookings() async => List.of(bookings);
+}
+
 /// Overrides that swap the real server for the fakes above.
 /// [signedOutLanguage] is the language picked on the sign-in screen: most
 /// tests use English so they can look for English text; null = the real default.
@@ -261,8 +314,10 @@ List<Override> fakeServer(
   FakeDriverRepository? driver,
   FakeAdminRepository? admin,
   FakeRideRepository? rides,
+  FakeTripRepository? trips,
 }) =>
     [
+      tripRepositoryProvider.overrideWithValue(trips ?? FakeTripRepository()),
       rideRepositoryProvider.overrideWithValue(rides ?? FakeRideRepository()),
       adminRepositoryProvider.overrideWithValue(admin ?? FakeAdminRepository()),
       driverRepositoryProvider.overrideWithValue(driver ?? FakeDriverRepository()),

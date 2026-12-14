@@ -643,4 +643,168 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cancelRideRidersNote =>
       'The riders who joined will see that the ride is cancelled.';
+
+  @override
+  String get findRideTitle => 'Need a ride?';
+
+  @override
+  String get findRideBody => 'Find a driver going your way and share the fuel.';
+
+  @override
+  String get whereTo => 'Where to?';
+
+  @override
+  String get yourTrips => 'Your trips';
+
+  @override
+  String get leaveAround => 'Leave around';
+
+  @override
+  String get findRides => 'Find rides';
+
+  @override
+  String get searchNeedsPlaces =>
+      'Choose where you start and where you are going.';
+
+  @override
+  String ridesFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rides along your way',
+      one: '1 ride along your way',
+      zero: 'No rides found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noRidesFound =>
+      'No rides along your way at that time. Try another time, or check again later.';
+
+  @override
+  String get listView => 'List';
+
+  @override
+  String get mapView => 'Map';
+
+  @override
+  String leavesAt(String time) {
+    return 'Leaves $time';
+  }
+
+  @override
+  String seatsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seats left',
+      one: '1 seat left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String walkToRoute(int metres) {
+    return '$metres m from your pickup';
+  }
+
+  @override
+  String get newDriver => 'New driver';
+
+  @override
+  String get womenOnly => 'Women only';
+
+  @override
+  String get joinedLabel => 'Joined';
+
+  @override
+  String carLine(String model, String colour) {
+    return '$model · $colour';
+  }
+
+  @override
+  String get yourFuelShare => 'Your fuel share';
+
+  @override
+  String get shareNote =>
+      'It goes down if more riders join. You never pay more than this.';
+
+  @override
+  String payDriverDirectly(String name) {
+    return 'Pay $name directly after the ride, by MoMo or cash.';
+  }
+
+  @override
+  String tripFuelTotal(String amount) {
+    return 'Fuel for the whole trip: $amount';
+  }
+
+  @override
+  String get reserveSeat => 'Reserve seat';
+
+  @override
+  String seatReserved(String pin) {
+    return 'Seat reserved. Your boarding PIN is $pin.';
+  }
+
+  @override
+  String get alreadyJoinedNote =>
+      'You have joined this ride. See it in Your trips.';
+
+  @override
+  String get openYourTrips => 'Open your trips';
+
+  @override
+  String get joinFull => 'This ride is full.';
+
+  @override
+  String get joinGone => 'This ride is no longer available.';
+
+  @override
+  String get joinWomenOnly => 'This ride is for women only.';
+
+  @override
+  String get noTripsYet => 'You haven\'t joined a ride yet.';
+
+  @override
+  String get upcomingTrips => 'Coming up';
+
+  @override
+  String get pastTrips => 'Earlier';
+
+  @override
+  String get boardingPin => 'Boarding PIN';
+
+  @override
+  String get pinNote => 'Tell the driver this PIN when you get in.';
+
+  @override
+  String plateLine(String plate) {
+    return 'Plate $plate';
+  }
+
+  @override
+  String get leaveRide => 'Leave this ride';
+
+  @override
+  String get leaveRideQuestion => 'Leave this ride?';
+
+  @override
+  String get leaveRideBody => 'Your seat goes back to other riders.';
+
+  @override
+  String get keepSeat => 'Keep my seat';
+
+  @override
+  String get rideLeft => 'You left the ride';
+
+  @override
+  String get tripCancelledByDriver => 'The driver cancelled this ride.';
+
+  @override
+  String get tripYouLeft => 'You left this ride.';
+
+  @override
+  String get changeSearch => 'Change';
 }
