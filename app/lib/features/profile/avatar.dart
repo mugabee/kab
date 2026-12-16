@@ -34,7 +34,7 @@ class Avatar extends ConsumerWidget {
       foregroundImage: image,
       child: initial != null
           ? Text(initial, style: TextStyle(fontSize: radius * 0.8))
-          : Icon(Icons.person, size: radius),
+          : Icon(Icons.person_outline, size: radius),
     );
   }
 }

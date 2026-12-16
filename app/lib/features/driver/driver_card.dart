@@ -31,19 +31,19 @@ class DriverCard extends ConsumerWidget {
       String button,
     ) = switch (app?.status) {
       null => (
-        Icons.directions_car,
+        Icons.directions_car_outlined,
         l10n.driverCardTitle,
         l10n.driverCardBody,
         l10n.becomeDriver,
       ),
       DriverStatus.pending => (
-        Icons.hourglass_top,
+        Icons.hourglass_top_outlined,
         l10n.driverPendingTitle,
         l10n.driverPendingBody,
         l10n.editApplication,
       ),
       DriverStatus.approved => (
-        Icons.verified,
+        Icons.verified_outlined,
         l10n.driverApprovedTitle,
         l10n.driverApprovedBody,
         l10n.postRide,

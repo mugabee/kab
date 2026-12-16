@@ -35,7 +35,7 @@ Future<Uint8List?> pickPhoto(
             onTap: () => Navigator.pop(context, ImageSource.camera),
           ),
           ListTile(
-            leading: const Icon(Icons.photo_library),
+            leading: const Icon(Icons.photo_library_outlined),
             title: Text(l10n.chooseFromGallery),
             onTap: () => Navigator.pop(context, ImageSource.gallery),
           ),

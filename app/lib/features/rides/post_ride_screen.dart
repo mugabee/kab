@@ -672,7 +672,7 @@ class _PlaceInput extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(chosen ? Icons.location_on : Icons.location_off_outlined,
+            Icon(chosen ? Icons.location_on_outlined : Icons.location_off_outlined,
                 color: chosen ? theme.colorScheme.primary : theme.colorScheme.outline),
             const SizedBox(width: 8),
             Expanded(
