@@ -111,7 +111,8 @@ select throws_ok($$ insert into public.reports (reporter_id, reported_id, reason
                  'nobody inserts reports directly');
 
 select pg_temp.as_user('d4');  -- Ada, admin
-select is((select string_agg(reporter_first_name || '>' || reported_first_name || ':' || reason, ', ' order by created_at)
+-- Both reports were made in this one transaction, so they share created_at: sort by name.
+select is((select string_agg(reporter_first_name || '>' || reported_first_name || ':' || reason, ', ' order by reporter_first_name)
              from public.open_reports()),
           'Rae>Dan:unsafe_driving, Ray>Dan:harassment', 'admins see open reports with first names');
 select public.resolve_report(pg_temp.id('report'), 'Spoke with the driver');
