@@ -14,6 +14,7 @@ import 'features/profile/profile_screen.dart';
 import 'features/profile/welcome_screen.dart';
 import 'features/rides/my_rides_screen.dart';
 import 'features/rides/post_ride_screen.dart';
+import 'features/notifications/notifications_screen.dart';
 import 'features/safety/reports_screen.dart';
 import 'features/trips/find_ride_screen.dart';
 import 'features/trips/my_trips_screen.dart';
@@ -83,6 +84,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             ChatScreen(rideId: state.pathParameters['rideId']!, title: state.extra as String? ?? ''),
       ),
       GoRoute(path: '/admin/reports', builder: (context, state) => const ReportsScreen()),
+      GoRoute(path: '/notifications', builder: (context, state) => const NotificationsScreen()),
       GoRoute(
         path: '/admin/drivers',
         builder: (context, state) => const ApplicationsScreen(),

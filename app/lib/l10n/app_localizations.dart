@@ -1555,6 +1555,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} will not be able to post, join or write in chats until an admin lifts the suspension.'**
   String suspendBody(String name);
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new. You will see here when someone joins or leaves your ride, when your fuel share drops, or when a ride is cancelled.'**
+  String get noNotifications;
+
+  /// No description provided for @notifRiderJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} joined your ride'**
+  String notifRiderJoined(String name);
+
+  /// No description provided for @notifRiderLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} left your ride'**
+  String notifRiderLeft(String name);
+
+  /// No description provided for @notifShareDropped.
+  ///
+  /// In en, this message translates to:
+  /// **'Your fuel share dropped to {amount}'**
+  String notifShareDropped(String amount);
+
+  /// No description provided for @notifRideCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver cancelled this ride'**
+  String get notifRideCancelled;
+
+  /// No description provided for @notifNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get notifNew;
 }
 
 class _AppLocalizationsDelegate

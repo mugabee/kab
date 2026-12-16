@@ -1,0 +1,150 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/language.dart';
+import '../../theme/kab_screen.dart';
+import '../rides/money.dart';
+import '../rides/ride_time.dart';
+import 'notification_repository.dart';
+
+/// Home's top bar: a bell with the number of unread notifications. It updates live.
+class NotificationBell extends ConsumerWidget {
+  const NotificationBell({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final unread =
+        ref
+            .watch(notificationsProvider)
+            .value
+            ?.where((n) => !n.isRead)
+            .length ??
+        0;
+    return IconButton(
+      key: const Key('notifications-button'),
+      tooltip: context.l10n.notificationsTitle,
+      onPressed: () async {
+        await context.push('/notifications');
+        // Some may have arrived while the list was open, and the user saw them too.
+        try {
+          await ref.read(notificationRepositoryProvider).markAllRead();
+        } catch (_) {
+          // Offline: they stay unread for next time.
+        }
+        ref.invalidate(notificationsProvider); // clear the count
+      },
+      icon: Badge(
+        key: const Key('notifications-badge'),
+        isLabelVisible: unread > 0,
+        // Not red: the guide keeps red for SOS and serious errors.
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        textColor: Theme.of(context).colorScheme.onPrimary,
+        label: Text('$unread'),
+        child: const Icon(Icons.notifications_none_outlined),
+      ),
+    );
+  }
+}
+
+/// "Notifications": newest first. Opening it marks them all read; the new ones keep
+/// their dot until the user leaves the screen.
+class NotificationsScreen extends ConsumerStatefulWidget {
+  const NotificationsScreen({super.key});
+
+  @override
+  ConsumerState<NotificationsScreen> createState() =>
+      _NotificationsScreenState();
+}
+
+class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Not awaited: if it fails, they simply stay unread for next time.
+    ref.read(notificationRepositoryProvider).markAllRead().ignore();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final list = ref.watch(notificationsProvider);
+    return KabScreen(
+      title: l10n.notificationsTitle,
+      onRefresh: () => ref.refresh(notificationsProvider.future),
+      children: switch (list) {
+        AsyncData(:final value) when value.isEmpty => [
+          Text(l10n.noNotifications, key: const Key('no-notifications')),
+        ],
+        AsyncData(:final value) => [
+          for (final n in value) ...[
+            _NotificationCard(n: n),
+            const SizedBox(height: 12),
+          ],
+        ],
+        AsyncError() => [Text(l10n.errorGeneric)],
+        _ => [const Center(child: CircularProgressIndicator())],
+      },
+    );
+  }
+}
+
+class _NotificationCard extends StatelessWidget {
+  const _NotificationCard({required this.n});
+
+  final KabNotification n;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final name = n.actorName ?? '';
+    final (icon, text) = switch (n.kind) {
+      NotificationKind.riderJoined => (
+        Icons.person_add_alt_outlined,
+        l10n.notifRiderJoined(name),
+      ),
+      NotificationKind.riderLeft => (
+        Icons.person_remove_outlined,
+        l10n.notifRiderLeft(name),
+      ),
+      NotificationKind.shareDropped => (
+        Icons.trending_down_outlined,
+        l10n.notifShareDropped(formatRwf(n.amountRwf ?? 0)),
+      ),
+      NotificationKind.rideCancelled => (
+        Icons.event_busy_outlined,
+        l10n.notifRideCancelled,
+      ),
+    };
+    return Card(
+      key: Key('notification-${n.id}'),
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        leading: Icon(icon),
+        title: Text(
+          text,
+          style: n.isRead ? null : const TextStyle(fontWeight: FontWeight.w600),
+        ),
+        subtitle: Text(
+          '${n.pickupLabel} → ${n.dropoffLabel}\n${rideWhen(context, n.departureAt)}',
+          style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
+        ),
+        isThreeLine: true,
+        trailing: n.isRead
+            ? null
+            : Semantics(
+                label: l10n.notifNew,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primary,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const SizedBox(width: 10, height: 10),
+                ),
+              ),
+        onTap: () => context.push(n.forDriver ? '/rides' : '/trips'),
+      ),
+    );
+  }
+}

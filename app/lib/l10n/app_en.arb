@@ -312,5 +312,15 @@
   "suspendQuestion": "Suspend {name}?",
   "@suspendQuestion": { "placeholders": { "name": { "type": "String" } } },
   "suspendBody": "{name} will not be able to post, join or write in chats until an admin lifts the suspension.",
-  "@suspendBody": { "placeholders": { "name": { "type": "String" } } }
+  "@suspendBody": { "placeholders": { "name": { "type": "String" } } },
+  "notificationsTitle": "Notifications",
+  "noNotifications": "Nothing new. You will see here when someone joins or leaves your ride, when your fuel share drops, or when a ride is cancelled.",
+  "notifRiderJoined": "{name} joined your ride",
+  "@notifRiderJoined": { "placeholders": { "name": { "type": "String" } } },
+  "notifRiderLeft": "{name} left your ride",
+  "@notifRiderLeft": { "placeholders": { "name": { "type": "String" } } },
+  "notifShareDropped": "Your fuel share dropped to {amount}",
+  "@notifShareDropped": { "placeholders": { "amount": { "type": "String" } } },
+  "notifRideCancelled": "The driver cancelled this ride",
+  "notifNew": "New"
 }

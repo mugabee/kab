@@ -7,6 +7,7 @@ import '../../l10n/language.dart';
 import '../admin/admin_screens.dart';
 import '../driver/driver_card.dart';
 import '../trips/rider_card.dart';
+import '../notifications/notifications_screen.dart';
 import '../profile/avatar.dart';
 import '../profile/my_profile.dart';
 import '../safety/reports_screen.dart';
@@ -23,6 +24,7 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(
         title: profile?.firstName != null ? Text(context.l10n.helloName(profile!.firstName!)) : null,
         actions: [
+          if (profile != null) const NotificationBell(),
           IconButton(
             key: const Key('profile-button'),
             tooltip: context.l10n.profileTitle,

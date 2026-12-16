@@ -916,4 +916,32 @@ class AppLocalizationsRw extends AppLocalizations {
   String suspendBody(String name) {
     return '$name ntazashobora gutanga, kwifatanya cyangwa kwandika mu biganiro kugeza umuyobozi akuyeho ihagarikwa.';
   }
+
+  @override
+  String get notificationsTitle => 'Amakuru mashya';
+
+  @override
+  String get noNotifications =>
+      'Nta gishya. Hano uzabona igihe umuntu yinjiye cyangwa avuye mu rugendo rwawe, igihe umugabane wawe wa lisansi wagabanutse, cyangwa igihe urugendo ruhagaritswe.';
+
+  @override
+  String notifRiderJoined(String name) {
+    return '$name yinjiye mu rugendo rwawe';
+  }
+
+  @override
+  String notifRiderLeft(String name) {
+    return '$name yavuye mu rugendo rwawe';
+  }
+
+  @override
+  String notifShareDropped(String amount) {
+    return 'Umugabane wawe wa lisansi wagabanutse ugera kuri $amount';
+  }
+
+  @override
+  String get notifRideCancelled => 'Umushoferi yahagaritse uru rugendo';
+
+  @override
+  String get notifNew => 'Gishya';
 }

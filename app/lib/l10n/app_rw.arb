@@ -466,5 +466,19 @@
   "suspendQuestion": "Uhagarika {name}?",
   "@suspendQuestion": {"description": "TODO(rw): please check"},
   "suspendBody": "{name} ntazashobora gutanga, kwifatanya cyangwa kwandika mu biganiro kugeza umuyobozi akuyeho ihagarikwa.",
-  "@suspendBody": {"description": "TODO(rw): please check"}
+  "@suspendBody": {"description": "TODO(rw): please check"},
+  "notificationsTitle": "Amakuru mashya",
+  "@notificationsTitle": {"description": "TODO(rw): please check"},
+  "noNotifications": "Nta gishya. Hano uzabona igihe umuntu yinjiye cyangwa avuye mu rugendo rwawe, igihe umugabane wawe wa lisansi wagabanutse, cyangwa igihe urugendo ruhagaritswe.",
+  "@noNotifications": {"description": "TODO(rw): please check"},
+  "notifRiderJoined": "{name} yinjiye mu rugendo rwawe",
+  "@notifRiderJoined": {"description": "TODO(rw): please check"},
+  "notifRiderLeft": "{name} yavuye mu rugendo rwawe",
+  "@notifRiderLeft": {"description": "TODO(rw): please check"},
+  "notifShareDropped": "Umugabane wawe wa lisansi wagabanutse ugera kuri {amount}",
+  "@notifShareDropped": {"description": "TODO(rw): please check"},
+  "notifRideCancelled": "Umushoferi yahagaritse uru rugendo",
+  "@notifRideCancelled": {"description": "TODO(rw): please check"},
+  "notifNew": "Gishya",
+  "@notifNew": {"description": "TODO(rw): please check"}
 }

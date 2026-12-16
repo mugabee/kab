@@ -912,4 +912,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String suspendBody(String name) {
     return '$name will not be able to post, join or write in chats until an admin lifts the suspension.';
   }
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get noNotifications =>
+      'Nothing new. You will see here when someone joins or leaves your ride, when your fuel share drops, or when a ride is cancelled.';
+
+  @override
+  String notifRiderJoined(String name) {
+    return '$name joined your ride';
+  }
+
+  @override
+  String notifRiderLeft(String name) {
+    return '$name left your ride';
+  }
+
+  @override
+  String notifShareDropped(String amount) {
+    return 'Your fuel share dropped to $amount';
+  }
+
+  @override
+  String get notifRideCancelled => 'The driver cancelled this ride';
+
+  @override
+  String get notifNew => 'New';
 }

@@ -12,6 +12,7 @@ import 'package:kab/features/profile/profile_repository.dart';
 import 'package:kab/features/driver/fuel.dart';
 import 'package:kab/features/rides/ride_repository.dart';
 import 'package:kab/features/trips/trip_repository.dart';
+import 'package:kab/features/notifications/notification_repository.dart';
 import 'package:kab/features/chat/chat_repository.dart';
 import 'package:kab/features/safety/safety_repository.dart';
 import 'package:kab/l10n/language.dart';
@@ -307,6 +308,48 @@ class FakeTripRepository implements TripRepository {
 
 /// A ride's group chat in memory. Sending adds the message and tells listeners, like Realtime.
 /// [incoming] imitates someone else writing.
+class FakeNotificationRepository implements NotificationRepository {
+  final List<KabNotification> list = [];
+  final _arrivals = StreamController<void>.broadcast();
+  int markedRead = 0;
+
+  /// A new notification arrives (as Realtime would announce it).
+  void arrive(NotificationKind kind, {String? actorName, int? amountRwf}) {
+    list.insert(0, KabNotification(
+      id: 'n${list.length + 1}',
+      kind: kind,
+      rideId: 'r',
+      pickupLabel: 'Kicukiro',
+      dropoffLabel: 'Kacyiru',
+      departureAt: DateTime.utc(2026, 12, 15, 5),
+      actorName: actorName,
+      amountRwf: amountRwf,
+      createdAt: DateTime.now().toUtc(),
+      isRead: false,
+    ));
+    _arrivals.add(null);
+  }
+
+  @override
+  Future<List<KabNotification>> mine() async => List.of(list);
+
+  @override
+  Future<void> markAllRead() async {
+    markedRead++;
+    for (var i = 0; i < list.length; i++) {
+      final n = list[i];
+      list[i] = KabNotification(
+        id: n.id, kind: n.kind, rideId: n.rideId, pickupLabel: n.pickupLabel,
+        dropoffLabel: n.dropoffLabel, departureAt: n.departureAt, actorName: n.actorName,
+        amountRwf: n.amountRwf, createdAt: n.createdAt, isRead: true,
+      );
+    }
+  }
+
+  @override
+  Stream<void> arrivals() => _arrivals.stream;
+}
+
 class FakeChatRepository implements ChatRepository {
   FakeChatRepository({List<RideMember>? members}) : membersList = members ?? [];
 
@@ -395,8 +438,10 @@ List<Override> fakeServer(
   FakeTripRepository? trips,
   FakeChatRepository? chat,
   FakeSafetyRepository? safety,
+  FakeNotificationRepository? notifications,
 }) =>
     [
+      notificationRepositoryProvider.overrideWithValue(notifications ?? FakeNotificationRepository()),
       chatRepositoryProvider.overrideWithValue(chat ?? FakeChatRepository()),
       safetyRepositoryProvider.overrideWithValue(safety ?? FakeSafetyRepository()),
       tripRepositoryProvider.overrideWithValue(trips ?? FakeTripRepository()),
