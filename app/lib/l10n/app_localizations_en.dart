@@ -1244,4 +1244,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifSos(String name) {
     return '$name pressed SOS';
   }
+
+  @override
+  String get leaveApplicationQuestion => 'Leave without sending?';
+
+  @override
+  String get leaveApplicationBody =>
+      'What you typed and the photos you added will be lost.';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String get discardApplication => 'Leave';
 }

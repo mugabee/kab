@@ -424,5 +424,9 @@
   "openMap": "Open map",
   "callBack": "Call back",
   "notifSos": "{name} pressed SOS",
-  "@notifSos": { "placeholders": { "name": { "type": "String" } } }
+  "@notifSos": { "placeholders": { "name": { "type": "String" } } },
+  "leaveApplicationQuestion": "Leave without sending?",
+  "leaveApplicationBody": "What you typed and the photos you added will be lost.",
+  "keepEditing": "Keep editing",
+  "discardApplication": "Leave"
 }

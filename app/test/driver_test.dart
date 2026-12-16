@@ -233,6 +233,40 @@ void main() {
     expect(find.text('Application sent'), findsOneWidget);
   });
 
+  testWidgets('Back on an untouched form leaves straight away', (tester) async {
+    driver = FakeDriverRepository();
+    await openForm(tester);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('driver-card-none')), findsOneWidget);
+  });
+
+  testWidgets('Back after filling in asks first, so the work is not lost by mistake', (
+    tester,
+  ) async {
+    driver = FakeDriverRepository();
+    await openForm(tester);
+    await tester.enterText(find.byKey(const Key('licence-field')), 'RW-123456');
+    await tester.tap(find.byKey(const Key('doc-nationalId')));
+    await tester.pumpAndSettle();
+
+    // "Keep editing" stays on the form with everything still there.
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Leave without sending?'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('keep-editing')));
+    await tester.pumpAndSettle();
+    expect(fieldText(tester, 'licence-field'), 'RW-123456');
+
+    // The phone's own Back button asks too; "Leave" leaves.
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('discard-application')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('driver-card-none')), findsOneWidget);
+    expect(driver.lastSubmit, isNull);
+  });
+
   testWidgets('a plate that is already registered shows a clear message', (
     tester,
   ) async {

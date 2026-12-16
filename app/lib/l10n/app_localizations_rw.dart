@@ -1250,4 +1250,17 @@ class AppLocalizationsRw extends AppLocalizations {
   String notifSos(String name) {
     return '$name yakanze SOS';
   }
+
+  @override
+  String get leaveApplicationQuestion => 'Uvemo utohereje?';
+
+  @override
+  String get leaveApplicationBody =>
+      'Ibyo wanditse n\'amafoto washyizeho birasibama.';
+
+  @override
+  String get keepEditing => 'Komeza wuzuze';
+
+  @override
+  String get discardApplication => 'Vamo';
 }

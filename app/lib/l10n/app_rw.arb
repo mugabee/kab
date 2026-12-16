@@ -644,5 +644,13 @@
   "callBack": "Hamagara",
   "@callBack": {"description": "TODO(rw): please check"},
   "notifSos": "{name} yakanze SOS",
-  "@notifSos": {"description": "TODO(rw): please check"}
+  "@notifSos": {"description": "TODO(rw): please check"},
+  "leaveApplicationQuestion": "Uvemo utohereje?",
+  "@leaveApplicationQuestion": {"description": "TODO(rw): please check"},
+  "leaveApplicationBody": "Ibyo wanditse n'amafoto washyizeho birasibama.",
+  "@leaveApplicationBody": {"description": "TODO(rw): please check"},
+  "keepEditing": "Komeza wuzuze",
+  "@keepEditing": {"description": "TODO(rw): please check"},
+  "discardApplication": "Vamo",
+  "@discardApplication": {"description": "TODO(rw): please check"}
 }

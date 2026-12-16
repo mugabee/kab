@@ -2089,6 +2089,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} pressed SOS'**
   String notifSos(String name);
+
+  /// No description provided for @leaveApplicationQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without sending?'**
+  String get leaveApplicationQuestion;
+
+  /// No description provided for @leaveApplicationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you typed and the photos you added will be lost.'**
+  String get leaveApplicationBody;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get keepEditing;
+
+  /// No description provided for @discardApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get discardApplication;
 }
 
 class _AppLocalizationsDelegate
