@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../notifications/notification_repository.dart';
 import '../rides/ride_repository.dart' show GeoPoint;
 
 /// What a rider is looking for: from where, to where, leaving around when.
@@ -258,6 +259,12 @@ class TripRepository {
 
   Future<void> leave(String bookingId) => _client.rpc('cancel_booking', params: {'booking': bookingId});
 
+  /// Whether riders pay their fuel share yet. Off during the free beta.
+  Future<bool> collectFuelShares() async {
+    final row = await _client.from('settings').select('collect_fuel_shares').single();
+    return row['collect_fuel_shares'] as bool? ?? false;
+  }
+
   Future<List<MyBooking>> myBookings() async {
     final rows = await _client.rpc('my_bookings') as List;
     return [for (final r in rows.cast<Map<String, dynamic>>()) MyBooking.fromJson(r)];
@@ -268,12 +275,23 @@ final tripRepositoryProvider = Provider<TripRepository>(
   (ref) => TripRepository(Supabase.instance.client),
 );
 
+/// Whether riders pay their fuel share yet (admins switch it on after the beta).
+final collectFuelSharesProvider = FutureProvider.autoDispose<bool>(
+  (ref) => ref.watch(tripRepositoryProvider).collectFuelShares(),
+);
+
 /// The results of a search. Searched again when the screen reopens.
 final rideSearchProvider = FutureProvider.autoDispose.family<List<RideMatch>, RideSearch>(
   (ref, search) => ref.watch(tripRepositoryProvider).search(search),
 );
 
 /// The rider's bookings, newest ride first.
-final myBookingsProvider = FutureProvider.autoDispose<List<MyBooking>>(
-  (ref) => ref.watch(tripRepositoryProvider).myBookings(),
-);
+final myBookingsProvider = FutureProvider.autoDispose<List<MyBooking>>((ref) {
+  // A new notification (trip started or ended, ride cancelled, share dropped) means
+  // one of these trips changed, so load them again. Without this, a rider whose
+  // driver had just started the trip still saw "Leave this ride".
+  ref.listen(notificationsProvider, (previous, next) {
+    if (previous is AsyncData && next is AsyncData) ref.invalidateSelf();
+  });
+  return ref.watch(tripRepositoryProvider).myBookings();
+});

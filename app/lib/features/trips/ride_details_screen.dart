@@ -134,7 +134,14 @@ class _RideDetailsScreenState extends ConsumerState<RideDetailsScreen> {
         const SizedBox(height: 4),
         Text(l10n.tripFuelTotal(formatRwf(_m.fuelCost)), style: muted),
         const SizedBox(height: 16),
-        Text(l10n.payDriverDirectly(_m.driverFirstName), key: const Key('details-pay'), style: theme.textTheme.bodyMedium),
+        // During the free beta riders pay nothing, so don't ask them to.
+        Text(
+          ref.watch(collectFuelSharesProvider).value ?? false
+              ? l10n.payDriverDirectly(_m.driverFirstName)
+              : l10n.freeDuringBeta,
+          key: const Key('details-pay'),
+          style: theme.textTheme.bodyMedium,
+        ),
         const SizedBox(height: 16),
         Text(l10n.walkToRoute(_m.pickupWalkM), style: muted),
         if (_m.alreadyJoined) ...[

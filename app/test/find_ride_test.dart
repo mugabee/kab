@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import 'package:kab/app.dart';
+import 'package:kab/features/notifications/notification_repository.dart';
 import 'package:kab/features/rides/map_picker.dart';
 import 'package:kab/features/rides/post_ride_screen.dart';
 import 'package:kab/features/rides/ride_repository.dart';
@@ -42,11 +43,12 @@ void main() {
         carColour: 'Silver',
       );
 
-  Future<void> openHome(WidgetTester tester) async {
+  Future<void> openHome(WidgetTester tester, {FakeNotificationRepository? notifications}) async {
     var picks = 0;
     final container = ProviderContainer(
       overrides: [
-        ...fakeServer(FakeAuthRepository(signedIn: true), FakeProfileRepository(firstName: 'Aline'), trips: trips),
+        ...fakeServer(FakeAuthRepository(signedIn: true), FakeProfileRepository(firstName: 'Aline'),
+            trips: trips, notifications: notifications),
         // The map picker returns Kicukiro, then Kacyiru.
         placePickerProvider.overrideWithValue((context, {required title, start}) async => (picks++).isEven
             ? const PickedPlace(GeoPoint(-1.9618, 30.1011), name: 'Sonatubes')
@@ -110,8 +112,17 @@ void main() {
     expect(find.byKey(const Key('no-rides-found')), findsOneWidget);
   });
 
+  testWidgets('during the free beta, ride details say there is nothing to pay', (tester) async {
+    trips.matches.add(match('r1'));
+    await search(tester);
+    await tap(tester, 'match-r1');
+    expect(find.text('Free during the beta: nothing to pay.'), findsOneWidget);
+    expect(find.textContaining('directly after the ride'), findsNothing);
+  });
+
   testWidgets('ride details show the driver, car and fuel share; reserving gives a PIN in Your trips',
       (tester) async {
+    trips.collectShares = true; // after the beta
     trips.matches.add(match('r1'));
     await search(tester);
     await tap(tester, 'match-r1');
@@ -152,6 +163,41 @@ void main() {
     await tap(tester, 'match-r1');
     expect(find.byKey(const Key('reserve-seat')), findsNothing);
     expect(find.byKey(const Key('open-trips')), findsOneWidget);
+  });
+
+  testWidgets('Your trips reloads when a notification says the trip has started', (tester) async {
+    final notifications = FakeNotificationRepository();
+    trips.matches.add(match('r1'));
+    await trips.join('r1');
+    await openHome(tester, notifications: notifications);
+    await tap(tester, 'your-trips-button');
+    expect(find.byKey(const Key('leave-booking-1')), findsOneWidget);
+
+    // The driver starts the trip: the database changes the ride and notifies the rider.
+    final b = trips.bookings.single;
+    trips.bookings[0] = MyBooking(
+      bookingId: b.bookingId,
+      status: b.status,
+      pin: b.pin,
+      share: b.share,
+      quotedShare: b.quotedShare,
+      rideId: b.rideId,
+      rideStatus: RideStatus.inProgress,
+      departureAt: b.departureAt,
+      pickupLabel: b.pickupLabel,
+      dropoffLabel: b.dropoffLabel,
+      womenOnly: b.womenOnly,
+      driverFirstName: b.driverFirstName,
+      carMakeModel: b.carMakeModel,
+      carColour: b.carColour,
+      carPlate: b.carPlate,
+    );
+    notifications.arrive(NotificationKind.tripStarted, actorName: 'Jean');
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('leave-booking-1')), findsNothing,
+        reason: 'nobody can leave a trip that has started');
+    expect(find.byKey(const Key('trip-stage-booking-1')), findsOneWidget);
   });
 
   testWidgets('the rider can leave a ride from Your trips', (tester) async {

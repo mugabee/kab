@@ -352,6 +352,10 @@ class FakeTripRepository implements TripRepository {
   final List<MyBooking> bookings = [];
   final List<String> left = [];
   Object? joinError;
+  bool collectShares = false;
+
+  @override
+  Future<bool> collectFuelShares() async => collectShares;
 
   @override
   Future<List<RideMatch>> search(RideSearch search) async {
