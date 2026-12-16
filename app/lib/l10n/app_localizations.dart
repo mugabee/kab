@@ -1597,6 +1597,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New'**
   String get notifNew;
+
+  /// No description provided for @gender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get gender;
+
+  /// No description provided for @genderNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only women can offer or join women-only rides. Other people don\'t see this.'**
+  String get genderNote;
+
+  /// No description provided for @genderFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Woman'**
+  String get genderFemale;
+
+  /// No description provided for @genderMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Man'**
+  String get genderMale;
+
+  /// No description provided for @genderNotSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer not to say'**
+  String get genderNotSaid;
+
+  /// No description provided for @genderSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get genderSaved;
+
+  /// No description provided for @womenOnlySwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Women only'**
+  String get womenOnlySwitch;
+
+  /// No description provided for @womenOnlySwitchNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only women riders can see and join this ride.'**
+  String get womenOnlySwitchNote;
 }
 
 class _AppLocalizationsDelegate

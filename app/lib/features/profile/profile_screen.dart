@@ -81,6 +81,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         languageNames[code]!,
       );
 
+  Future<void> _setGender(String? gender) =>
+      _run(() => ref.read(myProfileProvider.notifier).setGender(gender), context.l10n.genderSaved);
+
   @override
   Widget build(BuildContext context) {
     final profile = ref.watch(myProfileProvider).value;
@@ -141,6 +144,35 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           selected: {profile?.language ?? 'rw'},
           showSelectedIcon: false,
           onSelectionChanged: _busy ? null : (picked) => _setLanguage(picked.single),
+        ),
+        const SizedBox(height: 24),
+        Text(l10n.gender, style: theme.textTheme.titleMedium),
+        const SizedBox(height: 4),
+        Text(l10n.genderNote, style: theme.textTheme.bodySmall),
+        const SizedBox(height: 8),
+        // Wrap: at large text sizes the three choices go on more lines.
+        Wrap(
+          key: const Key('gender-choice'),
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final (value, label) in [
+              ('female', l10n.genderFemale),
+              ('male', l10n.genderMale),
+              (null, l10n.genderNotSaid),
+            ])
+              ChoiceChip(
+                key: Key('gender-${value ?? 'none'}'),
+                label: Text(label),
+                selected: profile?.gender == value,
+                // Tapping the chosen one again does nothing (it stays highlighted, not greyed out).
+                onSelected: _busy
+                    ? null
+                    : (_) {
+                        if (profile?.gender != value) _setGender(value);
+                      },
+              ),
+          ],
         ),
         const SizedBox(height: 48),
         OutlinedButton.icon(

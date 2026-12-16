@@ -322,5 +322,13 @@
   "notifShareDropped": "Your fuel share dropped to {amount}",
   "@notifShareDropped": { "placeholders": { "amount": { "type": "String" } } },
   "notifRideCancelled": "The driver cancelled this ride",
-  "notifNew": "New"
+  "notifNew": "New",
+  "gender": "Gender",
+  "genderNote": "Only women can offer or join women-only rides. Other people don't see this.",
+  "genderFemale": "Woman",
+  "genderMale": "Man",
+  "genderNotSaid": "Prefer not to say",
+  "genderSaved": "Saved",
+  "womenOnlySwitch": "Women only",
+  "womenOnlySwitchNote": "Only women riders can see and join this ride."
 }

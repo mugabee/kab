@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../profile/my_profile.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
@@ -79,6 +80,7 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
   GeoPoint? _dropoff;
   DateTime? _date; // a Kigali calendar day
   TimeOfDay? _time; // Kigali wall-clock time
+  bool _womenOnly = false; // only shown to women drivers
   bool _repeat = false; // false: once on _date; true: every week on _days
   Set<int> _days = {1, 2, 3, 4, 5}; // 1 = Monday ... 7 = Sunday; weekdays to start with
   late DriverCar _car = widget.setup.cars.first;
@@ -244,6 +246,7 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
           hour: _time!.hour,
           minute: _time!.minute,
           seats: _seats,
+          womenOnly: _womenOnly,
         ));
         done = l10n.seriesSaved(made);
       } else {
@@ -255,6 +258,7 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
           dropoffLabel: _dropoffLabel.text,
           departureAt: _departure!,
           seats: _seats,
+          womenOnly: _womenOnly,
         ));
         done = l10n.ridePosted;
       }
@@ -444,6 +448,17 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
             ),
           ],
         ),
+
+        // Women-only rides: only a woman driver may offer one (the database checks too).
+        if (ref.watch(myProfileProvider).value?.isFemale ?? false)
+          SwitchListTile(
+            key: const Key('women-only-switch'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.womenOnlySwitch),
+            subtitle: Text(l10n.womenOnlySwitchNote),
+            value: _womenOnly,
+            onChanged: (value) => setState(() => _womenOnly = value),
+          ),
 
         section(l10n.fuelSection),
         _fuelBlock(context),

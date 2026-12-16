@@ -89,4 +89,24 @@ void main() {
     expect(profile.photoPath, isNull);
     expect(find.byKey(const Key('remove-photo-button')), findsNothing);
   });
+
+  testWidgets('the gender choice is saved and can be taken back', (tester) async {
+    auth = FakeAuthRepository(signedIn: true);
+    profile = FakeProfileRepository(firstName: 'Aline');
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('profile-button')));
+    await tester.pumpAndSettle();
+
+    final woman = find.byKey(const Key('gender-female'));
+    await tester.scrollUntilVisible(woman, 200, scrollable: find.byType(Scrollable).first);
+    await tester.tap(woman);
+    await tester.pumpAndSettle();
+    expect(profile.gender, 'female');
+    expect(tester.widget<ChoiceChip>(woman).selected, isTrue);
+
+    await tester.tap(find.byKey(const Key('gender-none')));
+    await tester.pumpAndSettle();
+    expect(profile.gender, isNull);
+  });
 }

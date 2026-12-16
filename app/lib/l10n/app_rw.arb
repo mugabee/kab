@@ -480,5 +480,21 @@
   "notifRideCancelled": "Umushoferi yahagaritse uru rugendo",
   "@notifRideCancelled": {"description": "TODO(rw): please check"},
   "notifNew": "Gishya",
-  "@notifNew": {"description": "TODO(rw): please check"}
+  "@notifNew": {"description": "TODO(rw): please check"},
+  "gender": "Igitsina",
+  "@gender": {"description": "TODO(rw): please check"},
+  "genderNote": "Abagore bonyine ni bo bashobora gutanga cyangwa kujya mu ngendo z'abagore gusa. Abandi ntibabona ibi.",
+  "@genderNote": {"description": "TODO(rw): please check"},
+  "genderFemale": "Gore",
+  "@genderFemale": {"description": "TODO(rw): please check"},
+  "genderMale": "Gabo",
+  "@genderMale": {"description": "TODO(rw): please check"},
+  "genderNotSaid": "Simbishaka kuvuga",
+  "@genderNotSaid": {"description": "TODO(rw): please check"},
+  "genderSaved": "Byabitswe",
+  "@genderSaved": {"description": "TODO(rw): please check"},
+  "womenOnlySwitch": "Abagore gusa",
+  "@womenOnlySwitch": {"description": "TODO(rw): please check"},
+  "womenOnlySwitchNote": "Abagenzi b'abagore bonyine ni bo bashobora kubona no kujya muri uru rugendo.",
+  "@womenOnlySwitchNote": {"description": "TODO(rw): please check"}
 }

@@ -99,6 +99,7 @@ class RideDraft {
     required this.dropoffLabel,
     required this.departureAt,
     required this.seats,
+    this.womenOnly = false,
   });
 
   final String carId;
@@ -108,6 +109,7 @@ class RideDraft {
   final String dropoffLabel;
   final DateTime departureAt; // UTC
   final int seats;
+  final bool womenOnly; // only women may join (the driver must be a woman too)
 }
 
 /// A ride that repeats every week on the chosen days (a row in ride_series).
@@ -123,6 +125,7 @@ class SeriesDraft {
     required this.hour,
     required this.minute,
     required this.seats,
+    this.womenOnly = false,
   });
 
   final String carId;
@@ -134,6 +137,7 @@ class SeriesDraft {
   final int hour; // Kigali time
   final int minute;
   final int seats;
+  final bool womenOnly; // only women may join (the driver must be a woman too)
 }
 
 /// One of the driver's upcoming rides, as shown on "Your rides".
@@ -274,6 +278,7 @@ class RideRepository {
         'dropoff_label': ride.dropoffLabel.trim(),
         'departure_at': ride.departureAt.toUtc().toIso8601String(),
         'seats_offered': ride.seats,
+        'women_only': ride.womenOnly,
         // No price: the database works out the fuel cost.
       });
 
@@ -291,6 +296,7 @@ class RideRepository {
           'departure_time': '${_two(series.hour)}:${_two(series.minute)}',
           'repeat_days': (series.days.toList()..sort()),
           'seats_offered': series.seats,
+          'women_only': series.womenOnly,
         })
         .select('id')
         .single();

@@ -51,12 +51,13 @@ class FakeAuthRepository implements AuthRepository {
 
 /// Profile kept in memory. Starts with [firstName] (null = brand-new user).
 class FakeProfileRepository implements ProfileRepository {
-  FakeProfileRepository({this.firstName, this.photoPath, this.language = 'en', this.isAdmin = false});
+  FakeProfileRepository({this.firstName, this.photoPath, this.language = 'en', this.isAdmin = false, this.gender});
 
   String? firstName;
   String? photoPath;
   String language;
   bool isAdmin;
+  String? gender;
 
   @override
   Future<Profile> loadMine() async => Profile(
@@ -65,7 +66,11 @@ class FakeProfileRepository implements ProfileRepository {
         photoPath: photoPath,
         language: language,
         isAdmin: isAdmin,
+        gender: gender,
       );
+
+  @override
+  Future<void> saveGender(String? value) async => gender = value;
 
   @override
   Future<void> saveLanguage(String code) async => language = code;

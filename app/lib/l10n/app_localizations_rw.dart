@@ -944,4 +944,30 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get notifNew => 'Gishya';
+
+  @override
+  String get gender => 'Igitsina';
+
+  @override
+  String get genderNote =>
+      'Abagore bonyine ni bo bashobora gutanga cyangwa kujya mu ngendo z\'abagore gusa. Abandi ntibabona ibi.';
+
+  @override
+  String get genderFemale => 'Gore';
+
+  @override
+  String get genderMale => 'Gabo';
+
+  @override
+  String get genderNotSaid => 'Simbishaka kuvuga';
+
+  @override
+  String get genderSaved => 'Byabitswe';
+
+  @override
+  String get womenOnlySwitch => 'Abagore gusa';
+
+  @override
+  String get womenOnlySwitchNote =>
+      'Abagenzi b\'abagore bonyine ni bo bashobora kubona no kujya muri uru rugendo.';
 }

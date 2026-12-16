@@ -940,4 +940,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifNew => 'New';
+
+  @override
+  String get gender => 'Gender';
+
+  @override
+  String get genderNote =>
+      'Only women can offer or join women-only rides. Other people don\'t see this.';
+
+  @override
+  String get genderFemale => 'Woman';
+
+  @override
+  String get genderMale => 'Man';
+
+  @override
+  String get genderNotSaid => 'Prefer not to say';
+
+  @override
+  String get genderSaved => 'Saved';
+
+  @override
+  String get womenOnlySwitch => 'Women only';
+
+  @override
+  String get womenOnlySwitchNote =>
+      'Only women riders can see and join this ride.';
 }

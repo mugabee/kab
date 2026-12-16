@@ -62,12 +62,12 @@ void main() {
     await closed;
   }
 
-  Future<void> openPostRide(WidgetTester tester) async {
+  Future<void> openPostRide(WidgetTester tester, {String? gender}) async {
     final container = ProviderContainer(
       overrides: [
         ...fakeServer(
           FakeAuthRepository(signedIn: true),
-          FakeProfileRepository(firstName: 'Jean'),
+          FakeProfileRepository(firstName: 'Jean', gender: gender),
           driver: FakeDriverRepository(
             application: const DriverApplication(status: DriverStatus.approved, licenceNumber: 'RW-1'),
           ),
@@ -219,6 +219,22 @@ void main() {
     expect(ride.departureAt, kigaliToUtc(pickedDate, 8, 0));
     expect(find.text('Ride posted'), findsOneWidget);
     expect(find.byKey(const Key('post-ride-form')), findsNothing, reason: 'back on Home');
+  });
+
+  testWidgets('a woman driver can offer a women-only ride', (tester) async {
+    await openPostRide(tester, gender: 'female');
+    await fillEverything(tester);
+    await tapKey(tester, 'women-only-switch');
+    await tapKey(tester, 'post-ride-button');
+    expect(rides.posted.single.womenOnly, isTrue);
+  });
+
+  testWidgets('other drivers do not see the women-only switch', (tester) async {
+    await openPostRide(tester, gender: 'male');
+    expect(find.byKey(const Key('women-only-switch')), findsNothing);
+    await fillEverything(tester);
+    await tapKey(tester, 'post-ride-button');
+    expect(rides.posted.single.womenOnly, isFalse);
   });
 
   testWidgets('the keyboard stays closed after choosing the date and time', (tester) async {

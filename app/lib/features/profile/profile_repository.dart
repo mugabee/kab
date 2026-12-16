@@ -13,6 +13,7 @@ class Profile {
     this.photoPath,
     this.language = 'rw',
     this.isAdmin = false,
+    this.gender,
   });
 
   final String id;
@@ -28,6 +29,12 @@ class Profile {
   /// database checks again for every admin action.
   final bool isAdmin;
 
+  /// 'female', 'male' or null (not said). Only women may post or join women-only rides;
+  /// the database checks this too.
+  final String? gender;
+
+  bool get isFemale => gender == 'female';
+
   bool get hasName => (firstName ?? '').trim().isNotEmpty;
 
   Profile copyWith({
@@ -35,6 +42,8 @@ class Profile {
     String? photoPath,
     bool clearPhoto = false,
     String? language,
+    String? gender,
+    bool clearGender = false,
   }) =>
       Profile(
         id: id,
@@ -42,6 +51,7 @@ class Profile {
         photoPath: clearPhoto ? null : (photoPath ?? this.photoPath),
         language: language ?? this.language,
         isAdmin: isAdmin,
+        gender: clearGender ? null : (gender ?? this.gender),
       );
 }
 
@@ -59,7 +69,7 @@ class ProfileRepository {
   Future<Profile> loadMine() async {
     final row = await _client
         .from('profiles')
-        .select('id, first_name, photo_path, language, is_admin')
+        .select('id, first_name, photo_path, language, is_admin, gender')
         .eq('id', _userId)
         .single();
     return Profile(
@@ -68,11 +78,16 @@ class ProfileRepository {
       photoPath: row['photo_path'] as String?,
       language: row['language'] as String,
       isAdmin: row['is_admin'] as bool? ?? false,
+      gender: row['gender'] as String?,
     );
   }
 
   Future<void> saveLanguage(String code) =>
       _client.from('profiles').update({'language': code}).eq('id', _userId);
+
+  /// [gender] is 'female', 'male' or null (prefer not to say).
+  Future<void> saveGender(String? gender) =>
+      _client.from('profiles').update({'gender': gender}).eq('id', _userId);
 
   Future<void> saveFirstName(String firstName) => _client
       .from('profiles')

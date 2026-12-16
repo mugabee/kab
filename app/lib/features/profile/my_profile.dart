@@ -53,6 +53,11 @@ class MyProfile extends AsyncNotifier<Profile?> {
     state = AsyncData(state.value!.copyWith(firstName: name.trim()));
   }
 
+  Future<void> setGender(String? gender) async {
+    await _repo.saveGender(gender);
+    state = AsyncData(state.value!.copyWith(gender: gender, clearGender: gender == null));
+  }
+
   Future<void> setPhoto(Uint8List jpegBytes) async {
     final path = await _repo.uploadPhoto(jpegBytes);
     // The path stays the same when a photo is replaced, so forget the old link.
