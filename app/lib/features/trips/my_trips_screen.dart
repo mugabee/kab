@@ -260,7 +260,15 @@ class _TripCardState extends ConsumerState<_TripCard> {
                 alignment: WrapAlignment.spaceBetween,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: 8,
+                runSpacing: 8,
                 children: [
+                  // Follow the car once the trip has started; before that, share the trip.
+                  OutlinedButton.icon(
+                    key: Key('follow-${_b.bookingId}'),
+                    onPressed: () => context.push('/follow/${_b.rideId}'),
+                    icon: Icon(_b.started ? Icons.map_outlined : Icons.ios_share_outlined),
+                    label: Text(_b.started ? l10n.followCar : l10n.shareTrip),
+                  ),
                   OutlinedButton.icon(
                     key: Key('chat-${_b.bookingId}'),
                     onPressed: () => context.push(

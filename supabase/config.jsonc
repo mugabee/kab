@@ -472,6 +472,15 @@
     // },
   },
 
+  // Edge Functions that anyone may open without signing in.
+  // trip-share: the page behind a rider's "Share trip" link (the random link token is the secret).
+  // Online, deploy it with: supabase functions deploy trip-share --no-verify-jwt
+  "functions": {
+    "trip-share": {
+      "verify_jwt": false
+    }
+  },
+
   "analytics": {
     "enabled": true,
     "port": 54327,

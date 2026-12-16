@@ -2,11 +2,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
+import '../../theme/kab_colors.dart';
 import '../../theme/kab_screen.dart';
 import '../rides/ride_time.dart';
 import 'report_sheet.dart';
+import 'phone_actions.dart';
 import 'safety_repository.dart';
+import 'trip_safety_repository.dart';
 
 /// Home, for admins: "Reports" with the number still open.
 class ReportsCard extends ConsumerWidget {
@@ -17,6 +21,7 @@ class ReportsCard extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final open = ref.watch(openReportsProvider).value?.length;
+    final sos = ref.watch(openSosAlertsProvider).value?.length ?? 0;
     return Card(
       key: const Key('reports-card'),
       color: theme.colorScheme.secondaryContainer,
@@ -24,13 +29,16 @@ class ReportsCard extends ConsumerWidget {
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         leading: const Icon(Icons.flag_outlined),
         title: Text(l10n.reportsTitle),
-        subtitle: open == null ? null : Text(l10n.reportsWaiting(open)),
+        subtitle: open == null
+            ? null
+            : Text(
+                sos > 0 ? '${l10n.sosWaiting(sos)}\n${l10n.reportsWaiting(open)}' : l10n.reportsWaiting(open),
+              ),
         trailing: const Icon(Icons.chevron_right),
         onTap: () async {
-          // Load the list afresh: this card keeps the last answer, which may be old.
-          ref.invalidate(openReportsProvider);
-          await context.push('/admin/reports');
-          ref.invalidate(openReportsProvider); // refresh the count
+          await context.push('/admin/reports'); // the screen loads its lists afresh
+          ref.invalidate(openReportsProvider); // refresh the counts
+          ref.invalidate(openSosAlertsProvider);
         },
       ),
     );
@@ -38,17 +46,51 @@ class ReportsCard extends ConsumerWidget {
 }
 
 /// Admins: open reports, oldest first. Resolve them, and suspend the person if needed.
-class ReportsScreen extends ConsumerWidget {
+class ReportsScreen extends ConsumerStatefulWidget {
   const ReportsScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ReportsScreen> createState() => _ReportsScreenState();
+}
+
+class _ReportsScreenState extends ConsumerState<ReportsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Always load afresh: the screen can be opened from the Home card or straight from
+    // an SOS notification, and Home may still hold lists loaded before the alert.
+    // (Right after the first frame: lists can't be reloaded while the screen is building.)
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.invalidate(openReportsProvider);
+      ref.invalidate(openSosAlertsProvider);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final reports = ref.watch(openReportsProvider);
+    final sos = ref.watch(openSosAlertsProvider).value ?? const <SosAlert>[];
     return KabScreen(
       title: l10n.reportsTitle,
-      onRefresh: () => ref.refresh(openReportsProvider.future),
-      children: switch (reports) {
+      onRefresh: () async {
+        ref.invalidate(openSosAlertsProvider);
+        ref.invalidate(openReportsProvider);
+        await ref.read(openReportsProvider.future);
+      },
+      children: [
+        // SOS alerts first: someone may be in danger now.
+        if (sos.isNotEmpty) ...[
+          Text(l10n.sosAlertsTitle, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          for (final a in sos) ...[
+            _SosCard(alert: a),
+            const SizedBox(height: 12),
+          ],
+          const SizedBox(height: 12),
+        ],
+        ...switch (reports) {
         AsyncData(:final value) when value.isEmpty => [
           Text(l10n.noOpenReports, key: const Key('no-reports')),
         ],
@@ -60,7 +102,90 @@ class ReportsScreen extends ConsumerWidget {
         ],
         AsyncError() => [Text(l10n.errorGeneric)],
         _ => [const Center(child: CircularProgressIndicator())],
-      },
+        },
+      ],
+    );
+  }
+}
+
+/// One SOS alert: who, when, which ride, where. The admin calls back, then marks it resolved.
+class _SosCard extends ConsumerStatefulWidget {
+  const _SosCard({required this.alert});
+
+  final SosAlert alert;
+
+  @override
+  ConsumerState<_SosCard> createState() => _SosCardState();
+}
+
+class _SosCardState extends ConsumerState<_SosCard> {
+  bool _busy = false;
+
+  Future<void> _resolve() async {
+    setState(() => _busy = true);
+    try {
+      await ref.read(tripSafetyRepositoryProvider).resolveSos(widget.alert.id);
+      ref.invalidate(openSosAlertsProvider);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.errorCouldNotSave)));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final a = widget.alert;
+    final phone = ref.read(phoneActionsProvider);
+    final muted = theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    return Card(
+      key: Key('sos-${a.id}'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.sosFrom(a.firstName, formatKigali(a.createdAt)),
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: theme.brightness == Brightness.dark ? KabColors.redOnDark : KabColors.red,
+              ),
+            ),
+            if (a.rideLabel != null) Text(a.rideLabel!, style: muted),
+            if (a.phone != null) Text(a.phone!, style: muted),
+            if (a.point == null) Text(l10n.sosNoPosition, style: muted),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                if (a.point != null)
+                  OutlinedButton.icon(
+                    key: Key('sos-map-${a.id}'),
+                    onPressed: () => phone.open(mapsLink(a.point!.lat, a.point!.lng)),
+                    icon: const Icon(Icons.map_outlined),
+                    label: Text(l10n.openMap),
+                  ),
+                if (a.phone != null)
+                  OutlinedButton.icon(
+                    onPressed: () => phone.open(Uri(scheme: 'tel', path: a.phone)),
+                    icon: const Icon(Icons.call_outlined),
+                    label: Text(l10n.callBack),
+                  ),
+                TextButton(
+                  key: Key('sos-resolve-${a.id}'),
+                  onPressed: _busy ? null : _resolve,
+                  child: Text(l10n.markResolved),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

@@ -62,7 +62,7 @@ void main() {
       });
 
       // A signed-in driver (and admin) with one repeating ride: each screen gets its own test.
-      for (final path in ['/', '/profile', '/rides', '/rides/new', '/admin/drivers', '/find', '/find/results', '/find/ride', '/trips', '/chat/r', '/admin/reports', '/notifications', '/drive/a']) {
+      for (final path in ['/', '/profile', '/rides', '/rides/new', '/admin/drivers', '/find', '/find/results', '/find/ride', '/trips', '/chat/r', '/admin/reports', '/notifications', '/drive/a', '/follow/r']) {
         testWidgets('screen $path', (tester) async {
           smallPhoneBigText(tester);
           final departs = kigaliToUtc(DateTime.now().add(const Duration(days: 1)), 8, 0);

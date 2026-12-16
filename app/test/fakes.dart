@@ -1,6 +1,7 @@
 // Pretend versions of the server, so app tests run without Supabase.
 import 'dart:async';
 import 'dart:typed_data';
+import 'dart:ui' show Rect;
 
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthException, PostgrestException;
@@ -11,10 +12,13 @@ import 'package:kab/features/home/server_status.dart';
 import 'package:kab/features/profile/profile_repository.dart';
 import 'package:kab/features/driver/fuel.dart';
 import 'package:kab/features/ratings/rating_repository.dart';
+import 'package:kab/features/rides/my_location.dart';
 import 'package:kab/features/rides/ride_repository.dart';
 import 'package:kab/features/trips/trip_repository.dart';
 import 'package:kab/features/notifications/notification_repository.dart';
 import 'package:kab/features/chat/chat_repository.dart';
+import 'package:kab/features/safety/phone_actions.dart';
+import 'package:kab/features/safety/trip_safety_repository.dart';
 import 'package:kab/features/safety/safety_repository.dart';
 import 'package:kab/l10n/language.dart';
 
@@ -524,8 +528,16 @@ List<Override> fakeServer(
   FakeSafetyRepository? safety,
   FakeNotificationRepository? notifications,
   FakeRatingRepository? ratings,
+  FakeTripSafetyRepository? safetyTrips,
+  FakeCarTracker? tracker,
+  FakePhoneActions? phone,
+  FakeMyLocation? location,
 }) =>
     [
+      myLocationProvider.overrideWithValue(location ?? FakeMyLocation()),
+      tripSafetyRepositoryProvider.overrideWithValue(safetyTrips ?? FakeTripSafetyRepository()),
+      carTrackerProvider.overrideWithValue(tracker ?? FakeCarTracker()),
+      phoneActionsProvider.overrideWithValue(phone ?? FakePhoneActions()),
       ratingRepositoryProvider.overrideWithValue(ratings ?? FakeRatingRepository()),
       notificationRepositoryProvider.overrideWithValue(notifications ?? FakeNotificationRepository()),
       chatRepositoryProvider.overrideWithValue(chat ?? FakeChatRepository()),
@@ -547,4 +559,90 @@ class FakeRatingRepository implements RatingRepository {
   @override
   Future<void> rate({required String rideId, required String personId, required int stars, String? comment}) async =>
       sent.add((rideId: rideId, personId: personId, stars: stars, comment: comment));
+}
+
+/// Live position, SOS and share links in memory.
+class FakeTripSafetyRepository implements TripSafetyRepository {
+  final sent = <GeoPoint>[];
+  final sos = <({String? rideId, GeoPoint? at})>[];
+  final alerts = <SosAlert>[];
+  final resolved = <String>[];
+  final cars = StreamController<CarPosition?>.broadcast();
+  CarPosition? car;
+  Object? sosError;
+
+  @override
+  Future<void> sendCarPosition(String rideId, GeoPoint p) async => sent.add(p);
+
+  @override
+  Stream<CarPosition?> carPosition(String rideId) async* {
+    yield car;
+    yield* cars.stream;
+  }
+
+  @override
+  Future<void> raiseSos({String? rideId, GeoPoint? at}) async {
+    if (sosError != null) throw sosError!;
+    sos.add((rideId: rideId, at: at));
+  }
+
+  @override
+  Future<String> shareLink(String rideId, {required String language}) async =>
+      'https://kab.example/trip-share?t=abc&lang=$language';
+
+  @override
+  Future<List<SosAlert>> openSosAlerts() async => [for (final a in alerts) if (!resolved.contains(a.id)) a];
+
+  @override
+  Future<void> resolveSos(String alertId) async => resolved.add(alertId);
+}
+
+/// The driver's GPS: tests push positions into [moves].
+class FakeCarTracker implements CarTracker {
+  FakeCarTracker({this.allowed = true});
+
+  bool allowed;
+  final moves = StreamController<GeoPoint>.broadcast();
+
+  @override
+  Future<bool> ready() async => allowed;
+
+  @override
+  Stream<GeoPoint> positions() => moves.stream;
+}
+
+/// Calling, opening links and sharing, remembered instead of done.
+class FakePhoneActions implements PhoneActions {
+  int calls112 = 0;
+  final opened = <Uri>[];
+  final shared = <String>[];
+
+  @override
+  Future<bool> call112() async {
+    calls112++;
+    return true;
+  }
+
+  @override
+  Future<bool> open(Uri url) async {
+    opened.add(url);
+    return true;
+  }
+
+  @override
+  Future<void> share(String text, {Rect? origin}) async => shared.add(text);
+}
+
+/// Where the phone is, in tests: Kigali city centre unless a test says otherwise.
+class FakeMyLocation implements MyLocation {
+  FakeMyLocation({this.point = const GeoPoint(-1.9441, 30.0619)});
+
+  GeoPoint? point;
+
+  @override
+  Future<LocationResult> find() async =>
+      point == null ? const LocationResult.problem(LocationProblem.denied) : LocationResult.found(point!);
+
+  @override
+  Future<void> openSettings() async {}
 }

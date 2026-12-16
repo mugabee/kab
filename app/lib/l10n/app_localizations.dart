@@ -1927,6 +1927,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You gave {count} stars'**
   String youRated(int count);
+
+  /// No description provided for @sos.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS'**
+  String get sos;
+
+  /// No description provided for @sosSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS: call 112 and alert KAB'**
+  String get sosSemantics;
+
+  /// No description provided for @sosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Call 112 and alert KAB?'**
+  String get sosTitle;
+
+  /// No description provided for @sosBody.
+  ///
+  /// In en, this message translates to:
+  /// **'KAB’s team gets your position and this trip at once. Then your phone opens the call to 112, Rwanda’s emergency number.'**
+  String get sosBody;
+
+  /// No description provided for @sosCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call 112'**
+  String get sosCall;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// No description provided for @sosSent.
+  ///
+  /// In en, this message translates to:
+  /// **'KAB’s team has been alerted.'**
+  String get sosSent;
+
+  /// No description provided for @sosNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'KAB could not be alerted. Call 112 if you have not.'**
+  String get sosNotSent;
+
+  /// No description provided for @sosNote.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS calls 112 and tells KAB’s team where you are.'**
+  String get sosNote;
+
+  /// No description provided for @followTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trip'**
+  String get followTitle;
+
+  /// No description provided for @followGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip is no longer under way.'**
+  String get followGone;
+
+  /// No description provided for @followWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name}’s phone to share the car’s position.'**
+  String followWaiting(String name);
+
+  /// No description provided for @followNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'You will see the car here once the trip starts.'**
+  String get followNotStarted;
+
+  /// No description provided for @followSeenAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Car seen at {time}'**
+  String followSeenAt(String time);
+
+  /// No description provided for @followCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the car'**
+  String get followCar;
+
+  /// No description provided for @shareTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Share trip'**
+  String get shareTrip;
+
+  /// No description provided for @shareTripNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Family or friends can follow the car with the link until the trip ends.'**
+  String get shareTripNote;
+
+  /// No description provided for @shareTripMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'I am on a KAB trip. Follow it here until I arrive: {link}'**
+  String shareTripMessage(String link);
+
+  /// No description provided for @carSharingOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Riders on this trip see the car’s position until you end the trip. Keep this screen open.'**
+  String get carSharingOn;
+
+  /// No description provided for @carSharingOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location for KAB so riders can see the car.'**
+  String get carSharingOff;
+
+  /// No description provided for @sosAlertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS alerts'**
+  String get sosAlertsTitle;
+
+  /// No description provided for @sosWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 SOS alert} other{{count} SOS alerts}}'**
+  String sosWaiting(int count);
+
+  /// No description provided for @sosFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS from {name} · {time}'**
+  String sosFrom(String name, String time);
+
+  /// No description provided for @sosNoPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'No position was available.'**
+  String get sosNoPosition;
+
+  /// No description provided for @openMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open map'**
+  String get openMap;
+
+  /// No description provided for @callBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Call back'**
+  String get callBack;
+
+  /// No description provided for @notifSos.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} pressed SOS'**
+  String notifSos(String name);
 }
 
 class _AppLocalizationsDelegate

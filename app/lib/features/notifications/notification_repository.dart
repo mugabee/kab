@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// What happened (see the notification_kind enum in the database).
-enum NotificationKind { riderJoined, riderLeft, shareDropped, rideCancelled, tripStarted, tripEnded }
+enum NotificationKind { riderJoined, riderLeft, shareDropped, rideCancelled, tripStarted, tripEnded, sos }
 
 NotificationKind _kind(String k) => switch (k) {
   'rider_joined' => NotificationKind.riderJoined,
@@ -12,6 +12,7 @@ NotificationKind _kind(String k) => switch (k) {
   'share_dropped' => NotificationKind.shareDropped,
   'trip_started' => NotificationKind.tripStarted,
   'trip_ended' => NotificationKind.tripEnded,
+  'sos' => NotificationKind.sos,
   _ => NotificationKind.rideCancelled,
 };
 

@@ -1145,4 +1145,109 @@ class AppLocalizationsRw extends AppLocalizations {
   String youRated(int count) {
     return 'Watanze inyenyeri $count';
   }
+
+  @override
+  String get sos => 'SOS';
+
+  @override
+  String get sosSemantics => 'SOS: hamagara 112 kandi umenyeshe KAB';
+
+  @override
+  String get sosTitle => 'Hamagara 112 kandi umenyeshe KAB?';
+
+  @override
+  String get sosBody =>
+      'Itsinda rya KAB rihita ribona aho uri n’uru rugendo. Hanyuma telefone yawe ifungura guhamagara 112, nimero y’ubutabazi mu Rwanda.';
+
+  @override
+  String get sosCall => 'Hamagara 112';
+
+  @override
+  String get notNow => 'Ubu oya';
+
+  @override
+  String get sosSent => 'Itsinda rya KAB ryamenyeshejwe.';
+
+  @override
+  String get sosNotSent =>
+      'KAB ntiyashoboye kumenyeshwa. Hamagara 112 niba utarabikora.';
+
+  @override
+  String get sosNote =>
+      'SOS ihamagara 112 kandi ibwira itsinda rya KAB aho uri.';
+
+  @override
+  String get followTitle => 'Urugendo rwawe';
+
+  @override
+  String get followGone => 'Uru rugendo ntirukiri mu nzira.';
+
+  @override
+  String followWaiting(String name) {
+    return 'Dutegereje ko telefone ya $name yerekana aho imodoka iri.';
+  }
+
+  @override
+  String get followNotStarted => 'Uzabona imodoka hano urugendo nirutangira.';
+
+  @override
+  String followSeenAt(String time) {
+    return 'Imodoka yabonetse saa $time';
+  }
+
+  @override
+  String get followCar => 'Kurikira imodoka';
+
+  @override
+  String get shareTrip => 'Sangiza urugendo';
+
+  @override
+  String get shareTripNote =>
+      'Umuryango cyangwa inshuti bashobora gukurikira imodoka bakoresheje link kugeza urugendo rurangiye.';
+
+  @override
+  String shareTripMessage(String link) {
+    return 'Ndi mu rugendo rwa KAB. Rukurikire hano kugeza ngeze: $link';
+  }
+
+  @override
+  String get carSharingOn =>
+      'Abagenzi b’uru rugendo babona aho imodoka iri kugeza urangije urugendo. Siga iyi paji ifunguye.';
+
+  @override
+  String get carSharingOff =>
+      'Fungura location ya KAB kugira ngo abagenzi babone imodoka.';
+
+  @override
+  String get sosAlertsTitle => 'Ubutabazi (SOS)';
+
+  @override
+  String sosWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'SOS $count',
+      one: 'SOS 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sosFrom(String name, String time) {
+    return 'SOS ya $name · $time';
+  }
+
+  @override
+  String get sosNoPosition => 'Nta hantu habonetse.';
+
+  @override
+  String get openMap => 'Fungura ikarita';
+
+  @override
+  String get callBack => 'Hamagara';
+
+  @override
+  String notifSos(String name) {
+    return '$name yakanze SOS';
+  }
 }

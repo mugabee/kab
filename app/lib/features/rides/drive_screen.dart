@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +10,8 @@ import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
 import '../profile/avatar.dart';
 import '../ratings/rating_widgets.dart';
+import '../safety/sos_button.dart';
+import '../safety/trip_safety_repository.dart';
 import 'money.dart';
 import 'ride_repository.dart';
 import 'ride_time.dart';
@@ -30,6 +34,41 @@ class DriveScreen extends ConsumerStatefulWidget {
 
 class _DriveScreenState extends ConsumerState<DriveScreen> {
   bool _busy = false;
+
+  // While the trip is under way, this screen sends the car's position for the riders.
+  StreamSubscription<GeoPoint>? _tracking;
+  bool? _sharing; // null: not tried yet; false: no location permission or GPS off
+
+  /// Starts sending the car's position when the trip is under way; stops when it is not.
+  void _track(TripStage stage) {
+    if (stage == TripStage.inProgress) {
+      if (_sharing == null) _startTracking();
+    } else if (_tracking != null) {
+      _tracking!.cancel();
+      _tracking = null;
+    }
+  }
+
+  Future<void> _startTracking() async {
+    _sharing = false; // no second attempt while this one runs
+    final tracker = ref.read(carTrackerProvider);
+    final safety = ref.read(tripSafetyRepositoryProvider);
+    final ok = await tracker.ready();
+    if (!mounted) return;
+    setState(() => _sharing = ok);
+    if (!ok) return;
+    _tracking = tracker.positions().listen(
+      // A missed update is fine: the next one follows a few seconds later.
+      (p) => safety.sendCarPosition(widget.rideId, p).catchError((Object _) {}),
+      onError: (Object _) {},
+    );
+  }
+
+  @override
+  void dispose() {
+    _tracking?.cancel();
+    super.dispose();
+  }
 
   /// Runs a step, shows [done] (if any), then reloads the trip.
   Future<void> _step(Future<void> Function() action, {String? done}) async {
@@ -133,6 +172,10 @@ class _DriveScreenState extends ConsumerState<DriveScreen> {
       );
     }
 
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _track(t.stage);
+    });
+
     final Widget? mainButton = switch (t.stage) {
       TripStage.scheduled => FilledButton(
         key: const Key('start-trip'),
@@ -154,7 +197,13 @@ class _DriveScreenState extends ConsumerState<DriveScreen> {
         TripStage.completed => l10n.tripStageCompleted,
       },
       title: l10n.tripTitle,
-      actions: [chat],
+      actions: [
+        if (t.stage == TripStage.inProgress) ...[
+          SosButton(rideId: t.rideId, compact: true),
+          const SizedBox(width: 8),
+        ],
+        chat,
+      ],
       onRefresh: () => ref.refresh(driveTripProvider(widget.rideId).future),
       mainButton: mainButton,
       children: [
@@ -167,6 +216,25 @@ class _DriveScreenState extends ConsumerState<DriveScreen> {
           rideWhen(context, t.departureAt),
           style: theme.textTheme.bodySmall,
         ),
+        if (t.stage == TripStage.inProgress) ...[
+          const SizedBox(height: 12),
+          if (_sharing == false)
+            Row(
+              children: [
+                Expanded(child: Text(l10n.carSharingOff, key: const Key('car-sharing-off'))),
+                TextButton(
+                  onPressed: () => setState(() => _sharing = null),
+                  child: Text(l10n.tryAgain),
+                ),
+              ],
+            )
+          else
+            Text(
+              l10n.carSharingOn,
+              key: const Key('car-sharing-on'),
+              style: theme.textTheme.bodySmall,
+            ),
+        ],
         if (t.stage == TripStage.scheduled && !t.canStart) ...[
           const SizedBox(height: 12),
           Text(

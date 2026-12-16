@@ -120,6 +120,10 @@ class _NotificationCard extends StatelessWidget {
         Icons.directions_car_outlined,
         l10n.notifTripStarted,
       ),
+      NotificationKind.sos => (
+        Icons.warning_amber_outlined,
+        l10n.notifSos(name),
+      ),
       NotificationKind.tripEnded => (
         Icons.flag_outlined,
         (n.amountRwf ?? 0) > 0
@@ -153,7 +157,13 @@ class _NotificationCard extends StatelessWidget {
                   child: const SizedBox(width: 10, height: 10),
                 ),
               ),
-        onTap: () => context.push(n.forDriver ? '/rides' : '/trips'),
+        onTap: () => context.push(
+          n.kind == NotificationKind.sos
+              ? '/admin/reports' // admins: the SOS alert is at the top
+              : n.forDriver
+              ? '/rides'
+              : '/trips',
+        ),
       ),
     );
   }

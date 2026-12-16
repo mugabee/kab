@@ -1139,4 +1139,109 @@ class AppLocalizationsEn extends AppLocalizations {
   String youRated(int count) {
     return 'You gave $count stars';
   }
+
+  @override
+  String get sos => 'SOS';
+
+  @override
+  String get sosSemantics => 'SOS: call 112 and alert KAB';
+
+  @override
+  String get sosTitle => 'Call 112 and alert KAB?';
+
+  @override
+  String get sosBody =>
+      'KAB’s team gets your position and this trip at once. Then your phone opens the call to 112, Rwanda’s emergency number.';
+
+  @override
+  String get sosCall => 'Call 112';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get sosSent => 'KAB’s team has been alerted.';
+
+  @override
+  String get sosNotSent =>
+      'KAB could not be alerted. Call 112 if you have not.';
+
+  @override
+  String get sosNote => 'SOS calls 112 and tells KAB’s team where you are.';
+
+  @override
+  String get followTitle => 'Your trip';
+
+  @override
+  String get followGone => 'This trip is no longer under way.';
+
+  @override
+  String followWaiting(String name) {
+    return 'Waiting for $name’s phone to share the car’s position.';
+  }
+
+  @override
+  String get followNotStarted =>
+      'You will see the car here once the trip starts.';
+
+  @override
+  String followSeenAt(String time) {
+    return 'Car seen at $time';
+  }
+
+  @override
+  String get followCar => 'Follow the car';
+
+  @override
+  String get shareTrip => 'Share trip';
+
+  @override
+  String get shareTripNote =>
+      'Family or friends can follow the car with the link until the trip ends.';
+
+  @override
+  String shareTripMessage(String link) {
+    return 'I am on a KAB trip. Follow it here until I arrive: $link';
+  }
+
+  @override
+  String get carSharingOn =>
+      'Riders on this trip see the car’s position until you end the trip. Keep this screen open.';
+
+  @override
+  String get carSharingOff =>
+      'Turn on location for KAB so riders can see the car.';
+
+  @override
+  String get sosAlertsTitle => 'SOS alerts';
+
+  @override
+  String sosWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count SOS alerts',
+      one: '1 SOS alert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sosFrom(String name, String time) {
+    return 'SOS from $name · $time';
+  }
+
+  @override
+  String get sosNoPosition => 'No position was available.';
+
+  @override
+  String get openMap => 'Open map';
+
+  @override
+  String get callBack => 'Call back';
+
+  @override
+  String notifSos(String name) {
+    return '$name pressed SOS';
+  }
 }
