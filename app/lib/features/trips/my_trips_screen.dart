@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
 import '../profile/avatar.dart';
+import '../ratings/rating_widgets.dart';
 import '../rides/money.dart';
 import '../rides/ride_time.dart';
 import 'ride_widgets.dart';
@@ -89,6 +90,16 @@ class _TripCard extends ConsumerStatefulWidget {
 }
 
 class _TripCardState extends ConsumerState<_TripCard> {
+  Future<void> _rate() async {
+    final stars = await showRateSheet(
+      context,
+      rideId: _b.rideId,
+      personId: _b.driverId,
+      firstName: _b.driverFirstName,
+    );
+    if (stars != null) ref.invalidate(myBookingsProvider);
+  }
+
   bool _leaving = false;
 
   MyBooking get _b => widget.booking;
@@ -166,6 +177,10 @@ class _TripCardState extends ConsumerState<_TripCard> {
                       Text(
                         _b.driverFirstName,
                         style: theme.textTheme.bodyLarge,
+                      ),
+                      RatingLabel(
+                        average: _b.driverRating,
+                        count: _b.driverRatingCount,
                       ),
                       Text(
                         l10n.carLine(_b.carMakeModel, _b.carColour),
@@ -291,6 +306,23 @@ class _TripCardState extends ConsumerState<_TripCard> {
                     ? theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.secondary)
                     : muted,
               ),
+              // After the trip, a rider who was on board rates the driver once.
+              if (_b.canRate) ...[
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  key: Key('rate-${_b.bookingId}'),
+                  onPressed: _rate,
+                  icon: const Icon(Icons.star_outline_rounded),
+                  label: Text(l10n.ratePerson(_b.driverFirstName)),
+                ),
+              ] else if (_b.myStars != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  l10n.youRated(_b.myStars!),
+                  key: Key('rated-${_b.bookingId}'),
+                  style: muted,
+                ),
+              ],
             ],
           ],
         ),

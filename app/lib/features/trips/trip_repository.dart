@@ -49,6 +49,8 @@ class RideMatch {
     this.driverPhotoPath,
     required this.carMakeModel,
     required this.carColour,
+    this.driverRating,
+    this.driverRatingCount = 0,
   });
 
   factory RideMatch.fromJson(Map<String, dynamic> r) => RideMatch(
@@ -70,6 +72,8 @@ class RideMatch {
         driverPhotoPath: r['driver_photo_path'] as String?,
         carMakeModel: r['car_make_model'] as String,
         carColour: r['car_colour'] as String,
+        driverRating: (r['driver_rating'] as num?)?.toDouble(),
+        driverRatingCount: r['driver_rating_count'] as int? ?? 0,
       );
 
   final String rideId;
@@ -90,6 +94,8 @@ class RideMatch {
   final String? driverPhotoPath;
   final String carMakeModel;
   final String carColour;
+  final double? driverRating; // average stars, null until the driver has a rating
+  final int driverRatingCount;
 }
 
 /// What joining gives the rider (see book_ride() in the database).
@@ -128,6 +134,10 @@ class MyBooking {
     this.finalShare,
     this.paidMethod,
     this.collectShares = false,
+    this.driverId = '',
+    this.driverRating,
+    this.driverRatingCount = 0,
+    this.myStars,
   });
 
   factory MyBooking.fromJson(Map<String, dynamic> r) => MyBooking(
@@ -154,6 +164,10 @@ class MyBooking {
         finalShare: r['final_share_rwf'] as int?,
         paidMethod: r['paid_method'] as String?,
         collectShares: r['collect_fuel_shares'] as bool? ?? false,
+        driverId: r['driver_id'] as String? ?? '',
+        driverRating: (r['driver_rating'] as num?)?.toDouble(),
+        driverRatingCount: r['driver_rating_count'] as int? ?? 0,
+        myStars: r['my_stars'] as int?,
       );
 
   final String bookingId;
@@ -177,6 +191,13 @@ class MyBooking {
   final int? finalShare; // set when the trip ends, for riders who boarded (0 while rides are free)
   final String? paidMethod; // 'momo' or 'cash', once the driver confirmed the payment
   final bool collectShares; // false during the free beta: nobody pays
+  final String driverId;
+  final double? driverRating; // average stars, null until the driver has a rating
+  final int driverRatingCount;
+  final int? myStars; // the stars this rider gave the driver for this trip
+
+  /// The trip ended with this rider on board and they have not rated the driver yet.
+  bool get canRate => rideStatus == RideStatus.completed && boarded && myStars == null;
 
   /// Still going ahead, and the rider is on it.
   bool get active => status == BookingStatus.booked && rideStatus != RideStatus.cancelled;

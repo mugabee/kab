@@ -10,6 +10,7 @@ import 'package:kab/features/driver/driver_repository.dart';
 import 'package:kab/features/home/server_status.dart';
 import 'package:kab/features/profile/profile_repository.dart';
 import 'package:kab/features/driver/fuel.dart';
+import 'package:kab/features/ratings/rating_repository.dart';
 import 'package:kab/features/rides/ride_repository.dart';
 import 'package:kab/features/trips/trip_repository.dart';
 import 'package:kab/features/notifications/notification_repository.dart';
@@ -274,6 +275,10 @@ class FakeRideRepository implements RideRepository {
             boarded: boarded.contains(r.bookingId),
             finalShare: finalShares[r.bookingId],
             paidMethod: paid[r.bookingId],
+            riderId: r.riderId,
+            rating: r.rating,
+            ratingCount: r.ratingCount,
+            myStars: r.myStars,
           ),
       ],
     );
@@ -518,8 +523,10 @@ List<Override> fakeServer(
   FakeChatRepository? chat,
   FakeSafetyRepository? safety,
   FakeNotificationRepository? notifications,
+  FakeRatingRepository? ratings,
 }) =>
     [
+      ratingRepositoryProvider.overrideWithValue(ratings ?? FakeRatingRepository()),
       notificationRepositoryProvider.overrideWithValue(notifications ?? FakeNotificationRepository()),
       chatRepositoryProvider.overrideWithValue(chat ?? FakeChatRepository()),
       safetyRepositoryProvider.overrideWithValue(safety ?? FakeSafetyRepository()),
@@ -532,3 +539,12 @@ List<Override> fakeServer(
       serverReachableProvider.overrideWith((ref) async => reachable),
       signedOutLanguageProvider.overrideWith(() => SignedOutLanguage(initial: signedOutLanguage)),
     ];
+
+/// Ratings in memory: remembers what was sent.
+class FakeRatingRepository implements RatingRepository {
+  final List<({String rideId, String personId, int stars, String? comment})> sent = [];
+
+  @override
+  Future<void> rate({required String rideId, required String personId, required int stars, String? comment}) async =>
+      sent.add((rideId: rideId, personId: personId, stars: stars, comment: comment));
+}

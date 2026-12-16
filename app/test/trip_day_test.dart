@@ -167,6 +167,20 @@ void main() {
     expect(find.text('Paid · Cash'), findsOneWidget);
   });
 
+  testWidgets('a trip that charged shares keeps its payment note after the setting changes', (tester) async {
+    rides.collectShares = true;
+    await startTrip(tester);
+    await board(tester, 'b1', '1234');
+    await endTrip(tester);
+    rides.collectShares = false; // an admin switches back to free rides later
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Ended'), findsOneWidget, reason: 'Your rides reloads after the trip screen');
+    await tap(tester, 'ride-r1');
+    expect(find.text('Free during the beta: nothing to pay.'), findsNothing);
+    expect(find.byKey(const Key('paid-momo-b1')), findsOneWidget, reason: 'Aline still owes 400 RWF');
+  });
+
   testWidgets('a ride far in the future cannot be started yet', (tester) async {
     final later = DateTime.now().toUtc().add(const Duration(days: 1));
     rides.myRides

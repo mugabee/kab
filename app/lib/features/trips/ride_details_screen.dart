@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
 import '../profile/avatar.dart';
+import '../ratings/rating_widgets.dart';
 import '../rides/money.dart';
 import '../rides/ride_time.dart';
 import 'ride_widgets.dart';
@@ -98,7 +99,11 @@ class _RideDetailsScreenState extends ConsumerState<RideDetailsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(_m.driverFirstName, style: theme.textTheme.titleMedium),
-                  Text(l10n.newDriver, style: muted), // ratings come in Phase 3
+                  RatingLabel(
+                    key: const Key('details-rating'),
+                    average: _m.driverRating,
+                    count: _m.driverRatingCount,
+                  ),
                   Text(l10n.carLine(_m.carMakeModel, _m.carColour), key: const Key('details-car'), style: theme.textTheme.bodyMedium),
                 ],
               ),

@@ -10,6 +10,7 @@ import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
 import '../../theme/map_style.dart';
 import '../profile/avatar.dart';
+import '../ratings/rating_widgets.dart';
 import '../rides/money.dart';
 import '../rides/ride_repository.dart' show GeoPoint;
 import 'ride_widgets.dart';
@@ -115,7 +116,12 @@ class _MatchCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(match.driverFirstName, style: theme.textTheme.titleMedium),
-                        Text('${l10n.carLine(match.carMakeModel, match.carColour)} · ${l10n.newDriver}', style: muted),
+                        RatingLabel(
+                          key: Key('rating-${match.rideId}'),
+                          average: match.driverRating,
+                          count: match.driverRatingCount,
+                        ),
+                        Text(l10n.carLine(match.carMakeModel, match.carColour), style: muted),
                       ],
                     ),
                   ),

@@ -1220,12 +1220,6 @@ abstract class AppLocalizations {
   /// **'{metres} m from your pickup'**
   String walkToRoute(int metres);
 
-  /// No description provided for @newDriver.
-  ///
-  /// In en, this message translates to:
-  /// **'New driver'**
-  String get newDriver;
-
   /// No description provided for @womenOnly.
   ///
   /// In en, this message translates to:
@@ -1879,6 +1873,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No riders on this trip.'**
   String get noRidersOnTrip;
+
+  /// No description provided for @ratingNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get ratingNew;
+
+  /// No description provided for @ratingAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'{average} · {count}'**
+  String ratingAverage(String average, int count);
+
+  /// No description provided for @starsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} stars'**
+  String starsLabel(int count);
+
+  /// No description provided for @ratePerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate {name}'**
+  String ratePerson(String name);
+
+  /// No description provided for @rateIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'How was the trip? People see only the average of all ratings, never who gave which stars.'**
+  String get rateIntro;
+
+  /// No description provided for @rateComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment (optional, read only by KAB)'**
+  String get rateComment;
+
+  /// No description provided for @sendRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Send rating'**
+  String get sendRating;
+
+  /// No description provided for @ratingSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. Your rating was saved.'**
+  String get ratingSent;
+
+  /// No description provided for @youRated.
+  ///
+  /// In en, this message translates to:
+  /// **'You gave {count} stars'**
+  String youRated(int count);
 }
 
 class _AppLocalizationsDelegate

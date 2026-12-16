@@ -182,7 +182,7 @@ class _RideCard extends ConsumerWidget {
 }
 
 /// What happened in the ride sheet, so the list can say so and reload.
-enum _RideOutcome { saved, cancelled }
+enum _RideOutcome { saved, cancelled, openTrip }
 
 Future<void> _openRide(BuildContext context, WidgetRef ref, MyRide ride) async {
   final minNotice = ref.read(myRidesProvider).value?.minNoticeMinutes ?? 30;
@@ -193,6 +193,12 @@ Future<void> _openRide(BuildContext context, WidgetRef ref, MyRide ride) async {
     builder: (_) => _RideSheet(ride: ride, minNoticeMinutes: minNotice),
   );
   if (outcome == null || !context.mounted) return;
+  if (outcome == _RideOutcome.openTrip) {
+    // Open the trip screen from here, so the list reloads when the driver comes back.
+    await context.push('/drive/${ride.id}');
+    ref.invalidate(myRidesProvider);
+    return;
+  }
   final l10n = context.l10n;
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(content: Text(outcome == _RideOutcome.saved ? l10n.rideSaved : l10n.rideCancelled)),
@@ -309,11 +315,7 @@ class _RideSheetState extends ConsumerState<_RideSheet> {
             if (_ride.canStart) ...[
               FilledButton.icon(
                 key: const Key('open-trip'),
-                onPressed: () {
-                  final router = GoRouter.of(context);
-                  Navigator.of(context).pop();
-                  router.push('/drive/${_ride.id}');
-                },
+                onPressed: () => Navigator.of(context).pop(_RideOutcome.openTrip),
                 icon: const Icon(Icons.directions_car_outlined),
                 label: Text(l10n.startTrip),
               ),

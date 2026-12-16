@@ -7,6 +7,7 @@ import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
 import '../profile/avatar.dart';
+import '../ratings/rating_widgets.dart';
 import 'money.dart';
 import 'ride_repository.dart';
 import 'ride_time.dart';
@@ -84,6 +85,16 @@ class _DriveScreenState extends ConsumerState<DriveScreen> {
       builder: (_) => _PinDialog(rider: rider),
     );
     ref.invalidate(driveTripProvider(widget.rideId));
+  }
+
+  Future<void> _rate(DriveTrip t, RideRider rider) async {
+    final stars = await showRateSheet(
+      context,
+      rideId: t.rideId,
+      personId: rider.riderId,
+      firstName: rider.firstName,
+    );
+    if (stars != null) ref.invalidate(driveTripProvider(widget.rideId));
   }
 
   Future<void> _paid(RideRider rider, String method) => _step(
@@ -166,7 +177,11 @@ class _DriveScreenState extends ConsumerState<DriveScreen> {
         if (t.stage == TripStage.completed) ...[
           const SizedBox(height: 12),
           Text(
-            t.collectShares ? l10n.tripEndedNote : l10n.freeDuringBeta,
+            // What this trip charged, not today's setting: a trip that ended before
+            // the setting changed keeps its own shares.
+            t.riders.any((r) => (r.finalShare ?? 0) > 0)
+                ? l10n.tripEndedNote
+                : l10n.freeDuringBeta,
             key: const Key('trip-ended-note'),
           ),
         ],
@@ -181,6 +196,7 @@ class _DriveScreenState extends ConsumerState<DriveScreen> {
               busy: _busy,
               onBoard: () => _board(rider),
               onPaid: (method) => _paid(rider, method),
+              onRate: () => _rate(t, rider),
             ),
             const SizedBox(height: 8),
           ],
@@ -197,6 +213,7 @@ class _RiderRow extends StatelessWidget {
     required this.busy,
     required this.onBoard,
     required this.onPaid,
+    required this.onRate,
   });
 
   final RideRider rider;
@@ -204,6 +221,7 @@ class _RiderRow extends StatelessWidget {
   final bool busy;
   final VoidCallback onBoard;
   final void Function(String method) onPaid;
+  final VoidCallback onRate;
 
   @override
   Widget build(BuildContext context) {
@@ -261,9 +279,15 @@ class _RiderRow extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(
-                    rider.firstName,
-                    style: theme.textTheme.bodyLarge,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(rider.firstName, style: theme.textTheme.bodyLarge),
+                      RatingLabel(
+                        average: rider.rating,
+                        count: rider.ratingCount,
+                      ),
+                    ],
                   ),
                 ),
                 // Flexible: at large text sizes the status wraps instead of overflowing.
@@ -294,6 +318,25 @@ class _RiderRow extends StatelessWidget {
                     child: Text(l10n.markPaidCash),
                   ),
                 ],
+              ),
+            ],
+            // After the trip, the driver rates each rider who was on board, once.
+            if (stage == TripStage.completed && rider.boarded) ...[
+              const SizedBox(height: 8),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: rider.myStars == null
+                    ? OutlinedButton.icon(
+                        key: Key('rate-${rider.bookingId}'),
+                        onPressed: busy ? null : onRate,
+                        icon: const Icon(Icons.star_outline_rounded),
+                        label: Text(l10n.ratePerson(rider.firstName)),
+                      )
+                    : Text(
+                        l10n.youRated(rider.myStars!),
+                        key: Key('rated-${rider.bookingId}'),
+                        style: muted,
+                      ),
               ),
             ],
           ],

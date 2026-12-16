@@ -710,9 +710,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get newDriver => 'New driver';
-
-  @override
   String get womenOnly => 'Women only';
 
   @override
@@ -1106,4 +1103,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noRidersOnTrip => 'No riders on this trip.';
+
+  @override
+  String get ratingNew => 'New';
+
+  @override
+  String ratingAverage(String average, int count) {
+    return '$average · $count';
+  }
+
+  @override
+  String starsLabel(int count) {
+    return '$count stars';
+  }
+
+  @override
+  String ratePerson(String name) {
+    return 'Rate $name';
+  }
+
+  @override
+  String get rateIntro =>
+      'How was the trip? People see only the average of all ratings, never who gave which stars.';
+
+  @override
+  String get rateComment => 'Comment (optional, read only by KAB)';
+
+  @override
+  String get sendRating => 'Send rating';
+
+  @override
+  String get ratingSent => 'Thank you. Your rating was saved.';
+
+  @override
+  String youRated(int count) {
+    return 'You gave $count stars';
+  }
 }

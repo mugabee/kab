@@ -713,9 +713,6 @@ class AppLocalizationsRw extends AppLocalizations {
   }
 
   @override
-  String get newDriver => 'Umushoferi mushya';
-
-  @override
   String get womenOnly => 'Abagore gusa';
 
   @override
@@ -1112,4 +1109,40 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get noRidersOnTrip => 'Nta bagenzi bari kuri uru rugendo.';
+
+  @override
+  String get ratingNew => 'Mushya';
+
+  @override
+  String ratingAverage(String average, int count) {
+    return '$average · $count';
+  }
+
+  @override
+  String starsLabel(int count) {
+    return 'Inyenyeri $count';
+  }
+
+  @override
+  String ratePerson(String name) {
+    return 'Ha amanota $name';
+  }
+
+  @override
+  String get rateIntro =>
+      'Urugendo rwagenze rute? Abandi babona impuzandengo gusa, ntibamenya uwatanze inyenyeri.';
+
+  @override
+  String get rateComment => 'Igitekerezo (si ngombwa, gisomwa na KAB gusa)';
+
+  @override
+  String get sendRating => 'Ohereza amanota';
+
+  @override
+  String get ratingSent => 'Murakoze. Amanota yanyu yabitswe.';
+
+  @override
+  String youRated(int count) {
+    return 'Watanze inyenyeri $count';
+  }
 }

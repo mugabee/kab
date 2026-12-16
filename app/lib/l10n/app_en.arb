@@ -245,7 +245,6 @@
   "@seatsLeft": { "placeholders": { "count": { "type": "int" } } },
   "walkToRoute": "{metres} m from your pickup",
   "@walkToRoute": { "placeholders": { "metres": { "type": "int" } } },
-  "newDriver": "New driver",
   "womenOnly": "Women only",
   "joinedLabel": "Joined",
   "carLine": "{model} · {colour}",
@@ -379,5 +378,18 @@
   "inProgressChip": "In progress",
   "endedChip": "Ended",
   "canStartChip": "Ready to start",
-  "noRidersOnTrip": "No riders on this trip."
+  "noRidersOnTrip": "No riders on this trip.",
+  "ratingNew": "New",
+  "ratingAverage": "{average} · {count}",
+  "@ratingAverage": { "placeholders": { "average": { "type": "String" }, "count": { "type": "int" } } },
+  "starsLabel": "{count} stars",
+  "@starsLabel": { "placeholders": { "count": { "type": "int" } } },
+  "ratePerson": "Rate {name}",
+  "@ratePerson": { "placeholders": { "name": { "type": "String" } } },
+  "rateIntro": "How was the trip? People see only the average of all ratings, never who gave which stars.",
+  "rateComment": "Comment (optional, read only by KAB)",
+  "sendRating": "Send rating",
+  "ratingSent": "Thank you. Your rating was saved.",
+  "youRated": "You gave {count} stars",
+  "@youRated": { "placeholders": { "count": { "type": "int" } } }
 }

@@ -192,6 +192,10 @@ class RideRider {
     this.finalShare,
     this.paidMethod,
     this.pinLocked = false,
+    this.riderId = '',
+    this.rating,
+    this.ratingCount = 0,
+    this.myStars,
   });
 
   final String bookingId;
@@ -202,6 +206,10 @@ class RideRider {
   final int? finalShare; // set at the end of the trip for riders on board (0 while rides are free)
   final String? paidMethod; // 'momo' or 'cash' once the driver confirmed it
   final bool pinLocked; // 10 wrong PINs: boarding refused
+  final String riderId;
+  final double? rating; // the rider's average stars, null until rated
+  final int ratingCount;
+  final int? myStars; // the stars the driver gave this rider for this ride
 
   bool get owes => (finalShare ?? 0) > 0 && paidMethod == null;
 }
@@ -440,6 +448,10 @@ class RideRepository {
           finalShare: r['final_share_rwf'] as int?,
           paidMethod: r['paid_method'] as String?,
           pinLocked: r['pin_locked'] as bool? ?? false,
+          riderId: r['rider_id'] as String? ?? '',
+          rating: (r['rating'] as num?)?.toDouble(),
+          ratingCount: r['rating_count'] as int? ?? 0,
+          myStars: r['my_stars'] as int?,
         ),
     ];
   }
