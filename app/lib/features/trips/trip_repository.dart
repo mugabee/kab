@@ -124,6 +124,10 @@ class MyBooking {
     required this.carMakeModel,
     required this.carColour,
     required this.carPlate,
+    this.boarded = false,
+    this.finalShare,
+    this.paidMethod,
+    this.collectShares = false,
   });
 
   factory MyBooking.fromJson(Map<String, dynamic> r) => MyBooking(
@@ -146,6 +150,10 @@ class MyBooking {
         carMakeModel: r['car_make_model'] as String,
         carColour: r['car_colour'] as String,
         carPlate: r['car_plate'] as String,
+        boarded: r['boarded'] as bool? ?? false,
+        finalShare: r['final_share_rwf'] as int?,
+        paidMethod: r['paid_method'] as String?,
+        collectShares: r['collect_fuel_shares'] as bool? ?? false,
       );
 
   final String bookingId;
@@ -165,10 +173,24 @@ class MyBooking {
   final String carColour;
   final String carPlate;
 
+  final bool boarded; // the driver checked the rider's PIN
+  final int? finalShare; // set when the trip ends, for riders who boarded (0 while rides are free)
+  final String? paidMethod; // 'momo' or 'cash', once the driver confirmed the payment
+  final bool collectShares; // false during the free beta: nobody pays
+
   /// Still going ahead, and the rider is on it.
   bool get active => status == BookingStatus.booked && rideStatus != RideStatus.cancelled;
 
-  bool get upcoming => active && departureAt.isAfter(DateTime.now());
+  /// Shown under "Coming up": not left or cancelled, and not over yet.
+  bool get upcoming =>
+      active &&
+      (rideStatus == RideStatus.inProgress ||
+          (rideStatus == RideStatus.scheduled && departureAt.isAfter(DateTime.now())));
+
+  bool get started => rideStatus == RideStatus.inProgress;
+
+  /// The trip ended and the rider still owes their share.
+  bool get owes => rideStatus == RideStatus.completed && (finalShare ?? 0) > 0 && paidMethod == null;
 }
 
 /// Why the database refused to let the rider join, so the screen can say it clearly.

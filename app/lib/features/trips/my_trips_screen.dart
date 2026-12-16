@@ -228,8 +228,18 @@ class _TripCardState extends ConsumerState<_TripCard> {
                 ),
               ),
               const SizedBox(height: 8),
-              Text(l10n.pinNote, style: muted),
-              Text(l10n.payDriverDirectly(_b.driverFirstName), style: muted),
+              if (_b.started)
+                Text(
+                  _b.boarded ? l10n.tripOnBoard : l10n.tripStartedShowPin(_b.driverFirstName),
+                  key: Key('trip-stage-${_b.bookingId}'),
+                  style: theme.textTheme.titleMedium,
+                )
+              else
+                Text(l10n.pinNote, style: muted),
+              Text(
+                _b.collectShares ? l10n.payDriverDirectly(_b.driverFirstName) : l10n.freeDuringBeta,
+                style: muted,
+              ),
               const SizedBox(height: 8),
               Wrap(
                 alignment: WrapAlignment.spaceBetween,
@@ -245,6 +255,8 @@ class _TripCardState extends ConsumerState<_TripCard> {
                     icon: const Icon(Icons.chat_bubble_outline),
                     label: Text(l10n.groupChat),
                   ),
+                  // Once the trip has started, nobody can leave (the database refuses too).
+                  if (!_b.started)
                   TextButton(
                     key: Key('leave-${_b.bookingId}'),
                     onPressed: _leaving ? null : _leave,
@@ -262,8 +274,22 @@ class _TripCardState extends ConsumerState<_TripCard> {
                     ? l10n.tripYouLeft
                     : _b.rideStatus == RideStatus.cancelled
                     ? l10n.tripCancelledByDriver
-                    : '${l10n.yourFuelShare} ${formatRwf(_b.share)}',
-                style: muted,
+                    : _b.rideStatus != RideStatus.completed
+                    ? '${l10n.yourFuelShare} ${formatRwf(_b.share)}'
+                    : !_b.boarded
+                    ? l10n.tripNoShow
+                    : (_b.finalShare ?? 0) == 0
+                    ? l10n.freeDuringBeta
+                    : _b.paidMethod != null
+                    ? l10n.tripPaid(
+                        formatRwf(_b.finalShare!),
+                        _b.paidMethod == 'momo' ? l10n.payMomo : l10n.payCash,
+                      )
+                    : l10n.tripPayNow(_b.driverFirstName, formatRwf(_b.finalShare!)),
+                key: Key('trip-result-${_b.bookingId}'),
+                style: _b.owes
+                    ? theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.secondary)
+                    : muted,
               ),
             ],
           ],

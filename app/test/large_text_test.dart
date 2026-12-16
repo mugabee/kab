@@ -62,7 +62,7 @@ void main() {
       });
 
       // A signed-in driver (and admin) with one repeating ride: each screen gets its own test.
-      for (final path in ['/', '/profile', '/rides', '/rides/new', '/admin/drivers', '/find', '/find/results', '/find/ride', '/trips', '/chat/r', '/admin/reports', '/notifications']) {
+      for (final path in ['/', '/profile', '/rides', '/rides/new', '/admin/drivers', '/find', '/find/results', '/find/ride', '/trips', '/chat/r', '/admin/reports', '/notifications', '/drive/a']) {
         testWidgets('screen $path', (tester) async {
           smallPhoneBigText(tester);
           final departs = kigaliToUtc(DateTime.now().add(const Duration(days: 1)), 8, 0);
@@ -85,6 +85,16 @@ void main() {
               hour: 7,
               minute: 30,
             ));
+          // Its trip ended with two riders: one still owes (payment buttons), one did not board.
+          rides
+            ..riders['a'] = const [
+              RideRider(bookingId: 'b1', firstName: 'Mukamana Josephine', share: 2500),
+              RideRider(bookingId: 'b2', firstName: 'Habimana Emmanuel', share: 2500),
+            ]
+            ..collectShares = true
+            ..stages['a'] = TripStage.completed
+            ..boarded.add('b1')
+            ..finalShares['b1'] = 2500;
           // A ride found by a search (with long names), joined once for Your trips.
           final match = RideMatch(
             rideId: 'r',

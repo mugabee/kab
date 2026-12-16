@@ -1645,6 +1645,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only women riders can see and join this ride.'**
   String get womenOnlySwitchNote;
+
+  /// No description provided for @notifTripStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trip has started. Show your PIN when you get in.'**
+  String get notifTripStarted;
+
+  /// No description provided for @notifTripEndedPay.
+  ///
+  /// In en, this message translates to:
+  /// **'You have arrived. Your fuel share is {amount}.'**
+  String notifTripEndedPay(String amount);
+
+  /// No description provided for @notifTripEndedFree.
+  ///
+  /// In en, this message translates to:
+  /// **'You have arrived. Nothing to pay during the beta.'**
+  String get notifTripEndedFree;
+
+  /// No description provided for @tripOnBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on board'**
+  String get tripOnBoard;
+
+  /// No description provided for @tripStartedShowPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trip has started. Show {name} your PIN.'**
+  String tripStartedShowPin(String name);
+
+  /// No description provided for @freeDuringBeta.
+  ///
+  /// In en, this message translates to:
+  /// **'Free during the beta: nothing to pay.'**
+  String get freeDuringBeta;
+
+  /// No description provided for @tripNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'You did not board. Nothing to pay.'**
+  String get tripNoShow;
+
+  /// No description provided for @tripPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {amount} · {method}'**
+  String tripPaid(String amount, String method);
+
+  /// No description provided for @tripPayNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {name} {amount} directly, by MoMo or cash.'**
+  String tripPayNow(String name, String amount);
+
+  /// No description provided for @payMomo.
+  ///
+  /// In en, this message translates to:
+  /// **'MoMo'**
+  String get payMomo;
+
+  /// No description provided for @payCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get payCash;
+
+  /// No description provided for @tripTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trip'**
+  String get tripTitle;
+
+  /// No description provided for @startTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Start trip'**
+  String get startTrip;
+
+  /// No description provided for @openTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open trip'**
+  String get openTrip;
+
+  /// No description provided for @startFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'You can start the trip from {time}.'**
+  String startFrom(String time);
+
+  /// No description provided for @tripStageScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to go'**
+  String get tripStageScheduled;
+
+  /// No description provided for @tripStageInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get tripStageInProgress;
+
+  /// No description provided for @tripStageCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip ended'**
+  String get tripStageCompleted;
+
+  /// No description provided for @boardRider.
+  ///
+  /// In en, this message translates to:
+  /// **'Board'**
+  String get boardRider;
+
+  /// No description provided for @onBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'On board'**
+  String get onBoard;
+
+  /// No description provided for @pinLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN locked'**
+  String get pinLocked;
+
+  /// No description provided for @notBoarded.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not board'**
+  String get notBoarded;
+
+  /// No description provided for @boardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s PIN'**
+  String boardTitle(String name);
+
+  /// No description provided for @boardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name} for the 4-digit PIN in their Your trips.'**
+  String boardHint(String name);
+
+  /// No description provided for @pinField.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN'**
+  String get pinField;
+
+  /// No description provided for @wrongPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong PIN. Check it with {name}.'**
+  String wrongPin(String name);
+
+  /// No description provided for @pinLockedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong PINs. {name} cannot be boarded on this trip.'**
+  String pinLockedNote(String name);
+
+  /// No description provided for @endTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'End trip'**
+  String get endTrip;
+
+  /// No description provided for @endTripQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'End the trip?'**
+  String get endTripQuestion;
+
+  /// No description provided for @endTripBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Riders not on board are no-shows and owe nothing.'**
+  String get endTripBody;
+
+  /// No description provided for @keepDriving.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get keepDriving;
+
+  /// No description provided for @tripEndedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Riders on board pay you their share directly. Mark each payment when you receive it.'**
+  String get tripEndedNote;
+
+  /// No description provided for @paidBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid · {method}'**
+  String paidBy(String method);
+
+  /// No description provided for @markPaidMomo.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by MoMo'**
+  String get markPaidMomo;
+
+  /// No description provided for @markPaidCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in cash'**
+  String get markPaidCash;
+
+  /// No description provided for @inProgressChip.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get inProgressChip;
+
+  /// No description provided for @endedChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get endedChip;
+
+  /// No description provided for @canStartChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to start'**
+  String get canStartChip;
+
+  /// No description provided for @noRidersOnTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'No riders on this trip.'**
+  String get noRidersOnTrip;
 }
 
 class _AppLocalizationsDelegate

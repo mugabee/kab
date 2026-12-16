@@ -15,6 +15,7 @@ import 'features/profile/welcome_screen.dart';
 import 'features/rides/my_rides_screen.dart';
 import 'features/rides/post_ride_screen.dart';
 import 'features/notifications/notifications_screen.dart';
+import 'features/rides/drive_screen.dart';
 import 'features/safety/reports_screen.dart';
 import 'features/trips/find_ride_screen.dart';
 import 'features/trips/my_trips_screen.dart';
@@ -77,6 +78,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => RideDetailsScreen(match: state.extra! as RideMatch),
       ),
       GoRoute(path: '/trips', builder: (context, state) => const MyTripsScreen()),
+      GoRoute(path: '/drive/:rideId', builder: (context, state) => DriveScreen(rideId: state.pathParameters['rideId']!)),
       // The chat's title ("Kicukiro → Kacyiru") comes with the address when known.
       GoRoute(
         path: '/chat/:rideId',

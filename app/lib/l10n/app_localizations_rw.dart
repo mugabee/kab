@@ -970,4 +970,146 @@ class AppLocalizationsRw extends AppLocalizations {
   @override
   String get womenOnlySwitchNote =>
       'Abagenzi b\'abagore bonyine ni bo bashobora kubona no kujya muri uru rugendo.';
+
+  @override
+  String get notifTripStarted =>
+      'Urugendo rwawe rwatangiye. Erekana PIN yawe ugeze mu modoka.';
+
+  @override
+  String notifTripEndedPay(String amount) {
+    return 'Wageze. Umugabane wawe wa lisansi ni $amount.';
+  }
+
+  @override
+  String get notifTripEndedFree =>
+      'Wageze. Nta kwishyura mu gihe cy\'igerageza.';
+
+  @override
+  String get tripOnBoard => 'Uri mu modoka';
+
+  @override
+  String tripStartedShowPin(String name) {
+    return 'Urugendo rwatangiye. Erekana $name PIN yawe.';
+  }
+
+  @override
+  String get freeDuringBeta =>
+      'Ni ubuntu mu gihe cy\'igerageza: nta kwishyura.';
+
+  @override
+  String get tripNoShow => 'Ntiwagiye mu modoka. Nta kwishyura.';
+
+  @override
+  String tripPaid(String amount, String method) {
+    return 'Wishyuye $amount · $method';
+  }
+
+  @override
+  String tripPayNow(String name, String amount) {
+    return 'Ishyura $name $amount ubwawe, kuri MoMo cyangwa mu ntoki.';
+  }
+
+  @override
+  String get payMomo => 'MoMo';
+
+  @override
+  String get payCash => 'Amafaranga mu ntoki';
+
+  @override
+  String get tripTitle => 'Urugendo rwawe';
+
+  @override
+  String get startTrip => 'Tangira urugendo';
+
+  @override
+  String get openTrip => 'Fungura urugendo';
+
+  @override
+  String startFrom(String time) {
+    return 'Ushobora gutangira urugendo guhera saa $time.';
+  }
+
+  @override
+  String get tripStageScheduled => 'Witeguye kugenda';
+
+  @override
+  String get tripStageInProgress => 'Mu nzira';
+
+  @override
+  String get tripStageCompleted => 'Urugendo rwarangiye';
+
+  @override
+  String get boardRider => 'Injiza';
+
+  @override
+  String get onBoard => 'Ari mu modoka';
+
+  @override
+  String get pinLocked => 'PIN yafunzwe';
+
+  @override
+  String get notBoarded => 'Ntiyaje';
+
+  @override
+  String boardTitle(String name) {
+    return 'PIN ya $name';
+  }
+
+  @override
+  String boardHint(String name) {
+    return 'Saba $name PIN y\'imibare 4 iri mu ngendo ze.';
+  }
+
+  @override
+  String get pinField => 'PIN';
+
+  @override
+  String wrongPin(String name) {
+    return 'PIN si yo. Yigenzure na $name.';
+  }
+
+  @override
+  String pinLockedNote(String name) {
+    return 'PIN zitari zo zabaye nyinshi. $name ntashobora kwinjizwa muri uru rugendo.';
+  }
+
+  @override
+  String get endTrip => 'Soza urugendo';
+
+  @override
+  String get endTripQuestion => 'Usoze urugendo?';
+
+  @override
+  String get endTripBody =>
+      'Abagenzi batari mu modoka ntibaje kandi nta cyo bishyura.';
+
+  @override
+  String get keepDriving => 'Si ubu';
+
+  @override
+  String get tripEndedNote =>
+      'Abagenzi bari mu modoka bakwishyura umugabane wabo ubwabo. Emeza buri bwishyu uko ubwakiriye.';
+
+  @override
+  String paidBy(String method) {
+    return 'Yishyuye · $method';
+  }
+
+  @override
+  String get markPaidMomo => 'Yishyuye kuri MoMo';
+
+  @override
+  String get markPaidCash => 'Yishyuye mu ntoki';
+
+  @override
+  String get inProgressChip => 'Biri gukorwa';
+
+  @override
+  String get endedChip => 'Byarangiye';
+
+  @override
+  String get canStartChip => 'Witeguye gutangira';
+
+  @override
+  String get noRidersOnTrip => 'Nta bagenzi bari kuri uru rugendo.';
 }

@@ -152,7 +152,9 @@ class MyRide {
     required this.fuelCost,
     this.seatsBooked = 0,
     this.seriesId,
-  });
+    this.stage = TripStage.scheduled,
+    DateTime? canStartAt,
+  }) : canStartAt = canStartAt ?? departureAt;
 
   final String id;
   final DateTime departureAt; // UTC
@@ -163,19 +165,76 @@ class MyRide {
   final int fuelCost; // the whole trip, set by the database
   final int seatsBooked; // riders who have joined
   final String? seriesId; // set when the ride comes from a repeating ride
+  final TripStage stage;
+  final DateTime canStartAt; // UTC: the driver may start the trip from this time
 
   bool get repeats => seriesId != null;
+  bool get canStart => stage == TripStage.scheduled && !DateTime.now().toUtc().isBefore(canStartAt);
 }
+
+/// Where a ride is on the trip day.
+enum TripStage { scheduled, inProgress, completed }
+
+TripStage tripStage(String status) => switch (status) {
+  'in_progress' => TripStage.inProgress,
+  'completed' => TripStage.completed,
+  _ => TripStage.scheduled,
+};
 
 /// A rider who joined one of the driver's rides: first name, photo and fuel share only.
 class RideRider {
-  const RideRider({required this.bookingId, required this.firstName, this.photoPath, required this.share});
+  const RideRider({
+    required this.bookingId,
+    required this.firstName,
+    this.photoPath,
+    required this.share,
+    this.boarded = false,
+    this.finalShare,
+    this.paidMethod,
+    this.pinLocked = false,
+  });
 
   final String bookingId;
   final String firstName;
   final String? photoPath;
-  final int share; // what they pay now (never more than they were quoted)
+  final int share; // what they pay now (never more than they were quoted); the final share once the trip ends
+  final bool boarded;
+  final int? finalShare; // set at the end of the trip for riders on board (0 while rides are free)
+  final String? paidMethod; // 'momo' or 'cash' once the driver confirmed it
+  final bool pinLocked; // 10 wrong PINs: boarding refused
+
+  bool get owes => (finalShare ?? 0) > 0 && paidMethod == null;
 }
+
+/// One of the driver's rides on the trip day (see drive_trip()).
+class DriveTrip {
+  const DriveTrip({
+    required this.rideId,
+    required this.stage,
+    required this.departureAt,
+    required this.pickupLabel,
+    required this.dropoffLabel,
+    required this.fuelCost,
+    required this.canStartAt,
+    required this.collectShares,
+    required this.riders,
+  });
+
+  final String rideId;
+  final TripStage stage;
+  final DateTime departureAt; // UTC
+  final String pickupLabel;
+  final String dropoffLabel;
+  final int fuelCost;
+  final DateTime canStartAt; // UTC
+  final bool collectShares; // false during the free beta
+  final List<RideRider> riders;
+
+  bool get canStart => stage == TripStage.scheduled && !DateTime.now().toUtc().isBefore(canStartAt);
+}
+
+/// What happened when the driver typed a rider's PIN.
+enum BoardResult { boarded, wrongPin, locked }
 
 /// One of the driver's active repeating rides (a row in ride_series).
 class MySeries {
@@ -304,16 +363,19 @@ class RideRepository {
     return rides.length;
   }
 
-  /// The driver's upcoming rides and active repeating rides.
+  /// The driver's rides still to drive (or to start, up to 2 hours late), trips in progress,
+  /// trips that ended in the last day, and active repeating rides.
   Future<MyRides> loadMine() async {
-    final now = DateTime.now().toUtc().toIso8601String();
+    final now = DateTime.now().toUtc();
+    final lateStart = now.subtract(const Duration(hours: 2)).toIso8601String();
+    final dayAgo = now.subtract(const Duration(days: 1)).toIso8601String();
     final rides = await _client
         .from('rides')
-        .select('id, departure_at, pickup_label, dropoff_label, seats_offered, seats_booked, fuel_cost_rwf, series_id, '
-            'vehicles(passenger_seats)')
+        .select('id, status, departure_at, pickup_label, dropoff_label, seats_offered, seats_booked, fuel_cost_rwf, '
+            'series_id, vehicles(passenger_seats)')
         .eq('driver_id', _userId)
-        .eq('status', 'scheduled')
-        .gt('departure_at', now)
+        .or('and(status.eq.scheduled,departure_at.gt.$lateStart),status.eq.in_progress,'
+            'and(status.eq.completed,ended_at.gt.$dayAgo)')
         .order('departure_at', ascending: true); // soonest first (the default is newest first)
     final series = await _client
         .from('ride_series')
@@ -321,7 +383,8 @@ class RideRepository {
         .eq('driver_id', _userId)
         .eq('is_active', true)
         .order('departure_time', ascending: true);
-    final settings = await _client.from('settings').select('min_notice_minutes').single();
+    final settings = await _client.from('settings').select('min_notice_minutes, trip_start_early_minutes').single();
+    final early = Duration(minutes: settings['trip_start_early_minutes'] as int);
     return MyRides(
       rides: [
         for (final r in rides)
@@ -335,6 +398,8 @@ class RideRepository {
             fuelCost: r['fuel_cost_rwf'] as int,
             seatsBooked: r['seats_booked'] as int,
             seriesId: r['series_id'] as String?,
+            stage: tripStage(r['status'] as String),
+            canStartAt: DateTime.parse(r['departure_at'] as String).toUtc().subtract(early),
           ),
       ],
       series: [
@@ -371,9 +436,48 @@ class RideRepository {
           firstName: r['first_name'] as String? ?? '',
           photoPath: r['photo_path'] as String?,
           share: r['share_rwf'] as int,
+          boarded: r['boarded'] as bool? ?? false,
+          finalShare: r['final_share_rwf'] as int?,
+          paidMethod: r['paid_method'] as String?,
+          pinLocked: r['pin_locked'] as bool? ?? false,
         ),
     ];
   }
+
+  /// One ride's trip screen: its stage and riders.
+  Future<DriveTrip> driveTrip(String rideId) async {
+    final rows = await _client.rpc('drive_trip', params: {'ride': rideId}) as List;
+    final r = rows.single as Map<String, dynamic>;
+    return DriveTrip(
+      rideId: r['ride_id'] as String,
+      stage: tripStage(r['status'] as String),
+      departureAt: DateTime.parse(r['departure_at'] as String).toUtc(),
+      pickupLabel: r['pickup_label'] as String,
+      dropoffLabel: r['dropoff_label'] as String,
+      fuelCost: r['fuel_cost_rwf'] as int,
+      canStartAt: DateTime.parse(r['can_start_at'] as String).toUtc(),
+      collectShares: r['collect_fuel_shares'] as bool,
+      riders: await ridersOf(rideId),
+    );
+  }
+
+  Future<void> startRide(String rideId) => _client.rpc('start_ride', params: {'ride': rideId});
+
+  /// Checks the PIN the rider shows. The database counts wrong tries and locks after 10.
+  Future<BoardResult> boardRider(String bookingId, String pin) async {
+    final result = await _client.rpc('board_rider', params: {'booking': bookingId, 'pin': pin}) as String;
+    return switch (result) {
+      'boarded' => BoardResult.boarded,
+      'locked' => BoardResult.locked,
+      _ => BoardResult.wrongPin,
+    };
+  }
+
+  Future<void> endRide(String rideId) => _client.rpc('end_ride', params: {'ride': rideId});
+
+  /// [method] is 'momo' or 'cash'.
+  Future<void> confirmPayment(String bookingId, String method) =>
+      _client.rpc('confirm_payment', params: {'booking': bookingId, 'method': method});
 
   /// Cancels a ride. A cancelled ride can't be reopened (the database refuses).
   Future<void> cancelRide(String rideId) =>

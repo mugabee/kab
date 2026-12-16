@@ -966,4 +966,144 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get womenOnlySwitchNote =>
       'Only women riders can see and join this ride.';
+
+  @override
+  String get notifTripStarted =>
+      'Your trip has started. Show your PIN when you get in.';
+
+  @override
+  String notifTripEndedPay(String amount) {
+    return 'You have arrived. Your fuel share is $amount.';
+  }
+
+  @override
+  String get notifTripEndedFree =>
+      'You have arrived. Nothing to pay during the beta.';
+
+  @override
+  String get tripOnBoard => 'You are on board';
+
+  @override
+  String tripStartedShowPin(String name) {
+    return 'Your trip has started. Show $name your PIN.';
+  }
+
+  @override
+  String get freeDuringBeta => 'Free during the beta: nothing to pay.';
+
+  @override
+  String get tripNoShow => 'You did not board. Nothing to pay.';
+
+  @override
+  String tripPaid(String amount, String method) {
+    return 'Paid $amount · $method';
+  }
+
+  @override
+  String tripPayNow(String name, String amount) {
+    return 'Pay $name $amount directly, by MoMo or cash.';
+  }
+
+  @override
+  String get payMomo => 'MoMo';
+
+  @override
+  String get payCash => 'Cash';
+
+  @override
+  String get tripTitle => 'Your trip';
+
+  @override
+  String get startTrip => 'Start trip';
+
+  @override
+  String get openTrip => 'Open trip';
+
+  @override
+  String startFrom(String time) {
+    return 'You can start the trip from $time.';
+  }
+
+  @override
+  String get tripStageScheduled => 'Ready to go';
+
+  @override
+  String get tripStageInProgress => 'On the way';
+
+  @override
+  String get tripStageCompleted => 'Trip ended';
+
+  @override
+  String get boardRider => 'Board';
+
+  @override
+  String get onBoard => 'On board';
+
+  @override
+  String get pinLocked => 'PIN locked';
+
+  @override
+  String get notBoarded => 'Did not board';
+
+  @override
+  String boardTitle(String name) {
+    return '$name\'s PIN';
+  }
+
+  @override
+  String boardHint(String name) {
+    return 'Ask $name for the 4-digit PIN in their Your trips.';
+  }
+
+  @override
+  String get pinField => 'PIN';
+
+  @override
+  String wrongPin(String name) {
+    return 'Wrong PIN. Check it with $name.';
+  }
+
+  @override
+  String pinLockedNote(String name) {
+    return 'Too many wrong PINs. $name cannot be boarded on this trip.';
+  }
+
+  @override
+  String get endTrip => 'End trip';
+
+  @override
+  String get endTripQuestion => 'End the trip?';
+
+  @override
+  String get endTripBody => 'Riders not on board are no-shows and owe nothing.';
+
+  @override
+  String get keepDriving => 'Not yet';
+
+  @override
+  String get tripEndedNote =>
+      'Riders on board pay you their share directly. Mark each payment when you receive it.';
+
+  @override
+  String paidBy(String method) {
+    return 'Paid · $method';
+  }
+
+  @override
+  String get markPaidMomo => 'Paid by MoMo';
+
+  @override
+  String get markPaidCash => 'Paid in cash';
+
+  @override
+  String get inProgressChip => 'In progress';
+
+  @override
+  String get endedChip => 'Ended';
+
+  @override
+  String get canStartChip => 'Ready to start';
+
+  @override
+  String get noRidersOnTrip => 'No riders on this trip.';
 }

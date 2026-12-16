@@ -116,6 +116,16 @@ class _NotificationCard extends StatelessWidget {
         Icons.event_busy_outlined,
         l10n.notifRideCancelled,
       ),
+      NotificationKind.tripStarted => (
+        Icons.directions_car_outlined,
+        l10n.notifTripStarted,
+      ),
+      NotificationKind.tripEnded => (
+        Icons.flag_outlined,
+        (n.amountRwf ?? 0) > 0
+            ? l10n.notifTripEndedPay(formatRwf(n.amountRwf!))
+            : l10n.notifTripEndedFree,
+      ),
     };
     return Card(
       key: Key('notification-${n.id}'),

@@ -223,8 +223,82 @@ class FakeRideRepository implements RideRepository {
   PostgrestException? updateError; // makes updateRide() fail like the database would
 
   @override
-  Future<MyRides> loadMine() async =>
-      MyRides(rides: List.of(myRides), series: List.of(mySeries), minNoticeMinutes: minNoticeMinutes);
+  Future<MyRides> loadMine() async => MyRides(
+        rides: [
+          for (final r in myRides)
+            MyRide(
+              id: r.id,
+              departureAt: r.departureAt,
+              pickupLabel: r.pickupLabel,
+              dropoffLabel: r.dropoffLabel,
+              seats: r.seats,
+              carSeats: r.carSeats,
+              fuelCost: r.fuelCost,
+              seatsBooked: r.seatsBooked,
+              seriesId: r.seriesId,
+              stage: stages[r.id] ?? r.stage,
+              canStartAt: r.canStartAt,
+            ),
+        ],
+        series: List.of(mySeries),
+        minNoticeMinutes: minNoticeMinutes,
+      );
+
+  // --- Trip day (in memory, following the database rules) ------------------------------
+  final pins = <String, String>{}; // booking id -> PIN
+  bool collectShares = false;
+  final stages = <String, TripStage>{};
+  final boarded = <String>{};
+  final paid = <String, String>{}; // booking id -> 'momo' or 'cash'
+  final finalShares = <String, int>{};
+
+  @override
+  Future<DriveTrip> driveTrip(String rideId) async {
+    final ride = myRides.firstWhere((r) => r.id == rideId);
+    return DriveTrip(
+      rideId: rideId,
+      stage: stages[rideId] ?? ride.stage,
+      departureAt: ride.departureAt,
+      pickupLabel: ride.pickupLabel,
+      dropoffLabel: ride.dropoffLabel,
+      fuelCost: ride.fuelCost,
+      canStartAt: ride.canStartAt,
+      collectShares: collectShares,
+      riders: [
+        for (final r in riders[rideId] ?? const <RideRider>[])
+          RideRider(
+            bookingId: r.bookingId,
+            firstName: r.firstName,
+            photoPath: r.photoPath,
+            share: finalShares[r.bookingId] ?? r.share,
+            boarded: boarded.contains(r.bookingId),
+            finalShare: finalShares[r.bookingId],
+            paidMethod: paid[r.bookingId],
+          ),
+      ],
+    );
+  }
+
+  @override
+  Future<void> startRide(String rideId) async => stages[rideId] = TripStage.inProgress;
+
+  @override
+  Future<BoardResult> boardRider(String bookingId, String pin) async {
+    if (pins[bookingId] != pin) return BoardResult.wrongPin;
+    boarded.add(bookingId);
+    return BoardResult.boarded;
+  }
+
+  @override
+  Future<void> endRide(String rideId) async {
+    stages[rideId] = TripStage.completed;
+    for (final r in riders[rideId] ?? const <RideRider>[]) {
+      if (boarded.contains(r.bookingId)) finalShares[r.bookingId] = collectShares ? r.share : 0;
+    }
+  }
+
+  @override
+  Future<void> confirmPayment(String bookingId, String method) async => paid[bookingId] = method;
 
   @override
   Future<void> updateRide(String rideId, {required int seats, DateTime? departureAt}) async {

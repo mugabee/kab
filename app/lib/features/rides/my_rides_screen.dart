@@ -116,13 +116,32 @@ class _RideCard extends ConsumerWidget {
       key: Key('ride-${ride.id}'),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => _openRide(context, ref, ride),
+        // A started or finished trip opens its trip screen; an upcoming ride opens its options.
+        onTap: () async {
+          if (ride.stage == TripStage.scheduled) return _openRide(context, ref, ride);
+          await context.push('/drive/${ride.id}');
+          ref.invalidate(myRidesProvider);
+        },
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(_when(context, ride.departureAt), style: muted),
+              Row(
+                children: [
+                  Expanded(child: Text(_when(context, ride.departureAt), style: muted)),
+                  if (ride.stage != TripStage.scheduled || ride.canStart)
+                    Text(
+                      switch (ride.stage) {
+                        TripStage.inProgress => l10n.inProgressChip,
+                        TripStage.completed => l10n.endedChip,
+                        TripStage.scheduled => l10n.canStartChip,
+                      },
+                      key: Key('ride-stage-${ride.id}'),
+                      style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.secondary),
+                    ),
+                ],
+              ),
               const SizedBox(height: 4),
               Text('${ride.pickupLabel} → ${ride.dropoffLabel}', style: theme.textTheme.titleMedium),
               const SizedBox(height: 8),
@@ -285,6 +304,21 @@ class _RideSheetState extends ConsumerState<_RideSheet> {
             const SizedBox(height: 4),
             Text(_when(context, _departure), key: const Key('sheet-when'), style: theme.textTheme.bodySmall),
             const SizedBox(height: 20),
+
+            // Trip day: from a few minutes before departure, the driver can start the trip.
+            if (_ride.canStart) ...[
+              FilledButton.icon(
+                key: const Key('open-trip'),
+                onPressed: () {
+                  final router = GoRouter.of(context);
+                  Navigator.of(context).pop();
+                  router.push('/drive/${_ride.id}');
+                },
+                icon: const Icon(Icons.directions_car_outlined),
+                label: Text(l10n.startTrip),
+              ),
+              const SizedBox(height: 20),
+            ],
 
             // When: one-off rides only. Moving one day of a repeating ride would make
             // the nightly job add that day again at the old time.
