@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Midnight, as in app/lib/theme/kab_colors.dart: icon background and launch screen. -->
+    <color name="kab_midnight">#0E1621</color>
+</resources>
