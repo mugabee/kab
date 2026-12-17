@@ -108,7 +108,15 @@ class FakeProfileRepository implements ProfileRepository {
   List<String> preferences;
 
   @override
-  Future<Profile> loadMine() async => Profile(
+  Future<Profile> loadMine() async {
+    if (gone) throw const AccountGoneException();
+    return _profile();
+  }
+
+  /// True when the account was deleted (or no longer exists) on the server.
+  bool gone = false;
+
+  Profile _profile() => Profile(
         id: 'user-1',
         firstName: firstName,
         photoPath: photoPath,

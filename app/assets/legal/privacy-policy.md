@@ -1,6 +1,6 @@
 # KAB privacy policy
 
-Last updated: 18 December 2026. Draft, to be reviewed before KAB opens to the public.
+Last updated: 17 December 2026. Draft, to be reviewed before KAB opens to the public.
 
 KAB is a cost-sharing carpooling app in Rwanda. Car owners offer the empty seats on trips they already make, and the people in the car share the cost. This policy explains what KAB collects, why, who sees it, how long it is kept, and your rights.
 

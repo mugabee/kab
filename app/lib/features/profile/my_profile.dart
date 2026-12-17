@@ -30,7 +30,14 @@ class MyProfile extends AsyncNotifier<Profile?> {
   Future<Profile?> build() async {
     if (!ref.watch(signedInProvider)) return null;
     final repo = ref.watch(profileRepositoryProvider);
-    final profile = await repo.loadMine();
+    final Profile profile;
+    try {
+      profile = await repo.loadMine();
+    } on AccountGoneException {
+      // No point retrying: sign out, and the app shows the sign-in screen.
+      await ref.read(authRepositoryProvider).signOut();
+      return null;
+    }
 
     // If the user picked a language on the sign-in screen, keep it.
     final picked = ref.read(signedOutLanguageProvider);

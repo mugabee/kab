@@ -1,6 +1,6 @@
 # KAB terms of use
 
-Last updated: 18 December 2026. Draft, to be reviewed before KAB opens to the public.
+Last updated: 17 December 2026. Draft, to be reviewed before KAB opens to the public.
 
 By using KAB you agree to these terms. Please also read the privacy policy.
 

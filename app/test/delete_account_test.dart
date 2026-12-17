@@ -60,4 +60,14 @@ void main() {
     expect(auth.isSignedIn, isTrue);
     expect(find.text('Finish your trip first, then delete your account.'), findsOneWidget);
   });
+
+  testWidgets('an account deleted on another phone signs out instead of loading forever', (tester) async {
+    final profile = FakeProfileRepository(firstName: 'Aline')..gone = true;
+    final container = ProviderContainer(overrides: fakeServer(auth, profile));
+    addTearDown(container.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const KabApp()));
+    await tester.pumpAndSettle();
+    expect(auth.isSignedIn, isFalse);
+    expect(find.text('Enter your phone number'), findsOneWidget);
+  });
 }

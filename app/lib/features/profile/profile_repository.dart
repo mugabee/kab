@@ -6,6 +6,11 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../l10n/app_localizations.dart';
 
 /// The signed-in user's own profile.
+/// The signed-in account no longer exists or was deleted.
+class AccountGoneException implements Exception {
+  const AccountGoneException();
+}
+
 class Profile {
   const Profile({
     required this.id,
@@ -79,12 +84,15 @@ class ProfileRepository {
 
   String get _userId => _client.auth.currentUser!.id;
 
+  /// Throws [AccountGoneException] when the signed-in account no longer exists or was
+  /// deleted (for example on another phone): the saved sign-in is then useless.
   Future<Profile> loadMine() async {
     final row = await _client
         .from('profiles')
-        .select('id, first_name, photo_path, language, is_admin, gender, about, preferences')
+        .select('id, first_name, photo_path, language, is_admin, gender, about, preferences, deleted_at')
         .eq('id', _userId)
-        .single();
+        .maybeSingle();
+    if (row == null || row['deleted_at'] != null) throw const AccountGoneException();
     return Profile(
       id: row['id'] as String,
       firstName: row['first_name'] as String?,

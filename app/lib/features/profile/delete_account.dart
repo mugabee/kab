@@ -23,7 +23,13 @@ class AccountDeletion {
       if (paths.isNotEmpty) await _client.storage.from(bucket).remove(paths);
     }
     await _client.rpc('delete_my_account');
-    await _client.auth.signOut();
+    // The account's sessions are already gone on the server, which therefore answers
+    // the sign-out with an error; the phone forgets the sign-in all the same.
+    try {
+      await _client.auth.signOut(scope: SignOutScope.local);
+    } on AuthException {
+      // Expected: nothing left to sign out of on the server.
+    }
   }
 
   /// Every file under [folder] (one level of sub-folders is enough for KAB's layout).
