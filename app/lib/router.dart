@@ -7,7 +7,7 @@ import 'features/admin/commission_screen.dart';
 import 'features/about/about_screen.dart';
 import 'features/admin/admin_screens.dart';
 import 'features/auth/code_screen.dart';
-import 'features/auth/phone_screen.dart';
+import 'features/auth/intro_screen.dart';
 import 'features/chat/chat_screen.dart';
 import 'features/driver/become_driver_screen.dart';
 import 'features/home/home_screen.dart';
@@ -121,7 +121,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/sign-in',
-        builder: (context, state) => const PhoneScreen(),
+        builder: (context, state) => const SignInStart(),
         routes: [
           GoRoute(
             path: 'code',

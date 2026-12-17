@@ -1750,4 +1750,34 @@ class AppLocalizationsRw extends AppLocalizations {
   @override
   String get driverNeedsPhone =>
       'Abashoferi bakenera nimero ya telefoni kuri konti: KAB iyikoresha ikuvugisha ku byangombwa no ku bwishyu. Abandi ntibayibona.';
+
+  @override
+  String get introShareTitle => 'Musangire ikiguzi cy\'urugendo';
+
+  @override
+  String get introShareText =>
+      'Abashoferi batanga imyanya irimo ubusa mu modoka zabo ku ngendo basanzwe bakora. Abari mu modoka bose basangira ikiguzi cy\'urugendo, kandi umushoferi ntabona inyungu.';
+
+  @override
+  String get introPinTitle => 'PIN yawe yo kwinjira';
+
+  @override
+  String get introPinText =>
+      'Iyo ufashe umwanya, uhabwa PIN y\'imibare 4. Uyibwira umushoferi winjira, kugira ngo hinjire abagomba kwinjira gusa.';
+
+  @override
+  String get introPayTitle => 'Wishyura umushoferi ubwawe';
+
+  @override
+  String get introPayText =>
+      'Urugendo rurangiye, wishyura umugabane wawe umushoferi ukoresheje MoMo, banki cyangwa amafaranga mu ntoki. Abagenzi bakoresha KAB ku buntu.';
+
+  @override
+  String get introNext => 'Komeza';
+
+  @override
+  String get introStart => 'Tangira';
+
+  @override
+  String get introSkip => 'Simbuka';
 }

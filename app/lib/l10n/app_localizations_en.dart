@@ -1755,4 +1755,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get driverNeedsPhone =>
       'Drivers need a phone number on their account: KAB uses it to reach you about your documents and payments. Other people never see it.';
+
+  @override
+  String get introShareTitle => 'Share the cost of the trip';
+
+  @override
+  String get introShareText =>
+      'Drivers offer the empty seats in their car on trips they already make. Everyone in the car shares the travel cost, and the driver never makes a profit.';
+
+  @override
+  String get introPinTitle => 'Your boarding PIN';
+
+  @override
+  String get introPinText =>
+      'When you reserve a seat you get a 4-digit PIN. Tell it to the driver when you get in, so only the right people board.';
+
+  @override
+  String get introPayTitle => 'Pay the driver directly';
+
+  @override
+  String get introPayText =>
+      'After the ride, pay your share to the driver by MoMo, bank or cash. Riders use KAB for free.';
+
+  @override
+  String get introNext => 'Next';
+
+  @override
+  String get introStart => 'Get started';
+
+  @override
+  String get introSkip => 'Skip';
 }

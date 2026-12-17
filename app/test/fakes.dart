@@ -5,6 +5,7 @@ import 'dart:ui' show Rect;
 
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthException, PostgrestException;
+import 'package:kab/features/auth/intro_screen.dart';
 import 'package:kab/features/about/about_screen.dart';
 import 'package:kab/features/driver/commission_repository.dart';
 import 'package:kab/features/driver/payout_repository.dart';
@@ -647,6 +648,7 @@ List<Override> fakeServer(
   FakeProfileRepository profile, {
   bool reachable = true,
   String? signedOutLanguage = 'en',
+  bool introSeen = true, // most tests start at the phone screen
   FakeDriverRepository? driver,
   FakeAdminRepository? admin,
   FakeRideRepository? rides,
@@ -684,6 +686,7 @@ List<Override> fakeServer(
       profileRepositoryProvider.overrideWithValue(profile),
       serverReachableProvider.overrideWith((ref) async => reachable),
       signedOutLanguageProvider.overrideWith(() => SignedOutLanguage(initial: signedOutLanguage)),
+      introSeenProvider.overrideWith(() => IntroSeen(initial: introSeen)),
     ];
 
 /// What drivers owe KAB, in memory. [status] null = not a driver.

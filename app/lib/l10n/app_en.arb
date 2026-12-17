@@ -589,5 +589,14 @@
   "addContact": "Add",
   "addPhoneTitle": "Add a phone number",
   "addEmailTitle": "Add an email",
-  "driverNeedsPhone": "Drivers need a phone number on their account: KAB uses it to reach you about your documents and payments. Other people never see it."
+  "driverNeedsPhone": "Drivers need a phone number on their account: KAB uses it to reach you about your documents and payments. Other people never see it.",
+  "introShareTitle": "Share the cost of the trip",
+  "introShareText": "Drivers offer the empty seats in their car on trips they already make. Everyone in the car shares the travel cost, and the driver never makes a profit.",
+  "introPinTitle": "Your boarding PIN",
+  "introPinText": "When you reserve a seat you get a 4-digit PIN. Tell it to the driver when you get in, so only the right people board.",
+  "introPayTitle": "Pay the driver directly",
+  "introPayText": "After the ride, pay your share to the driver by MoMo, bank or cash. Riders use KAB for free.",
+  "introNext": "Next",
+  "introStart": "Get started",
+  "introSkip": "Skip"
 }

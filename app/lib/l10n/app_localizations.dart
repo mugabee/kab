@@ -2917,6 +2917,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drivers need a phone number on their account: KAB uses it to reach you about your documents and payments. Other people never see it.'**
   String get driverNeedsPhone;
+
+  /// No description provided for @introShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the cost of the trip'**
+  String get introShareTitle;
+
+  /// No description provided for @introShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Drivers offer the empty seats in their car on trips they already make. Everyone in the car shares the travel cost, and the driver never makes a profit.'**
+  String get introShareText;
+
+  /// No description provided for @introPinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your boarding PIN'**
+  String get introPinTitle;
+
+  /// No description provided for @introPinText.
+  ///
+  /// In en, this message translates to:
+  /// **'When you reserve a seat you get a 4-digit PIN. Tell it to the driver when you get in, so only the right people board.'**
+  String get introPinText;
+
+  /// No description provided for @introPayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay the driver directly'**
+  String get introPayTitle;
+
+  /// No description provided for @introPayText.
+  ///
+  /// In en, this message translates to:
+  /// **'After the ride, pay your share to the driver by MoMo, bank or cash. Riders use KAB for free.'**
+  String get introPayText;
+
+  /// No description provided for @introNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get introNext;
+
+  /// No description provided for @introStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get introStart;
+
+  /// No description provided for @introSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get introSkip;
 }
 
 class _AppLocalizationsDelegate
