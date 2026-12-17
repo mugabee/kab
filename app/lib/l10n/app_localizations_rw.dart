@@ -629,7 +629,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String riderShare(String amount) {
-    return 'Igiciro cy\'urugendo $amount';
+    return 'Igiciro $amount';
   }
 
   @override
@@ -1279,7 +1279,7 @@ class AppLocalizationsRw extends AppLocalizations {
   String get payoutAcceptsCash => 'Nemera amafaranga mu ntoki';
 
   @override
-  String get payoutAdd => 'Ongeraho MoMo cyangwa konti ya banki';
+  String get payoutAdd => 'Ongeraho konti';
 
   @override
   String get payBank => 'Banki';
