@@ -1517,4 +1517,39 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get monthsLong =>
       'January,February,March,April,May,June,July,August,September,October,November,December';
+
+  @override
+  String get sortBestMatch => 'Best match';
+
+  @override
+  String get sortEarliest => 'Earliest';
+
+  @override
+  String get sortLowestCost => 'Lowest travel cost';
+
+  @override
+  String get sortBestRated => 'Best-rated driver';
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String filtersOn(int count) {
+    return 'Filters ($count)';
+  }
+
+  @override
+  String get filterWomenOnly => 'Women-only rides';
+
+  @override
+  String get filterRating4 => 'Drivers rated 4 stars or more';
+
+  @override
+  String get noRidesMatchFilters => 'No rides match your filters.';
+
+  @override
+  String get clearFilters => 'Clear filters';
+
+  @override
+  String get showRides => 'Show rides';
 }

@@ -2545,6 +2545,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'January,February,March,April,May,June,July,August,September,October,November,December'**
   String get monthsLong;
+
+  /// No description provided for @sortBestMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Best match'**
+  String get sortBestMatch;
+
+  /// No description provided for @sortEarliest.
+  ///
+  /// In en, this message translates to:
+  /// **'Earliest'**
+  String get sortEarliest;
+
+  /// No description provided for @sortLowestCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest travel cost'**
+  String get sortLowestCost;
+
+  /// No description provided for @sortBestRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Best-rated driver'**
+  String get sortBestRated;
+
+  /// No description provided for @filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filters;
+
+  /// No description provided for @filtersOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters ({count})'**
+  String filtersOn(int count);
+
+  /// No description provided for @filterWomenOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Women-only rides'**
+  String get filterWomenOnly;
+
+  /// No description provided for @filterRating4.
+  ///
+  /// In en, this message translates to:
+  /// **'Drivers rated 4 stars or more'**
+  String get filterRating4;
+
+  /// No description provided for @noRidesMatchFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'No rides match your filters.'**
+  String get noRidesMatchFilters;
+
+  /// No description provided for @clearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get clearFilters;
+
+  /// No description provided for @showRides.
+  ///
+  /// In en, this message translates to:
+  /// **'Show rides'**
+  String get showRides;
 }
 
 class _AppLocalizationsDelegate

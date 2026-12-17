@@ -1523,4 +1523,39 @@ class AppLocalizationsRw extends AppLocalizations {
   @override
   String get monthsLong =>
       'Mutarama,Gashyantare,Werurwe,Mata,Gicurasi,Kamena,Nyakanga,Kanama,Nzeri,Ukwakira,Ugushyingo,Ukuboza';
+
+  @override
+  String get sortBestMatch => 'Bihuye cyane';
+
+  @override
+  String get sortEarliest => 'Bigiye mbere';
+
+  @override
+  String get sortLowestCost => 'Igiciro gito';
+
+  @override
+  String get sortBestRated => 'Umushoferi ufite amanota menshi';
+
+  @override
+  String get filters => 'Muyunguruzi';
+
+  @override
+  String filtersOn(int count) {
+    return 'Muyunguruzi ($count)';
+  }
+
+  @override
+  String get filterWomenOnly => 'Ingendo z\'abagore gusa';
+
+  @override
+  String get filterRating4 => 'Abashoferi bafite inyenyeri 4 kuzamura';
+
+  @override
+  String get noRidesMatchFilters => 'Nta rugendo ruhuye n\'ibyo wahisemo.';
+
+  @override
+  String get clearFilters => 'Kuraho muyunguruzi';
+
+  @override
+  String get showRides => 'Erekana ingendo';
 }

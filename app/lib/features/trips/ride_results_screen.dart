@@ -9,10 +9,14 @@ import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
 import '../../theme/map_style.dart';
+import '../../l10n/app_localizations.dart';
 import '../profile/avatar.dart';
+import '../profile/my_profile.dart';
+import '../profile/preferences.dart';
 import '../ratings/rating_widgets.dart';
 import '../rides/money.dart';
 import '../rides/ride_repository.dart' show GeoPoint;
+import 'results_filter.dart';
 import 'ride_widgets.dart';
 import 'trip_repository.dart';
 
@@ -28,6 +32,18 @@ class RideResultsScreen extends ConsumerStatefulWidget {
 
 class _RideResultsScreenState extends ConsumerState<RideResultsScreen> {
   bool _onMap = false;
+  ResultsFilter _filter = const ResultsFilter();
+
+  Future<void> _openFilters() async {
+    final isFemale = ref.read(myProfileProvider).value?.isFemale ?? false;
+    final picked = await showModalBottomSheet<ResultsFilter>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _FiltersSheet(initial: _filter, showWomenOnly: isFemale),
+    );
+    if (picked != null && mounted) setState(() => _filter = picked);
+  }
 
   void _open(RideMatch match) => context.push('/find/ride', extra: match);
 
@@ -53,12 +69,14 @@ class _RideResultsScreenState extends ConsumerState<RideResultsScreen> {
           ),
         ),
       ]),
-      data: (matches) => KabScreen(
+      data: (all) {
+        final matches = _filter.apply(all);
+        return KabScreen(
         label: label,
         title: l10n.ridesFound(matches.length),
         onRefresh: () => ref.refresh(rideSearchProvider(widget.search).future),
         children: [
-          if (matches.isEmpty)
+          if (all.isEmpty)
             Text(l10n.noRidesFound, key: const Key('no-rides-found'), style: theme.textTheme.bodyLarge)
           else ...[
             SegmentedButton<bool>(
@@ -70,8 +88,47 @@ class _RideResultsScreenState extends ConsumerState<RideResultsScreen> {
               selected: {_onMap},
               onSelectionChanged: (s) => setState(() => _onMap = s.first),
             ),
+            const SizedBox(height: 12),
+            // Order and filters (only change what is shown here).
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                PopupMenuButton<ResultsSort>(
+                  key: const Key('results-sort'),
+                  initialValue: _filter.sort,
+                  onSelected: (s) => setState(() => _filter = _filter.copyWith(sort: s)),
+                  itemBuilder: (_) => [
+                    for (final s in ResultsSort.values)
+                      PopupMenuItem(value: s, key: Key('sort-${s.name}'), child: Text(_sortLabel(l10n, s))),
+                  ],
+                  child: Chip(
+                    avatar: const Icon(Icons.swap_vert, size: 18),
+                    label: Text(_sortLabel(l10n, _filter.sort)),
+                  ),
+                ),
+                ActionChip(
+                  key: const Key('results-filters'),
+                  avatar: const Icon(Icons.tune_outlined, size: 18),
+                  label: Text(_filter.activeCount == 0 ? l10n.filters : l10n.filtersOn(_filter.activeCount)),
+                  onPressed: _openFilters,
+                ),
+              ],
+            ),
             const SizedBox(height: 16),
-            if (_onMap)
+            if (matches.isEmpty) ...[
+              Text(l10n.noRidesMatchFilters, key: const Key('no-rides-match'), style: theme.textTheme.bodyLarge),
+              const SizedBox(height: 8),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: OutlinedButton(
+                  key: const Key('clear-filters'),
+                  onPressed: () => setState(() => _filter = ResultsFilter(sort: _filter.sort)),
+                  child: Text(l10n.clearFilters),
+                ),
+              ),
+            ] else if (_onMap)
               _ResultsMap(search: widget.search, matches: matches, onOpen: _open)
             else
               for (final match in matches) ...[
@@ -80,6 +137,95 @@ class _RideResultsScreenState extends ConsumerState<RideResultsScreen> {
               ],
           ],
         ],
+      );
+      },
+    );
+  }
+}
+
+String _sortLabel(AppLocalizations l10n, ResultsSort s) => switch (s) {
+      ResultsSort.bestMatch => l10n.sortBestMatch,
+      ResultsSort.earliest => l10n.sortEarliest,
+      ResultsSort.lowestCost => l10n.sortLowestCost,
+      ResultsSort.bestRated => l10n.sortBestRated,
+    };
+
+/// The filters, in a sheet: women-only rides (shown to women only), drivers rated 4+, and
+/// ride preferences the driver must have.
+class _FiltersSheet extends StatefulWidget {
+  const _FiltersSheet({required this.initial, required this.showWomenOnly});
+
+  final ResultsFilter initial;
+  final bool showWomenOnly;
+
+  @override
+  State<_FiltersSheet> createState() => _FiltersSheetState();
+}
+
+class _FiltersSheetState extends State<_FiltersSheet> {
+  late ResultsFilter _f = widget.initial;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l10n.filters, style: theme.textTheme.titleLarge),
+            const SizedBox(height: 8),
+            if (widget.showWomenOnly)
+              SwitchListTile(
+                key: const Key('filter-women-only'),
+                contentPadding: EdgeInsets.zero,
+                title: Text(l10n.filterWomenOnly),
+                value: _f.womenOnly,
+                onChanged: (v) => setState(() => _f = _f.copyWith(womenOnly: v)),
+              ),
+            SwitchListTile(
+              key: const Key('filter-rating'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.filterRating4),
+              value: _f.minRating4,
+              onChanged: (v) => setState(() => _f = _f.copyWith(minRating4: v)),
+            ),
+            const SizedBox(height: 8),
+            Text(l10n.ridePreferencesTitle, style: theme.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final key in ridePreferences)
+                  FilterChip(
+                    key: Key('filter-pref-$key'),
+                    avatar: Icon(preferenceIcon(key), size: 18),
+                    showCheckmark: false,
+                    label: Text(preferenceLabel(l10n, key)),
+                    selected: _f.preferences.contains(key),
+                    onSelected: (on) => setState(() => _f = _f.copyWith(
+                          preferences: on ? {..._f.preferences, key} : (Set.of(_f.preferences)..remove(key)),
+                        )),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            FilledButton(
+              key: const Key('filters-apply'),
+              onPressed: () => Navigator.of(context).pop(_f),
+              child: Text(l10n.showRides),
+            ),
+            const SizedBox(height: 8),
+            TextButton(
+              key: const Key('filters-clear'),
+              onPressed: () => Navigator.of(context).pop(ResultsFilter(sort: _f.sort)),
+              child: Text(l10n.clearFilters),
+            ),
+          ],
+        ),
       ),
     );
   }

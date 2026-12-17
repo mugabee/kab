@@ -511,5 +511,17 @@
   "@personTrips": { "placeholders": { "driven": { "type": "int" }, "ridden": { "type": "int" } } },
   "personNotFound": "This profile is not available.",
   "errorCouldNotLoad": "Could not load. Check your connection and try again.",
-  "monthsLong": "January,February,March,April,May,June,July,August,September,October,November,December"
+  "monthsLong": "January,February,March,April,May,June,July,August,September,October,November,December",
+  "sortBestMatch": "Best match",
+  "sortEarliest": "Earliest",
+  "sortLowestCost": "Lowest travel cost",
+  "sortBestRated": "Best-rated driver",
+  "filters": "Filters",
+  "filtersOn": "Filters ({count})",
+  "@filtersOn": { "placeholders": { "count": { "type": "int" } } },
+  "filterWomenOnly": "Women-only rides",
+  "filterRating4": "Drivers rated 4 stars or more",
+  "noRidesMatchFilters": "No rides match your filters.",
+  "clearFilters": "Clear filters",
+  "showRides": "Show rides"
 }
