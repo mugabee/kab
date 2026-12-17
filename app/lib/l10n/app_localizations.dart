@@ -3169,6 +3169,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove'**
   String get removePlace;
+
+  /// No description provided for @findTripAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Find this trip again'**
+  String get findTripAgain;
+
+  /// No description provided for @alertNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No ride on this route yet. KAB can tell you when a driver posts one.'**
+  String get alertNoneYet;
+
+  /// No description provided for @alertNoneSuit.
+  ///
+  /// In en, this message translates to:
+  /// **'None suit you? KAB can tell you when a driver posts another.'**
+  String get alertNoneSuit;
+
+  /// No description provided for @alertCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me when a ride is posted'**
+  String get alertCreate;
+
+  /// No description provided for @alertCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. You\'ll get a notification for the next 30 days.'**
+  String get alertCreated;
+
+  /// No description provided for @alertsFull.
+  ///
+  /// In en, this message translates to:
+  /// **'You can have up to 5 ride alerts. Remove one on Where to? first.'**
+  String get alertsFull;
+
+  /// No description provided for @alertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride alerts'**
+  String get alertsTitle;
+
+  /// No description provided for @alertAround.
+  ///
+  /// In en, this message translates to:
+  /// **'Around {time}, any day'**
+  String alertAround(String time);
+
+  /// No description provided for @notifRideAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} posted a ride on your route ({amount} each)'**
+  String notifRideAlert(String name, String amount);
 }
 
 class _AppLocalizationsDelegate

@@ -639,5 +639,16 @@
   "placeSaved": "Saved as {name}",
   "@placeSaved": { "placeholders": { "name": { "type": "String" } } },
   "placesFull": "You can save up to 10 places. Remove one first.",
-  "removePlace": "Remove"
+  "removePlace": "Remove",
+  "findTripAgain": "Find this trip again",
+  "alertNoneYet": "No ride on this route yet. KAB can tell you when a driver posts one.",
+  "alertNoneSuit": "None suit you? KAB can tell you when a driver posts another.",
+  "alertCreate": "Tell me when a ride is posted",
+  "alertCreated": "Done. You'll get a notification for the next 30 days.",
+  "alertsFull": "You can have up to 5 ride alerts. Remove one on Where to? first.",
+  "alertsTitle": "Ride alerts",
+  "alertAround": "Around {time}, any day",
+  "@alertAround": { "placeholders": { "time": { "type": "String" } } },
+  "notifRideAlert": "{name} posted a ride on your route ({amount} each)",
+  "@notifRideAlert": { "placeholders": { "name": { "type": "String" }, "amount": { "type": "String" } } }
 }

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
@@ -16,6 +17,7 @@ import '../profile/preferences.dart';
 import '../ratings/rating_widgets.dart';
 import '../rides/money.dart';
 import '../rides/ride_repository.dart' show GeoPoint;
+import 'places_repository.dart';
 import 'results_filter.dart';
 import 'ride_widgets.dart';
 import 'trip_repository.dart';
@@ -46,6 +48,20 @@ class _RideResultsScreenState extends ConsumerState<RideResultsScreen> {
   }
 
   void _open(RideMatch match) => context.push('/find/ride', extra: match);
+
+  Future<void> _createAlert() async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref.read(placesRepositoryProvider).createAlert(widget.search);
+      ref.invalidate(rideAlertsProvider);
+      messenger.showSnackBar(SnackBar(content: Text(l10n.alertCreated)));
+    } on PostgrestException catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(e.code == '23514' ? l10n.alertsFull : l10n.errorGeneric)));
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.errorGeneric)));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -136,6 +152,19 @@ class _RideResultsScreenState extends ConsumerState<RideResultsScreen> {
                 const SizedBox(height: 12),
               ],
           ],
+          // Nothing (suitable) yet: the rider is told when a driver posts a ride on this route.
+          const SizedBox(height: 24),
+          Text(all.isEmpty ? l10n.alertNoneYet : l10n.alertNoneSuit, style: theme.textTheme.bodyMedium),
+          const SizedBox(height: 8),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton.icon(
+              key: const Key('create-alert'),
+              onPressed: _createAlert,
+              icon: const Icon(Icons.notifications_none_outlined),
+              label: Text(l10n.alertCreate),
+            ),
+          ),
         ],
       );
       },

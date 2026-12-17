@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../chat/chat_icon.dart';
 import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
@@ -403,7 +404,7 @@ class _RideSheetState extends ConsumerState<_RideSheet> {
                   key: const Key('ride-chat'),
                   onPressed: () =>
                       context.push('/chat/${_ride.id}', extra: '${_ride.pickupLabel} → ${_ride.dropoffLabel}'),
-                  icon: const Icon(Icons.chat_bubble_outline),
+                  icon: ChatIcon(rideId: _ride.id),
                   label: Text(l10n.groupChat),
                 ),
               ),

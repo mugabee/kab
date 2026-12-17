@@ -1899,4 +1899,39 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get removePlace => 'Kuraho';
+
+  @override
+  String get findTripAgain => 'Shaka uru rugendo nanone';
+
+  @override
+  String get alertNoneYet =>
+      'Nta rugendo ruri kuri iyi nzira. KAB irakubwira umushoferi narushyiraho.';
+
+  @override
+  String get alertNoneSuit =>
+      'Nta na rumwe rukunogeye? KAB irakubwira umushoferi nashyiraho urundi.';
+
+  @override
+  String get alertCreate => 'Mbwira nihaboneka urugendo';
+
+  @override
+  String get alertCreated =>
+      'Byakozwe. Uzajya ubimenyeshwa mu minsi 30 iri imbere.';
+
+  @override
+  String get alertsFull =>
+      'Ushobora kugira ibyibutsa 5 gusa. Banza ukureho kimwe.';
+
+  @override
+  String get alertsTitle => 'Ibyibutsa by\'ingendo';
+
+  @override
+  String alertAround(String time) {
+    return 'Ahagana $time, umunsi uwo ari wo wose';
+  }
+
+  @override
+  String notifRideAlert(String name, String amount) {
+    return '$name yashyizeho urugendo ku nzira yawe ($amount buri wese)';
+  }
 }

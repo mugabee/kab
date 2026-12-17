@@ -14,17 +14,22 @@ import 'trip_repository.dart';
 
 /// "Where to?": the rider's pickup, destination and time. "Find rides" opens the results.
 class FindRideScreen extends ConsumerStatefulWidget {
-  const FindRideScreen({super.key});
+  const FindRideScreen({super.key, this.initial});
+
+  /// Places and time to start with ("Find this trip again").
+  final RideSearch? initial;
 
   @override
   ConsumerState<FindRideScreen> createState() => _FindRideScreenState();
 }
 
 class _FindRideScreenState extends ConsumerState<FindRideScreen> {
-  PickedPlace? _pickup;
-  PickedPlace? _dropoff;
+  late PickedPlace? _pickup =
+      widget.initial == null ? null : PickedPlace(widget.initial!.pickup, name: widget.initial!.pickupName);
+  late PickedPlace? _dropoff =
+      widget.initial == null ? null : PickedPlace(widget.initial!.dropoff, name: widget.initial!.dropoffName);
   // Leave around: 15 minutes from now, on a 5-minute mark (UTC).
-  late DateTime _leaveAt = () {
+  late DateTime _leaveAt = widget.initial?.leaveAt ?? () {
     final soon = DateTime.now().toUtc().add(const Duration(minutes: 15));
     return DateTime.utc(soon.year, soon.month, soon.day, soon.hour, soon.minute - soon.minute % 5);
   }();
@@ -112,6 +117,7 @@ class _FindRideScreenState extends ConsumerState<FindRideScreen> {
     final missing = _tried && (_pickup == null || _dropoff == null);
     ref.watch(savedPlacesProvider); // loaded early, so tapping a place can offer them
     final recent = ref.watch(recentSearchesProvider).value ?? const <RecentSearch>[];
+    final alerts = ref.watch(rideAlertsProvider).value ?? const <RideAlert>[];
     return KabScreen(
       title: l10n.whereTo,
       scrollKey: const Key('find-ride-form'),
@@ -176,6 +182,28 @@ class _FindRideScreenState extends ConsumerState<FindRideScreen> {
                 _pickup = PickedPlace(r.pickup, name: r.pickupName);
                 _dropoff = PickedPlace(r.dropoff, name: r.dropoffName);
               }),
+            ),
+        ],
+        // "Tell me when a ride is posted", from earlier searches.
+        if (alerts.isNotEmpty) ...[
+          const SizedBox(height: 24),
+          Text(l10n.alertsTitle, style: theme.textTheme.titleMedium),
+          for (final a in alerts)
+            ListTile(
+              key: Key('alert-${a.id}'),
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.notifications_none_outlined),
+              title: Text('${a.pickupName} → ${a.dropoffName}'),
+              subtitle: Text(l10n.alertAround(a.time)),
+              trailing: IconButton(
+                key: Key('alert-delete-${a.id}'),
+                tooltip: l10n.removePlace,
+                icon: const Icon(Icons.delete_outline),
+                onPressed: () async {
+                  await ref.read(placesRepositoryProvider).removeAlert(a.id);
+                  ref.invalidate(rideAlertsProvider);
+                },
+              ),
             ),
         ],
       ],

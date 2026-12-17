@@ -218,6 +218,8 @@ class MyBooking {
     this.finalShare,
     this.paidMethod,
     this.riderPaidMethod,
+    this.pickup,
+    this.dropoff,
     this.collectShares = false,
     this.driverId = '',
     this.driverRating,
@@ -250,6 +252,12 @@ class MyBooking {
         finalShare: r['final_share_rwf'] as int?,
         paidMethod: r['paid_method'] as String?,
         riderPaidMethod: r['rider_paid_method'] as String?,
+        pickup: r['pickup_lat'] == null
+            ? null
+            : GeoPoint((r['pickup_lat'] as num).toDouble(), (r['pickup_lng'] as num).toDouble()),
+        dropoff: r['dropoff_lat'] == null
+            ? null
+            : GeoPoint((r['dropoff_lat'] as num).toDouble(), (r['dropoff_lng'] as num).toDouble()),
         collectShares: r['collect_fuel_shares'] as bool? ?? false,
         driverId: r['driver_id'] as String? ?? '',
         driverRating: (r['driver_rating'] as num?)?.toDouble(),
@@ -281,6 +289,8 @@ class MyBooking {
   final int? finalShare; // set when the trip ends, for riders who boarded (0 while rides are free)
   final String? paidMethod; // 'momo' or 'cash', once the driver confirmed the payment
   final String? riderPaidMethod; // what the rider said they paid with ("I've paid"), before the driver confirms
+  final GeoPoint? pickup; // the ride's points, for "Find this trip again"
+  final GeoPoint? dropoff;
   final bool collectShares; // false during the free beta: nobody pays
   final String driverId;
   final double? driverRating; // average stars, null until the driver has a rating

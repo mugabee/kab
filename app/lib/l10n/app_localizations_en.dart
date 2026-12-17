@@ -1908,4 +1908,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get removePlace => 'Remove';
+
+  @override
+  String get findTripAgain => 'Find this trip again';
+
+  @override
+  String get alertNoneYet =>
+      'No ride on this route yet. KAB can tell you when a driver posts one.';
+
+  @override
+  String get alertNoneSuit =>
+      'None suit you? KAB can tell you when a driver posts another.';
+
+  @override
+  String get alertCreate => 'Tell me when a ride is posted';
+
+  @override
+  String get alertCreated =>
+      'Done. You\'ll get a notification for the next 30 days.';
+
+  @override
+  String get alertsFull =>
+      'You can have up to 5 ride alerts. Remove one on Where to? first.';
+
+  @override
+  String get alertsTitle => 'Ride alerts';
+
+  @override
+  String alertAround(String time) {
+    return 'Around $time, any day';
+  }
+
+  @override
+  String notifRideAlert(String name, String amount) {
+    return '$name posted a ride on your route ($amount each)';
+  }
 }

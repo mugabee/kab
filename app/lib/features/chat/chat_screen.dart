@@ -25,6 +25,24 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   bool _sending = false;
 
   @override
+  void initState() {
+    super.initState();
+    // Each time the messages load (on opening, and when a new one arrives), they are read.
+    ref.listenManual(rideChatProvider(widget.rideId), (_, next) {
+      if (next.hasValue) _markRead();
+    }, fireImmediately: true);
+  }
+
+  Future<void> _markRead() async {
+    try {
+      await ref.read(chatRepositoryProvider).markRead(widget.rideId);
+      if (mounted) ref.invalidate(unreadChatsProvider);
+    } catch (_) {
+      // Offline: the count stays until next time.
+    }
+  }
+
+  @override
   void dispose() {
     _text.dispose();
     super.dispose();

@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/kigali_time.dart';
+import '../chat/chat_icon.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
 import '../profile/avatar.dart';
@@ -388,7 +390,7 @@ class _TripCardState extends ConsumerState<_TripCard> {
                       '/chat/${_b.rideId}',
                       extra: '${_b.pickupLabel} → ${_b.dropoffLabel}',
                     ),
-                    icon: const Icon(Icons.chat_bubble_outline),
+                    icon: ChatIcon(rideId: _b.rideId),
                     label: Text(l10n.groupChat),
                   ),
                   // Once the trip has started, nobody can leave (the database refuses too).
@@ -451,10 +453,39 @@ class _TripCardState extends ConsumerState<_TripCard> {
                   style: muted,
                 ),
               ],
+              // The same route again, tomorrow at the same time.
+              if (_b.pickup != null && _b.dropoff != null) ...[
+                const SizedBox(height: 8),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    key: Key('again-${_b.bookingId}'),
+                    icon: const Icon(Icons.replay_outlined),
+                    label: Text(l10n.findTripAgain),
+                    onPressed: () => context.push(
+                      '/find',
+                      extra: RideSearch(
+                        pickup: _b.pickup!,
+                        pickupName: _b.pickupLabel,
+                        dropoff: _b.dropoff!,
+                        dropoffName: _b.dropoffLabel,
+                        leaveAt: sameTimeTomorrow(_b.departureAt),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ],
           ],
         ),
       ),
     );
   }
+}
+
+/// The same Kigali time of day as [at], tomorrow (UTC).
+DateTime sameTimeTomorrow(DateTime at) {
+  final kigali = at.toUtc().add(const Duration(hours: 2));
+  final today = nowInKigali();
+  return kigaliToUtc(DateTime(today.year, today.month, today.day + 1), kigali.hour, kigali.minute);
 }

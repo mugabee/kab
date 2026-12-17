@@ -17,6 +17,7 @@ enum NotificationKind {
   requestAccepted,
   requestDeclined,
   riderPaid,
+  rideAlert,
 }
 
 NotificationKind _kind(String k) => switch (k) {
@@ -31,6 +32,7 @@ NotificationKind _kind(String k) => switch (k) {
   'request_accepted' => NotificationKind.requestAccepted,
   'request_declined' => NotificationKind.requestDeclined,
   'rider_paid' => NotificationKind.riderPaid,
+  'ride_alert' => NotificationKind.rideAlert,
   _ => NotificationKind.rideCancelled,
 };
 

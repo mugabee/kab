@@ -83,7 +83,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/rides', builder: (context, state) => const MyRidesScreen()),
       GoRoute(path: '/payout', builder: (context, state) => const PayoutScreen()),
       GoRoute(path: '/rides/new', builder: (context, state) => const PostRideScreen()),
-      GoRoute(path: '/find', builder: (context, state) => const FindRideScreen()),
+      // With a RideSearch (from "Find this trip again"), the places and time come filled in.
+      GoRoute(
+        path: '/find',
+        builder: (context, state) => FindRideScreen(initial: state.extra is RideSearch ? state.extra! as RideSearch : null),
+      ),
       // Results and details need the search or ride they show; without it (e.g. after the app
       // restarts on that address) go back to "Where to?".
       GoRoute(

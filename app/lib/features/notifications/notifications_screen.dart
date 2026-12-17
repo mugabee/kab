@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../trips/places_repository.dart';
+import '../trips/trip_repository.dart' show RideSearch;
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
 import '../rides/money.dart';
@@ -89,13 +91,13 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   }
 }
 
-class _NotificationCard extends StatelessWidget {
+class _NotificationCard extends ConsumerWidget {
   const _NotificationCard({required this.n});
 
   final KabNotification n;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final name = n.actorName ?? '';
@@ -140,6 +142,10 @@ class _NotificationCard extends StatelessWidget {
         Icons.do_not_disturb_on_outlined,
         l10n.notifRequestDeclined,
       ),
+      NotificationKind.rideAlert => (
+        Icons.directions_car_outlined,
+        l10n.notifRideAlert(name, formatRwf(n.amountRwf ?? 0)),
+      ),
       NotificationKind.riderPaid => (
         Icons.payments_outlined,
         l10n.notifRiderPaid(name, formatRwf(n.amountRwf ?? 0)),
@@ -177,7 +183,9 @@ class _NotificationCard extends StatelessWidget {
                   child: const SizedBox(width: 10, height: 10),
                 ),
               ),
-        onTap: () => n.kind == NotificationKind.commissionDue
+        onTap: () => n.kind == NotificationKind.rideAlert
+            ? _openAlert(context, ref, n.rideId)
+            : n.kind == NotificationKind.commissionDue
             ? context.go('/') // the driver card on Home shows what he owes
             : context.push(
                 n.kind == NotificationKind.sos
@@ -188,5 +196,22 @@ class _NotificationCard extends StatelessWidget {
               ),
       ),
     );
+  }
+}
+
+/// A ride alert opens the search for the alert's route at the ride's time, so the new
+/// ride shows among the results. If the alert was removed since, "Where to?" opens.
+Future<void> _openAlert(BuildContext context, WidgetRef ref, String rideId) async {
+  RideSearch? search;
+  try {
+    search = await ref.read(placesRepositoryProvider).alertSearchFor(rideId);
+  } catch (_) {
+    search = null;
+  }
+  if (!context.mounted) return;
+  if (search == null) {
+    context.push('/find');
+  } else {
+    context.push('/find/results', extra: search);
   }
 }

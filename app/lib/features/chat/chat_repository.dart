@@ -73,6 +73,17 @@ class ChatRepository {
     ];
   }
 
+  /// Messages from others not read yet, per ride the person is on.
+  Future<Map<String, int>> unread() async {
+    final rows = await _client.rpc('my_unread_chats') as List;
+    return {
+      for (final r in rows.cast<Map<String, dynamic>>()) r['ride_id'] as String: r['unread'] as int,
+    };
+  }
+
+  /// Opening a ride's chat marks its messages read.
+  Future<void> markRead(String rideId) => _client.rpc('mark_chat_read', params: {'ride': rideId});
+
   Future<void> send(String rideId, String body) =>
       _client.rpc('send_ride_message', params: {'ride': rideId, 'body': body});
 
@@ -121,6 +132,10 @@ final rideChatProvider = StreamProvider.autoDispose
         yield await chat.messages(rideId);
       }
     });
+
+final unreadChatsProvider = FutureProvider.autoDispose<Map<String, int>>(
+  (ref) => ref.watch(chatRepositoryProvider).unread(),
+);
 
 final rideMembersProvider = FutureProvider.autoDispose
     .family<List<RideMember>, String>(

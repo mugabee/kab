@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/kigali_time.dart';
+import '../chat/chat_icon.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
 import '../profile/avatar.dart';
@@ -157,7 +158,7 @@ class _DriveScreenState extends ConsumerState<DriveScreen> {
               '/chat/${t.rideId}',
               extra: '${t.pickupLabel} → ${t.dropoffLabel}',
             ),
-      icon: const Icon(Icons.chat_bubble_outline),
+      icon: t == null ? const Icon(Icons.chat_bubble_outline) : ChatIcon(rideId: t.rideId),
     );
 
     if (t == null) {

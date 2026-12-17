@@ -607,6 +607,19 @@ class FakeChatRepository implements ChatRepository {
   @override
   Future<List<RideMember>> members(String rideId) async => List.of(membersList);
 
+  /// Unread messages per ride; opening a chat clears its count.
+  final unreadCounts = <String, int>{};
+  final readRides = <String>[];
+
+  @override
+  Future<Map<String, int>> unread() async => Map.of(unreadCounts);
+
+  @override
+  Future<void> markRead(String rideId) async {
+    readRides.add(rideId);
+    unreadCounts.remove(rideId);
+  }
+
   @override
   Stream<void> changes(String rideId) => _changes.stream;
 }
@@ -886,6 +899,30 @@ class FakePlacesRepository implements PlacesRepository {
 
   @override
   Future<List<RecentSearch>> recent() async => List.of(searches);
+
+  final alertsList = <RideAlert>[];
+  final createdAlerts = <RideSearch>[];
+  RideSearch? alertSearch; // what a ride alert notification opens
+
+  @override
+  Future<List<RideAlert>> alerts() async => List.of(alertsList);
+
+  @override
+  Future<void> createAlert(RideSearch search) async {
+    createdAlerts.add(search);
+    alertsList.add(RideAlert(
+      id: 'a${alertsList.length}',
+      pickupName: search.pickupName,
+      dropoffName: search.dropoffName,
+      leaveMinute: 450,
+    ));
+  }
+
+  @override
+  Future<void> removeAlert(String id) async => alertsList.removeWhere((a) => a.id == id);
+
+  @override
+  Future<RideSearch?> alertSearchFor(String rideId) async => alertSearch;
 
   @override
   Future<void> recordSearch(String pickupName, GeoPoint pickup, String dropoffName, GeoPoint dropoff) async {
