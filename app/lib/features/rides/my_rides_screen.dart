@@ -8,7 +8,8 @@ import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
 import '../profile/avatar.dart';
 import 'money.dart';
-import 'post_ride_screen.dart' show dateTimePickersProvider;
+import '../driver/commission_repository.dart' show owedFromError;
+import 'post_ride_screen.dart' show WeekdayChips, dateTimePickersProvider;
 import 'ride_repository.dart';
 import 'ride_time.dart';
 
@@ -489,6 +490,20 @@ class _SeriesCardState extends ConsumerState<_SeriesCard> {
     }
   }
 
+  Future<void> _edit() async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
+    final kept = await showModalBottomSheet<int>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _SeriesSheet(series: widget.series),
+    );
+    if (kept == null) return;
+    messenger.showSnackBar(SnackBar(content: Text(kept == 0 ? l10n.seriesUpdated : l10n.seriesUpdatedKept(kept))));
+    ref.invalidate(myRidesProvider);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -512,10 +527,150 @@ class _SeriesCardState extends ConsumerState<_SeriesCard> {
               ),
             ),
             TextButton(
+              key: Key('edit-series-${s.id}'),
+              onPressed: _busy ? null : _edit,
+              child: Text(l10n.editSeries),
+            ),
+            TextButton(
               key: Key('stop-series-${s.id}'),
               style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
               onPressed: _busy ? null : _stop,
               child: Text(l10n.stopSeries),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Editing a repeating ride: its days, time and seats. Upcoming rides nobody joined move to
+/// the new schedule; rides riders joined keep their time (the database decides).
+/// Pops with how many joined rides kept their old time.
+class _SeriesSheet extends ConsumerStatefulWidget {
+  const _SeriesSheet({required this.series});
+
+  final MySeries series;
+
+  @override
+  ConsumerState<_SeriesSheet> createState() => _SeriesSheetState();
+}
+
+class _SeriesSheetState extends ConsumerState<_SeriesSheet> {
+  late Set<int> _days = Set.of(widget.series.days);
+  late int _hour = widget.series.hour;
+  late int _minute = widget.series.minute;
+  late int _seats = widget.series.seats.clamp(1, widget.series.carSeats);
+  bool _busy = false;
+  String? _error;
+
+  MySeries get _s => widget.series;
+  bool get _changed =>
+      !(_days.length == _s.days.length && _days.containsAll(_s.days)) ||
+      _hour != _s.hour ||
+      _minute != _s.minute ||
+      _seats != _s.seats;
+
+  Future<void> _pickTime() async {
+    final picked = await ref.read(dateTimePickersProvider).time(context, initial: TimeOfDay(hour: _hour, minute: _minute));
+    if (picked != null) {
+      setState(() {
+        _hour = picked.hour;
+        _minute = picked.minute;
+      });
+    }
+  }
+
+  Future<void> _save() async {
+    final l10n = context.l10n;
+    if (_days.isEmpty) {
+      setState(() => _error = l10n.daysRequired);
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final kept = await ref
+          .read(rideRepositoryProvider)
+          .updateSeries(_s.id, days: _days, hour: _hour, minute: _minute, seats: _seats);
+      if (mounted) Navigator.of(context).pop(kept);
+    } catch (e) {
+      if (!mounted) return;
+      final owed = owedFromError(e);
+      setState(() {
+        _busy = false;
+        _error = owed != null
+            ? l10n.commissionBlocked(formatRwf(owed))
+            : switch (postRideProblem(e)) {
+                PostRideProblem.tooManySeats => l10n.tooManySeats(_s.carSeats),
+                _ => l10n.errorGeneric,
+              };
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('${_s.pickupLabel} → ${_s.dropoffLabel}', style: theme.textTheme.titleLarge),
+            const SizedBox(height: 16),
+            Text(l10n.repeatOn, style: theme.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            WeekdayChips(days: _days, onChanged: (days) => setState(() => _days = days)),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(child: Text(l10n.departureTimeLabel, style: theme.textTheme.titleMedium)),
+                OutlinedButton.icon(
+                  key: const Key('series-time'),
+                  onPressed: _busy ? null : _pickTime,
+                  icon: const Icon(Icons.schedule_outlined),
+                  label: Text('${_two(_hour)}:${_two(_minute)}'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(child: Text(l10n.seatsOffered, style: theme.textTheme.titleMedium)),
+                IconButton(
+                  key: const Key('series-seats-minus'),
+                  onPressed: _seats > 1 ? () => setState(() => _seats--) : null,
+                  icon: const Icon(Icons.remove_circle_outline),
+                ),
+                SizedBox(
+                  width: 32,
+                  child: Text('$_seats', key: const Key('series-seats-value'), textAlign: TextAlign.center, style: theme.textTheme.titleLarge),
+                ),
+                IconButton(
+                  key: const Key('series-seats-plus'),
+                  onPressed: _seats < _s.carSeats ? () => setState(() => _seats++) : null,
+                  icon: const Icon(Icons.add_circle_outline),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(l10n.seriesEditNote, style: theme.textTheme.bodySmall),
+            if (_error != null) ...[
+              const SizedBox(height: 12),
+              Text(_error!, key: const Key('series-error'), style: TextStyle(color: theme.colorScheme.error)),
+            ],
+            const SizedBox(height: 20),
+            FilledButton(
+              key: const Key('series-save'),
+              onPressed: _busy || !_changed ? null : _save,
+              child: _busy
+                  ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))
+                  : Text(l10n.saveChanges),
             ),
           ],
         ),

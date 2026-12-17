@@ -253,6 +253,8 @@ class MySeries {
     required this.days,
     required this.hour,
     required this.minute,
+    this.seats = 1,
+    this.carSeats = 7,
   });
 
   final String id;
@@ -261,6 +263,8 @@ class MySeries {
   final Set<int> days; // 1 = Monday ... 7 = Sunday
   final int hour; // Kigali time
   final int minute;
+  final int seats;
+  final int carSeats; // the car's passenger seats (the most it can offer)
 }
 
 /// Everything "Your rides" shows.
@@ -387,7 +391,7 @@ class RideRepository {
         .order('departure_at', ascending: true); // soonest first (the default is newest first)
     final series = await _client
         .from('ride_series')
-        .select('id, pickup_label, dropoff_label, repeat_days, departure_time')
+        .select('id, pickup_label, dropoff_label, repeat_days, departure_time, seats_offered, vehicles(passenger_seats)')
         .eq('driver_id', _userId)
         .eq('is_active', true)
         .order('departure_time', ascending: true);
@@ -420,6 +424,8 @@ class RideRepository {
             // Postgres sends a time as "07:00:00".
             hour: int.parse((s['departure_time'] as String).substring(0, 2)),
             minute: int.parse((s['departure_time'] as String).substring(3, 5)),
+            seats: s['seats_offered'] as int,
+            carSeats: (s['vehicles'] as Map<String, dynamic>)['passenger_seats'] as int,
           ),
       ],
       minNoticeMinutes: settings['min_notice_minutes'] as int,
@@ -494,6 +500,19 @@ class RideRepository {
   /// Cancels a ride. A cancelled ride can't be reopened (the database refuses).
   Future<void> cancelRide(String rideId) =>
       _client.from('rides').update({'status': 'cancelled'}).eq('id', rideId);
+
+  /// Changes a repeating ride's days, time (Kigali) and seats (see update_series() in the
+  /// database). Upcoming rides nobody joined move to the new schedule; rides riders have
+  /// joined keep their time. Returns how many joined rides kept their old day or time.
+  Future<int> updateSeries(String seriesId, {required Set<int> days, required int hour, required int minute, required int seats}) async {
+    final kept = await _client.rpc('update_series', params: {
+      'series': seriesId,
+      'new_time': '${_two(hour)}:${_two(minute)}',
+      'new_days': days.toList()..sort(),
+      'new_seats': seats,
+    });
+    return kept as int;
+  }
 
   /// Stops a repeating ride: no more rides are added at night, and its upcoming
   /// rides are cancelled. Stopping first means the nightly job can't add a new one in between.

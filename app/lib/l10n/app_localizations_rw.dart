@@ -461,7 +461,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get seriesTimeNote =>
-      'Uru rugendo rusubirwamo buri cyumweru. Kugira ngo uhindure isaha, hagarika urugendo rusubirwamo maze utangaze urundi.';
+      'Uru rugendo rusubirwamo buri cyumweru. Kugira ngo uhindure isaha cyangwa iminsi, kanda Hindura munsi y\'Ingendo zisubirwamo.';
 
   @override
   String get saveChanges => 'Bika impinduka';
@@ -1558,4 +1558,25 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get showRides => 'Erekana ingendo';
+
+  @override
+  String get editSeries => 'Hindura';
+
+  @override
+  String get repeatOn => 'Bisubirwamo ku minsi';
+
+  @override
+  String get departureTimeLabel => 'Igihe cyo guhaguruka (isaha y\'i Kigali)';
+
+  @override
+  String get seriesEditNote =>
+      'Ingendo zitarimo abagenzi zimukira ku minsi n\'isaha bishya. Ingendo abagenzi bamaze kwiyandikishamo zigumana isaha yazo.';
+
+  @override
+  String get seriesUpdated => 'Urugendo rusubirwamo rwabitswe';
+
+  @override
+  String seriesUpdatedKept(int count) {
+    return 'Byabitswe. Ingendo $count abagenzi biyandikishijemo zigumana isaha yazo.';
+  }
 }

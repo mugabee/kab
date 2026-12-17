@@ -218,4 +218,62 @@ void main() {
     expect(find.byKey(const Key('ride-b1')), findsNothing);
     expect(find.byKey(const Key('ride-a')), findsOneWidget, reason: 'one-off rides stay');
   });
+
+  testWidgets('the driver edits a repeating ride\'s days, time and seats', (tester) async {
+    rides.mySeries.add(const MySeries(
+      id: 'series-1',
+      pickupLabel: 'Kimironko',
+      dropoffLabel: 'Town',
+      days: {1, 2, 3, 4, 5},
+      hour: 7,
+      minute: 0,
+      seats: 3,
+      carSeats: 3,
+    ));
+    rides.keptAfterSeriesUpdate = 1;
+    pickedTime = const TimeOfDay(hour: 7, minute: 30);
+    await openMyRides(tester);
+    await tap(tester, 'edit-series-series-1');
+
+    // Nothing changed yet: Save is off. Seats stop at the car's seats.
+    expect(tester.widget<FilledButton>(find.byKey(const Key('series-save'))).onPressed, isNull);
+    expect(tester.widget<IconButton>(find.byKey(const Key('series-seats-plus'))).onPressed, isNull);
+
+    await tap(tester, 'day-5'); // no more Fridays
+    await tap(tester, 'series-time');
+    await tap(tester, 'series-seats-minus');
+    await tap(tester, 'series-save');
+
+    final saved = rides.seriesUpdates.single;
+    expect(saved.id, 'series-1');
+    expect(saved.days, {1, 2, 3, 4});
+    expect((saved.hour, saved.minute, saved.seats), (7, 30, 2));
+    expect(find.text('Saved. 1 ride riders joined keeps its old time.'), findsOneWidget);
+  });
+
+  testWidgets('a repeating ride needs at least one day, and a driver who owes KAB is told why', (tester) async {
+    rides.mySeries.add(const MySeries(
+      id: 'series-1',
+      pickupLabel: 'Kimironko',
+      dropoffLabel: 'Town',
+      days: {1},
+      hour: 7,
+      minute: 0,
+      seats: 2,
+      carSeats: 3,
+    ));
+    rides.updateSeriesError = const PostgrestException(message: 'You owe KAB 25000 RWF.', code: 'KB001', details: '25000');
+    await openMyRides(tester);
+    await tap(tester, 'edit-series-series-1');
+
+    await tap(tester, 'day-1'); // no day left
+    await tap(tester, 'series-save');
+    expect(find.text('Choose at least one day.'), findsOneWidget);
+    expect(rides.seriesUpdates, isEmpty);
+
+    await tap(tester, 'day-2');
+    await tap(tester, 'series-save');
+    expect(find.byKey(const Key('series-error')), findsOneWidget);
+    expect(find.textContaining('You owe KAB 25,000 RWF'), findsOneWidget);
+  });
 }

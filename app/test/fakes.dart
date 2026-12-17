@@ -247,6 +247,9 @@ class FakeRideRepository implements RideRepository {
   final updates = <({String id, int seats, DateTime? departureAt})>[];
   final cancelled = <String>[];
   final stopped = <String>[];
+  final seriesUpdates = <({String id, Set<int> days, int hour, int minute, int seats})>[];
+  int keptAfterSeriesUpdate = 0;
+  Object? updateSeriesError;
   PostgrestException? updateError; // makes updateRide() fail like the database would
 
   @override
@@ -354,6 +357,13 @@ class FakeRideRepository implements RideRepository {
   Future<void> cancelRide(String rideId) async {
     cancelled.add(rideId);
     myRides.removeWhere((r) => r.id == rideId);
+  }
+
+  @override
+  Future<int> updateSeries(String seriesId, {required Set<int> days, required int hour, required int minute, required int seats}) async {
+    if (updateSeriesError != null) throw updateSeriesError!;
+    seriesUpdates.add((id: seriesId, days: days, hour: hour, minute: minute, seats: seats));
+    return keptAfterSeriesUpdate;
   }
 
   @override

@@ -857,7 +857,7 @@ abstract class AppLocalizations {
   /// No description provided for @seriesTimeNote.
   ///
   /// In en, this message translates to:
-  /// **'This ride repeats every week. To change its time, stop the repeating ride and post a new one.'**
+  /// **'This ride repeats every week. To change its time or days, use Edit under Repeating rides.'**
   String get seriesTimeNote;
 
   /// No description provided for @saveChanges.
@@ -2611,6 +2611,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show rides'**
   String get showRides;
+
+  /// No description provided for @editSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get editSeries;
+
+  /// No description provided for @repeatOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat on'**
+  String get repeatOn;
+
+  /// No description provided for @departureTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaves at (Kigali time)'**
+  String get departureTimeLabel;
+
+  /// No description provided for @seriesEditNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming rides nobody has joined move to the new days and time. Rides riders have joined keep their time.'**
+  String get seriesEditNote;
+
+  /// No description provided for @seriesUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating ride saved'**
+  String get seriesUpdated;
+
+  /// No description provided for @seriesUpdatedKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Saved. 1 ride riders joined keeps its old time.} other{Saved. {count} rides riders joined keep their old time.}}'**
+  String seriesUpdatedKept(int count);
 }
 
 class _AppLocalizationsDelegate

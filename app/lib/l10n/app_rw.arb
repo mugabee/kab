@@ -232,7 +232,7 @@
   "@everyDays": {"description": "TODO(rw): please check"},
   "seatsCount": "{count, plural, =1{Umwanya 1} other{Imyanya {count}}}",
   "@seatsCount": {"description": "TODO(rw): please check"},
-  "seriesTimeNote": "Uru rugendo rusubirwamo buri cyumweru. Kugira ngo uhindure isaha, hagarika urugendo rusubirwamo maze utangaze urundi.",
+  "seriesTimeNote": "Uru rugendo rusubirwamo buri cyumweru. Kugira ngo uhindure isaha cyangwa iminsi, kanda Hindura munsi y'Ingendo zisubirwamo.",
   "@seriesTimeNote": {"description": "TODO(rw): please check"},
   "saveChanges": "Bika impinduka",
   "@saveChanges": {"description": "TODO(rw): please check"},
@@ -818,5 +818,17 @@
   "clearFilters": "Kuraho muyunguruzi",
   "@clearFilters": {"description": "TODO(rw): please check"},
   "showRides": "Erekana ingendo",
-  "@showRides": {"description": "TODO(rw): please check"}
+  "@showRides": {"description": "TODO(rw): please check"},
+  "editSeries": "Hindura",
+  "@editSeries": {"description": "TODO(rw): please check"},
+  "repeatOn": "Bisubirwamo ku minsi",
+  "@repeatOn": {"description": "TODO(rw): please check"},
+  "departureTimeLabel": "Igihe cyo guhaguruka (isaha y'i Kigali)",
+  "@departureTimeLabel": {"description": "TODO(rw): please check"},
+  "seriesEditNote": "Ingendo zitarimo abagenzi zimukira ku minsi n'isaha bishya. Ingendo abagenzi bamaze kwiyandikishamo zigumana isaha yazo.",
+  "@seriesEditNote": {"description": "TODO(rw): please check"},
+  "seriesUpdated": "Urugendo rusubirwamo rwabitswe",
+  "@seriesUpdated": {"description": "TODO(rw): please check"},
+  "seriesUpdatedKept": "Byabitswe. Ingendo {count} abagenzi biyandikishijemo zigumana isaha yazo.",
+  "@seriesUpdatedKept": {"description": "TODO(rw): please check"}
 }

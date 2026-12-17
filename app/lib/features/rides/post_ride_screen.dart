@@ -370,7 +370,7 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
         ),
         const SizedBox(height: 12),
         if (_repeat) ...[
-          _WeekdayChips(days: _days, onChanged: (days) => setState(() => _days = days)),
+          WeekdayChips(days: _days, onChanged: (days) => setState(() => _days = days)),
           const SizedBox(height: 8),
         ],
         Row(
@@ -624,8 +624,8 @@ class _FuelSheetState extends State<_FuelSheet> {
 }
 
 /// Monday to Sunday, each on or off. At least one must stay on (the screen says so if not).
-class _WeekdayChips extends StatelessWidget {
-  const _WeekdayChips({required this.days, required this.onChanged});
+class WeekdayChips extends StatelessWidget {
+  const WeekdayChips({super.key, required this.days, required this.onChanged});
 
   final Set<int> days;
   final ValueChanged<Set<int>> onChanged;

@@ -457,7 +457,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seriesTimeNote =>
-      'This ride repeats every week. To change its time, stop the repeating ride and post a new one.';
+      'This ride repeats every week. To change its time or days, use Edit under Repeating rides.';
 
   @override
   String get saveChanges => 'Save changes';
@@ -1552,4 +1552,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get showRides => 'Show rides';
+
+  @override
+  String get editSeries => 'Edit';
+
+  @override
+  String get repeatOn => 'Repeat on';
+
+  @override
+  String get departureTimeLabel => 'Leaves at (Kigali time)';
+
+  @override
+  String get seriesEditNote =>
+      'Upcoming rides nobody has joined move to the new days and time. Rides riders have joined keep their time.';
+
+  @override
+  String get seriesUpdated => 'Repeating ride saved';
+
+  @override
+  String seriesUpdatedKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Saved. $count rides riders joined keep their old time.',
+      one: 'Saved. 1 ride riders joined keeps its old time.',
+    );
+    return '$_temp0';
+  }
 }
