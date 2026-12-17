@@ -70,6 +70,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.byKey(const Key('sign-out-button')), 200,
         scrollable: find.byType(Scrollable).first);
+    // Fully in view: a button only partly shown above "Save name" would get the tap.
+    await tester.ensureVisible(find.byKey(const Key('sign-out-button')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('sign-out-button')));
     await tester.pumpAndSettle();
     expect(find.text('Enter your phone number'), findsOneWidget);
