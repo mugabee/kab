@@ -657,5 +657,9 @@
   "deleteAccountBody": "This can't be undone.\n\nDeleted: your name, photo, About, ride preferences, phone number and email, payment accounts, driver documents, saved places, alerts, chat messages and rating comments. Your upcoming bookings and rides are cancelled.\n\nKept without your name, because others' records need them: past trips and their amounts, what a driver owes KAB, star ratings, and safety reports.\n\nYou can sign up again later with the same phone or email, as a new account.",
   "deleteAccountConfirm": "Delete my account",
   "accountDeleted": "Your account was deleted.",
-  "deleteAccountDuringTrip": "Finish your trip first, then delete your account."
+  "deleteAccountDuringTrip": "Finish your trip first, then delete your account.",
+  "privacyPolicy": "Privacy policy",
+  "termsOfUse": "Terms of use",
+  "agreeToTerms": "By continuing, you agree to KAB's terms of use and privacy policy.",
+  "legalEnglishOnly": "This document is in English for now. A Kinyarwanda version is coming."
 }

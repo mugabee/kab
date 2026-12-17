@@ -1967,4 +1967,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteAccountDuringTrip =>
       'Finish your trip first, then delete your account.';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get termsOfUse => 'Terms of use';
+
+  @override
+  String get agreeToTerms =>
+      'By continuing, you agree to KAB\'s terms of use and privacy policy.';
+
+  @override
+  String get legalEnglishOnly =>
+      'This document is in English for now. A Kinyarwanda version is coming.';
 }

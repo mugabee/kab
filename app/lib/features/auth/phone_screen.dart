@@ -149,6 +149,24 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
             }),
           ),
         ),
+        const SizedBox(height: 16),
+        // Signing up means agreeing to the terms; both documents open without an account.
+        Text(l10n.agreeToTerms, style: theme.textTheme.bodySmall),
+        Wrap(
+          spacing: 8,
+          children: [
+            TextButton(
+              key: const Key('sign-in-terms'),
+              onPressed: () => context.push('/legal/terms'),
+              child: Text(l10n.termsOfUse),
+            ),
+            TextButton(
+              key: const Key('sign-in-privacy'),
+              onPressed: () => context.push('/legal/privacy'),
+              child: Text(l10n.privacyPolicy),
+            ),
+          ],
+        ),
       ],
     );
   }

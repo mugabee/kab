@@ -1036,5 +1036,13 @@
   "accountDeleted": "Konti yawe yasibwe.",
   "@accountDeleted": {"description": "TODO(rw): please check"},
   "deleteAccountDuringTrip": "Banza urangize urugendo, hanyuma usibe konti yawe.",
-  "@deleteAccountDuringTrip": {"description": "TODO(rw): please check"}
+  "@deleteAccountDuringTrip": {"description": "TODO(rw): please check"},
+  "privacyPolicy": "Politiki y'ibanga",
+  "@privacyPolicy": {"description": "TODO(rw): please check"},
+  "termsOfUse": "Amabwiriza y'ikoreshwa",
+  "@termsOfUse": {"description": "TODO(rw): please check"},
+  "agreeToTerms": "Ukomeje, uba wemeye amabwiriza y'ikoreshwa na politiki y'ibanga bya KAB.",
+  "@agreeToTerms": {"description": "TODO(rw): please check"},
+  "legalEnglishOnly": "Iyi nyandiko iri mu Cyongereza ubu. Iy'Ikinyarwanda iri hafi.",
+  "@legalEnglishOnly": {"description": "TODO(rw): please check"}
 }

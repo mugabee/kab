@@ -90,6 +90,8 @@ flutter:
     - assets/fonts/Inter-OFL.txt
     - assets/fonts/PlayfairDisplay-OFL.txt
     - assets/licenses/MOTIS-MIT.txt
+    - assets/legal/privacy-policy.md
+    - assets/legal/terms-of-use.md
 
   # To add assets to your application, add an assets section, like this:
   # assets:

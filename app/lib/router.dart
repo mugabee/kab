@@ -9,6 +9,7 @@ import 'features/admin/admin_screens.dart';
 import 'features/auth/code_screen.dart';
 import 'features/auth/intro_screen.dart';
 import 'features/wallet/wallet_screen.dart';
+import 'features/about/legal_screen.dart';
 import 'features/chat/chat_screen.dart';
 import 'features/driver/become_driver_screen.dart';
 import 'features/home/home_screen.dart';
@@ -49,6 +50,8 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final here = state.matchedLocation;
       final onSignIn = here.startsWith('/sign-in');
+      // The privacy policy and terms open with or without an account.
+      if (here.startsWith('/legal/')) return null;
 
       if (!ref.read(signedInProvider)) return onSignIn ? null : '/sign-in';
 
@@ -69,6 +72,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/profile', builder: (context, state) => const ProfileScreen()),
       GoRoute(path: '/about', builder: (context, state) => const AboutScreen()),
       GoRoute(path: '/wallet', builder: (context, state) => const WalletScreen()),
+      GoRoute(path: '/legal/privacy', builder: (context, state) => const LegalScreen(doc: LegalDoc.privacy)),
+      GoRoute(path: '/legal/terms', builder: (context, state) => const LegalScreen(doc: LegalDoc.terms)),
       // Adding a phone or email to the account: the code sent to it.
       GoRoute(
         path: '/account/code',

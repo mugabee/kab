@@ -3265,6 +3265,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finish your trip first, then delete your account.'**
   String get deleteAccountDuringTrip;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @termsOfUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get termsOfUse;
+
+  /// No description provided for @agreeToTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing, you agree to KAB\'s terms of use and privacy policy.'**
+  String get agreeToTerms;
+
+  /// No description provided for @legalEnglishOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This document is in English for now. A Kinyarwanda version is coming.'**
+  String get legalEnglishOnly;
 }
 
 class _AppLocalizationsDelegate

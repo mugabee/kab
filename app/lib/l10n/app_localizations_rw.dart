@@ -1958,4 +1958,18 @@ class AppLocalizationsRw extends AppLocalizations {
   @override
   String get deleteAccountDuringTrip =>
       'Banza urangize urugendo, hanyuma usibe konti yawe.';
+
+  @override
+  String get privacyPolicy => 'Politiki y\'ibanga';
+
+  @override
+  String get termsOfUse => 'Amabwiriza y\'ikoreshwa';
+
+  @override
+  String get agreeToTerms =>
+      'Ukomeje, uba wemeye amabwiriza y\'ikoreshwa na politiki y\'ibanga bya KAB.';
+
+  @override
+  String get legalEnglishOnly =>
+      'Iyi nyandiko iri mu Cyongereza ubu. Iy\'Ikinyarwanda iri hafi.';
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -72,6 +73,20 @@ class AboutScreen extends ConsumerWidget {
         const SizedBox(height: 8),
         Text(l10n.helpBody),
         const SizedBox(height: 24),
+        OutlinedButton.icon(
+          key: const Key('privacy-button'),
+          onPressed: () => context.push('/legal/privacy'),
+          icon: const Icon(Icons.privacy_tip_outlined),
+          label: Text(l10n.privacyPolicy),
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          key: const Key('terms-button'),
+          onPressed: () => context.push('/legal/terms'),
+          icon: const Icon(Icons.gavel_outlined),
+          label: Text(l10n.termsOfUse),
+        ),
+        const SizedBox(height: 12),
         OutlinedButton.icon(
           key: const Key('licences-button'),
           onPressed: () => showLicensePage(context: context, applicationName: 'KAB'),
