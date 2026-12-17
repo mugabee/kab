@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'features/driver/payout_screen.dart';
 import 'features/admin/admin_screens.dart';
 import 'features/auth/code_screen.dart';
 import 'features/auth/phone_screen.dart';
@@ -64,6 +65,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/profile', builder: (context, state) => const ProfileScreen()),
       GoRoute(path: '/driver/apply', builder: (context, state) => const BecomeDriverScreen()),
       GoRoute(path: '/rides', builder: (context, state) => const MyRidesScreen()),
+      GoRoute(path: '/payout', builder: (context, state) => const PayoutScreen()),
       GoRoute(path: '/rides/new', builder: (context, state) => const PostRideScreen()),
       GoRoute(path: '/find', builder: (context, state) => const FindRideScreen()),
       // Results and details need the search or ride they show; without it (e.g. after the app

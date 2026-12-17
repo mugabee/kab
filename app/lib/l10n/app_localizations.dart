@@ -1253,7 +1253,7 @@ abstract class AppLocalizations {
   /// No description provided for @payDriverDirectly.
   ///
   /// In en, this message translates to:
-  /// **'Pay {name} directly after the ride, by MoMo or cash.'**
+  /// **'Pay {name} directly after the ride.'**
   String payDriverDirectly(String name);
 
   /// No description provided for @tripFuelTotal.
@@ -1691,7 +1691,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripPayNow.
   ///
   /// In en, this message translates to:
-  /// **'Pay {name} {amount} directly, by MoMo or cash.'**
+  /// **'Pay {name} {amount} directly.'**
   String tripPayNow(String name, String amount);
 
   /// No description provided for @payMomo.
@@ -2113,6 +2113,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Leave'**
   String get discardApplication;
+
+  /// No description provided for @payoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How riders pay you'**
+  String get payoutTitle;
+
+  /// No description provided for @payoutIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Riders who travelled with you see these after the trip, to pay you directly. Nobody else sees them.'**
+  String get payoutIntro;
+
+  /// No description provided for @payoutNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a MoMo number or a bank account, or accept cash, so riders know how to pay you.'**
+  String get payoutNone;
+
+  /// No description provided for @payoutAcceptsCash.
+  ///
+  /// In en, this message translates to:
+  /// **'I accept cash'**
+  String get payoutAcceptsCash;
+
+  /// No description provided for @payoutAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add MoMo or bank account'**
+  String get payoutAdd;
+
+  /// No description provided for @payBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get payBank;
+
+  /// No description provided for @markPaidBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by bank'**
+  String get markPaidBank;
+
+  /// No description provided for @payoutMomoNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'MoMo number'**
+  String get payoutMomoNumber;
+
+  /// No description provided for @payoutBankName.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank name'**
+  String get payoutBankName;
+
+  /// No description provided for @payoutAccountName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name on the account'**
+  String get payoutAccountName;
+
+  /// No description provided for @payoutAccountNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Account number'**
+  String get payoutAccountNumber;
+
+  /// No description provided for @payoutMomoInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a Rwandan mobile number, like 078 123 4567.'**
+  String get payoutMomoInvalid;
+
+  /// No description provided for @payoutBankInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the account number: letters, digits and dashes only.'**
+  String get payoutBankInvalid;
+
+  /// No description provided for @payoutNameInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the name on the account.'**
+  String get payoutNameInvalid;
+
+  /// No description provided for @payoutBankNameInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the bank\'s name.'**
+  String get payoutBankNameInvalid;
+
+  /// No description provided for @payoutRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get payoutRemove;
+
+  /// No description provided for @payoutRemoveQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this account?'**
+  String get payoutRemoveQuestion;
+
+  /// No description provided for @payoutLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to 5 accounts.'**
+  String get payoutLimit;
+
+  /// No description provided for @payoutDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is already on your list.'**
+  String get payoutDuplicate;
+
+  /// No description provided for @tripPayWays.
+  ///
+  /// In en, this message translates to:
+  /// **'Ways to pay {name}'**
+  String tripPayWays(String name);
+
+  /// No description provided for @copyNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy number'**
+  String get copyNumber;
+
+  /// No description provided for @numberCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Number copied'**
+  String get numberCopied;
 }
 
 class _AppLocalizationsDelegate

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:kab/app.dart';
 import 'package:kab/features/driver/driver_repository.dart';
+import 'package:kab/features/driver/payout_repository.dart';
 import 'package:kab/features/rides/ride_repository.dart';
 import 'package:kab/features/trips/trip_repository.dart';
 
@@ -12,11 +13,13 @@ import 'fakes.dart';
 void main() {
   late FakeRideRepository rides;
   late FakeTripRepository trips;
+  late FakePayoutRepository payouts;
 
   // A ride leaving in 10 minutes (it can be started) with Aline and Eric on it.
   setUp(() {
     rides = FakeRideRepository();
     trips = FakeTripRepository();
+    payouts = FakePayoutRepository();
     final departure = DateTime.now().toUtc().add(const Duration(minutes: 10));
     rides.myRides.add(
       MyRide(
@@ -51,6 +54,7 @@ void main() {
         ),
         rides: rides,
         trips: trips,
+        payouts: payouts,
       ),
     );
     addTearDown(container.dispose);
@@ -163,8 +167,9 @@ void main() {
     await tap(tester, 'paid-momo-b1');
     expect(rides.paid, {'b1': 'momo'});
     expect(find.text('Paid · MoMo'), findsOneWidget);
-    await tap(tester, 'paid-cash-b2');
-    expect(find.text('Paid · Cash'), findsOneWidget);
+    await tap(tester, 'paid-bank-b2');
+    expect(rides.paid, {'b1': 'momo', 'b2': 'bank'});
+    expect(find.text('Paid · Bank'), findsOneWidget);
   });
 
   testWidgets('a trip that charged shares keeps its payment note after the setting changes', (tester) async {
@@ -180,6 +185,7 @@ void main() {
     expect(find.text('Free during the beta: nothing to pay.'), findsNothing);
     expect(find.byKey(const Key('paid-momo-b1')), findsOneWidget, reason: 'Aline still owes 400 RWF');
   });
+
 
   testWidgets('a ride far in the future cannot be started yet', (tester) async {
     final later = DateTime.now().toUtc().add(const Duration(days: 1));
@@ -250,11 +256,26 @@ void main() {
     trips.bookings.add(
       booking(rideStatus: RideStatus.completed, boarded: true, finalShare: 400),
     );
+    payouts.options['b1'] = const [
+      PayoutAccount(
+        kind: PayoutKind.momo,
+        accountName: 'Jean Habimana',
+        accountNumber: '0781234567',
+      ),
+      PayoutAccount(
+        kind: PayoutKind.bank,
+        bankName: 'Bank of Kigali',
+        accountName: 'Jean Habimana',
+        accountNumber: '00012345678',
+      ),
+      PayoutAccount(kind: PayoutKind.cash),
+    ];
     await open(tester, path: '/trips');
-    expect(
-      find.text('Pay Jean 400 RWF directly, by MoMo or cash.'),
-      findsOneWidget,
-    );
+    expect(find.text('Pay Jean 400 RWF directly.'), findsOneWidget);
+    expect(find.text('Ways to pay Jean'), findsOneWidget);
+    expect(find.text('MoMo · 078 123 4567'), findsOneWidget);
+    expect(find.text('Bank of Kigali · 00012345678'), findsOneWidget);
+    expect(find.byKey(const Key('pay-option-cash-cash')), findsOneWidget);
   });
 
   testWidgets('a paid trip says so', (tester) async {

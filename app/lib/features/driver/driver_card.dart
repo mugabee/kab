@@ -84,6 +84,12 @@ class DriverCard extends ConsumerWidget {
                 runSpacing: 8,
                 children: [
                   if (app?.status == DriverStatus.approved)
+                    TextButton(
+                      key: const Key('payout-button'),
+                      onPressed: () => context.push('/payout'),
+                      child: Text(l10n.payoutTitle),
+                    ),
+                  if (app?.status == DriverStatus.approved)
                     OutlinedButton(
                       key: const Key('my-rides-button'),
                       onPressed: () => context.push('/rides'),

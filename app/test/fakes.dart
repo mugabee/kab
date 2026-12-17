@@ -5,6 +5,7 @@ import 'dart:ui' show Rect;
 
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthException, PostgrestException;
+import 'package:kab/features/driver/payout_repository.dart';
 import 'package:kab/features/admin/admin_repository.dart';
 import 'package:kab/features/auth/auth_repository.dart';
 import 'package:kab/features/driver/driver_repository.dart';
@@ -536,8 +537,10 @@ List<Override> fakeServer(
   FakeCarTracker? tracker,
   FakePhoneActions? phone,
   FakeMyLocation? location,
+  FakePayoutRepository? payouts,
 }) =>
     [
+      payoutRepositoryProvider.overrideWithValue(payouts ?? FakePayoutRepository()),
       myLocationProvider.overrideWithValue(location ?? FakeMyLocation()),
       tripSafetyRepositoryProvider.overrideWithValue(safetyTrips ?? FakeTripSafetyRepository()),
       carTrackerProvider.overrideWithValue(tracker ?? FakeCarTracker()),
@@ -555,6 +558,45 @@ List<Override> fakeServer(
       serverReachableProvider.overrideWith((ref) async => reachable),
       signedOutLanguageProvider.overrideWith(() => SignedOutLanguage(initial: signedOutLanguage)),
     ];
+
+/// Payment accounts in memory. [options] is what riders see after a trip, by booking id.
+class FakePayoutRepository implements PayoutRepository {
+  final accounts = <PayoutAccount>[];
+  final options = <String, List<PayoutAccount>>{};
+  bool cash = true;
+  int _next = 0;
+
+  @override
+  Future<List<PayoutAccount>> mine() async => List.of(accounts);
+
+  @override
+  Future<void> add({
+    required PayoutKind kind,
+    String? bankName,
+    required String accountName,
+    required String accountNumber,
+  }) async => accounts.add(
+    PayoutAccount(
+      id: 'a${_next++}',
+      kind: kind,
+      bankName: bankName,
+      accountName: accountName,
+      accountNumber: accountNumber,
+    ),
+  );
+
+  @override
+  Future<void> delete(String id) async => accounts.removeWhere((a) => a.id == id);
+
+  @override
+  Future<bool> acceptsCash() async => cash;
+
+  @override
+  Future<void> setAcceptsCash(bool accepts) async => cash = accepts;
+
+  @override
+  Future<List<PayoutAccount>> tripOptions(String bookingId) async => options[bookingId] ?? const [];
+}
 
 /// Ratings in memory: remembers what was sent.
 class FakeRatingRepository implements RatingRepository {

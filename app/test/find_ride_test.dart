@@ -131,7 +131,7 @@ void main() {
     final share = tester.widget<Text>(find.byKey(const Key('details-share')));
     expect(share.data, '750 RWF');
     expect(share.style?.fontSize, 40, reason: 'the fuel share is the biggest number');
-    expect(find.text('Pay Jean directly after the ride, by MoMo or cash.'), findsOneWidget);
+    expect(find.text('Pay Jean directly after the ride.'), findsOneWidget);
 
     await tap(tester, 'reserve-seat');
     expect(find.text('Your trips'), findsOneWidget);

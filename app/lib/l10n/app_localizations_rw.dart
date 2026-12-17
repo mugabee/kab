@@ -732,7 +732,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String payDriverDirectly(String name) {
-    return 'Wishyura $name nyuma y\'urugendo, kuri MoMo cyangwa mu ntoki.';
+    return 'Wishyura $name nyuma y\'urugendo.';
   }
 
   @override
@@ -1003,7 +1003,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String tripPayNow(String name, String amount) {
-    return 'Ishyura $name $amount ubwawe, kuri MoMo cyangwa mu ntoki.';
+    return 'Ishyura $name $amount ubwawe.';
   }
 
   @override
@@ -1263,4 +1263,76 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get discardApplication => 'Vamo';
+
+  @override
+  String get payoutTitle => 'Uko abagenzi bakwishyura';
+
+  @override
+  String get payoutIntro =>
+      'Abagenzi mwagendanye ni bo bonyine babibona nyuma y\'urugendo, kugira ngo bakwishyure. Nta wundi ubibona.';
+
+  @override
+  String get payoutNone =>
+      'Ongeraho nimero ya MoMo cyangwa konti ya banki, cyangwa wemere amafaranga mu ntoki, kugira ngo abagenzi bamenye uko bakwishyura.';
+
+  @override
+  String get payoutAcceptsCash => 'Nemera amafaranga mu ntoki';
+
+  @override
+  String get payoutAdd => 'Ongeraho MoMo cyangwa konti ya banki';
+
+  @override
+  String get payBank => 'Banki';
+
+  @override
+  String get markPaidBank => 'Yishyuye kuri banki';
+
+  @override
+  String get payoutMomoNumber => 'Nimero ya MoMo';
+
+  @override
+  String get payoutBankName => 'Izina rya banki';
+
+  @override
+  String get payoutAccountName => 'Amazina ari kuri konti';
+
+  @override
+  String get payoutAccountNumber => 'Nimero ya konti';
+
+  @override
+  String get payoutMomoInvalid =>
+      'Andika nimero ya telefoni yo mu Rwanda, nka 078 123 4567.';
+
+  @override
+  String get payoutBankInvalid =>
+      'Andika nimero ya konti: inyuguti, imibare n\'akarongo gusa.';
+
+  @override
+  String get payoutNameInvalid => 'Andika amazina ari kuri konti.';
+
+  @override
+  String get payoutBankNameInvalid => 'Andika izina rya banki.';
+
+  @override
+  String get payoutRemove => 'Kuraho';
+
+  @override
+  String get payoutRemoveQuestion => 'Ukureho iyi konti?';
+
+  @override
+  String get payoutLimit => 'Ushobora kongeraho konti 5 gusa.';
+
+  @override
+  String get payoutDuplicate => 'Iyi konti isanzwe iri ku rutonde rwawe.';
+
+  @override
+  String tripPayWays(String name) {
+    return 'Uburyo bwo kwishyura $name';
+  }
+
+  @override
+  String get copyNumber => 'Koporora nimero';
+
+  @override
+  String get numberCopied => 'Nimero yakoporowe';
 }

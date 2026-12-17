@@ -8,6 +8,7 @@ import '../profile/avatar.dart';
 import '../ratings/rating_widgets.dart';
 import '../rides/money.dart';
 import '../rides/ride_time.dart';
+import 'pay_options.dart';
 import 'ride_widgets.dart';
 import 'trip_repository.dart';
 
@@ -306,7 +307,7 @@ class _TripCardState extends ConsumerState<_TripCard> {
                     : _b.paidMethod != null
                     ? l10n.tripPaid(
                         formatRwf(_b.finalShare!),
-                        _b.paidMethod == 'momo' ? l10n.payMomo : l10n.payCash,
+                        switch (_b.paidMethod) { 'momo' => l10n.payMomo, 'bank' => l10n.payBank, _ => l10n.payCash },
                       )
                     : l10n.tripPayNow(_b.driverFirstName, formatRwf(_b.finalShare!)),
                 key: Key('trip-result-${_b.bookingId}'),
@@ -314,6 +315,7 @@ class _TripCardState extends ConsumerState<_TripCard> {
                     ? theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.secondary)
                     : muted,
               ),
+              if (_b.owes) PayOptions(bookingId: _b.bookingId, driverFirstName: _b.driverFirstName),
               // After the trip, a rider who was on board rates the driver once.
               if (_b.canRate) ...[
                 const SizedBox(height: 12),

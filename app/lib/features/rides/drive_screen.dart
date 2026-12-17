@@ -322,7 +322,7 @@ class _RiderRow extends StatelessWidget {
       ),
       TripStage.completed when rider.paidMethod != null => _Done(
         text: l10n.paidBy(
-          rider.paidMethod == 'momo' ? l10n.payMomo : l10n.payCash,
+          switch (rider.paidMethod) { 'momo' => l10n.payMomo, 'bank' => l10n.payBank, _ => l10n.payCash },
         ),
       ),
       TripStage.completed when (rider.finalShare ?? 0) == 0 => _Done(
@@ -379,6 +379,11 @@ class _RiderRow extends StatelessWidget {
                     key: Key('paid-momo-${rider.bookingId}'),
                     onPressed: busy ? null : () => onPaid('momo'),
                     child: Text(l10n.markPaidMomo),
+                  ),
+                  OutlinedButton(
+                    key: Key('paid-bank-${rider.bookingId}'),
+                    onPressed: busy ? null : () => onPaid('bank'),
+                    child: Text(l10n.markPaidBank),
                   ),
                   OutlinedButton(
                     key: Key('paid-cash-${rider.bookingId}'),

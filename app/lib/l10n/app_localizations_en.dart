@@ -729,7 +729,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String payDriverDirectly(String name) {
-    return 'Pay $name directly after the ride, by MoMo or cash.';
+    return 'Pay $name directly after the ride.';
   }
 
   @override
@@ -998,7 +998,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tripPayNow(String name, String amount) {
-    return 'Pay $name $amount directly, by MoMo or cash.';
+    return 'Pay $name $amount directly.';
   }
 
   @override
@@ -1257,4 +1257,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get discardApplication => 'Leave';
+
+  @override
+  String get payoutTitle => 'How riders pay you';
+
+  @override
+  String get payoutIntro =>
+      'Riders who travelled with you see these after the trip, to pay you directly. Nobody else sees them.';
+
+  @override
+  String get payoutNone =>
+      'Add a MoMo number or a bank account, or accept cash, so riders know how to pay you.';
+
+  @override
+  String get payoutAcceptsCash => 'I accept cash';
+
+  @override
+  String get payoutAdd => 'Add MoMo or bank account';
+
+  @override
+  String get payBank => 'Bank';
+
+  @override
+  String get markPaidBank => 'Paid by bank';
+
+  @override
+  String get payoutMomoNumber => 'MoMo number';
+
+  @override
+  String get payoutBankName => 'Bank name';
+
+  @override
+  String get payoutAccountName => 'Name on the account';
+
+  @override
+  String get payoutAccountNumber => 'Account number';
+
+  @override
+  String get payoutMomoInvalid =>
+      'Enter a Rwandan mobile number, like 078 123 4567.';
+
+  @override
+  String get payoutBankInvalid =>
+      'Enter the account number: letters, digits and dashes only.';
+
+  @override
+  String get payoutNameInvalid => 'Enter the name on the account.';
+
+  @override
+  String get payoutBankNameInvalid => 'Enter the bank\'s name.';
+
+  @override
+  String get payoutRemove => 'Remove';
+
+  @override
+  String get payoutRemoveQuestion => 'Remove this account?';
+
+  @override
+  String get payoutLimit => 'You can add up to 5 accounts.';
+
+  @override
+  String get payoutDuplicate => 'This account is already on your list.';
+
+  @override
+  String tripPayWays(String name) {
+    return 'Ways to pay $name';
+  }
+
+  @override
+  String get copyNumber => 'Copy number';
+
+  @override
+  String get numberCopied => 'Number copied';
 }
