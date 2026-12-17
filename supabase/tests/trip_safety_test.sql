@@ -89,7 +89,7 @@ select pg_temp.as_user('d1');
 insert into seen values ('token', public.share_trip(pg_temp.id('trip')));
 select matches(pg_temp.seen('token'), '^[0-9a-f]{32}$', 'Ann gets a long random link token');
 select is(public.share_trip(pg_temp.id('trip')), pg_temp.seen('token'), 'asking again gives the same link');
-select is((select count(*)::integer from public.trip_shares), 0, 'nobody reads link tokens directly');
+select throws_ok($$ select count(*) from public.trip_shares $$, '42501', null, 'nobody reads link tokens directly');
 select throws_ok($$ select * from public.shared_trip(pg_temp.seen('token')) $$,
                  '42501', null, 'the app cannot read a shared trip; only the page''s server can');
 reset role;
