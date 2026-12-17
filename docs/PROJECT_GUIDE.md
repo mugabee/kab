@@ -76,6 +76,7 @@ All amounts are whole Rwandan francs (RWF), stored as integers. Never use floati
 - **Fuel cost of a ride** = distance (the road route if known, otherwise straight-line distance × road factor) × the car's litres per 100 km ÷ 100 × the pump price for its fuel type. Calculated by the database, never by the app.
 - **Each rider's share** = fuel cost ÷ the number of people sharing, **rounded down** to 50 RWF. By default the driver counts as one of the people sharing (`split_mode = all_occupants`); admins can switch to riders only.
 - Rounding down guarantees **riders together never pay more than the fuel cost**: the driver never profits. Tests must check this; never change it.
+- A rider may reserve several seats (for a child or a friend); **each seat counts as one person sharing**, and the booking owes the per-person share × its seats.
 - When a rider joins, everyone's share drops. A rider **never pays more than the share they were quoted when joining**, even if others cancel or don't show up.
 - At the end of a trip, riders who boarded owe their final share; riders who never boarded are no-shows and owe nothing.
 - **Commission:** when a trip ends, the driver owes KAB `commission_pct` percent of each boarded rider's final share, **rounded down** to a whole franc, whether or not he marks the payment. Riders who never boarded count for nothing. Calculated by the database, never by the app.

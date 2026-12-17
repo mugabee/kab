@@ -231,6 +231,8 @@ class _TripCardState extends ConsumerState<_TripCard> {
                             color: theme.colorScheme.secondary,
                           ),
                         ),
+                        if (_b.seats > 1)
+                          Text(l10n.forSeats(_b.seats), key: Key('trip-seats-${_b.bookingId}'), style: muted),
                       ],
                     ),
                     Column(

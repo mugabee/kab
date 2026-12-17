@@ -109,6 +109,20 @@ class RideMatch {
   final List<String> driverPreferences;
 }
 
+/// What joining with some seats would cost (see join_quote() in the database).
+class JoinQuote {
+  const JoinQuote({required this.perSeat, required this.total, required this.seatsLeft});
+
+  final int perSeat;
+  final int total;
+  final int seatsLeft;
+}
+
+/// The quote for joining a ride with a number of seats.
+final joinQuoteProvider = FutureProvider.autoDispose.family<JoinQuote?, (String, int)>(
+  (ref, key) => ref.watch(tripRepositoryProvider).joinQuote(key.$1, key.$2),
+);
+
 /// What joining gives the rider (see book_ride() in the database).
 class Booked {
   const Booked({required this.bookingId, required this.pin, required this.quotedShare});
@@ -149,6 +163,7 @@ class MyBooking {
     this.driverRating,
     this.driverRatingCount = 0,
     this.myStars,
+    this.seats = 1,
   });
 
   factory MyBooking.fromJson(Map<String, dynamic> r) => MyBooking(
@@ -179,8 +194,11 @@ class MyBooking {
         driverRating: (r['driver_rating'] as num?)?.toDouble(),
         driverRatingCount: r['driver_rating_count'] as int? ?? 0,
         myStars: r['my_stars'] as int?,
+        seats: r['seats'] as int? ?? 1,
       );
 
+  /// Seats reserved; [share], [quotedShare] and [finalShare] are totals for all of them.
+  final int seats;
   final String bookingId;
   final BookingStatus status;
   final String pin;
@@ -226,13 +244,14 @@ class MyBooking {
 }
 
 /// Why the database refused to let the rider join, so the screen can say it clearly.
-enum JoinProblem { full, gone, alreadyJoined, womenOnly, other }
+enum JoinProblem { full, notEnoughSeats, gone, alreadyJoined, womenOnly, other }
 
 JoinProblem joinProblem(Object error) {
   if (error is! PostgrestException) return JoinProblem.other;
   final message = error.message;
   // Messages come from book_ride() (see the migrations).
   if (message.contains('is full')) return JoinProblem.full;
+  if (message.contains('seats left')) return JoinProblem.notEnoughSeats;
   if (message.contains('no longer available')) return JoinProblem.gone;
   if (message.contains('already joined')) return JoinProblem.alreadyJoined;
   if (message.contains('women only')) return JoinProblem.womenOnly;
@@ -256,8 +275,9 @@ class TripRepository {
     return [for (final r in rows.cast<Map<String, dynamic>>()) RideMatch.fromJson(r)];
   }
 
-  Future<Booked> join(String rideId) async {
-    final rows = await _client.rpc('book_ride', params: {'ride': rideId});
+  /// Joins with [seats] seats (one PIN for all of them).
+  Future<Booked> join(String rideId, {int seats = 1}) async {
+    final rows = await _client.rpc('book_ride', params: {'ride': rideId, 'seats': seats});
     // A function with OUT parameters answers with one row.
     final r = (rows is List ? rows.first : rows) as Map<String, dynamic>;
     return Booked(
@@ -265,6 +285,14 @@ class TripRepository {
       pin: r['pin'] as String,
       quotedShare: r['quoted_share_rwf'] as int,
     );
+  }
+
+  /// What joining with [seats] seats would cost now (worked out by the database).
+  Future<JoinQuote?> joinQuote(String rideId, int seats) async {
+    final rows = await _client.rpc('join_quote', params: {'ride': rideId, 'seats': seats}) as List;
+    if (rows.isEmpty) return null;
+    final r = rows.first as Map<String, dynamic>;
+    return JoinQuote(perSeat: r['per_seat_rwf'] as int, total: r['total_rwf'] as int, seatsLeft: r['seats_left'] as int);
   }
 
   Future<void> leave(String bookingId) => _client.rpc('cancel_booking', params: {'booking': bookingId});

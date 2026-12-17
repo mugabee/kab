@@ -830,5 +830,15 @@
   "seriesUpdated": "Urugendo rusubirwamo rwabitswe",
   "@seriesUpdated": {"description": "TODO(rw): please check"},
   "seriesUpdatedKept": "Byabitswe. Ingendo {count} abagenzi biyandikishijemo zigumana isaha yazo.",
-  "@seriesUpdatedKept": {"description": "TODO(rw): please check"}
+  "@seriesUpdatedKept": {"description": "TODO(rw): please check"},
+  "seatsToReserve": "Imyanya",
+  "@seatsToReserve": {"description": "TODO(rw): please check"},
+  "seatsEach": "Ku myanya {seats} · {amount} buri umwe",
+  "@seatsEach": {"description": "TODO(rw): please check"},
+  "joinNotEnoughSeats": "Nta myanya ingana ityo isigaye. Hitamo mike.",
+  "@joinNotEnoughSeats": {"description": "TODO(rw): please check"},
+  "riderWithSeats": "{name} · imyanya {seats}",
+  "@riderWithSeats": {"description": "TODO(rw): please check"},
+  "forSeats": "Ku myanya {seats}",
+  "@forSeats": {"description": "TODO(rw): please check"}
 }

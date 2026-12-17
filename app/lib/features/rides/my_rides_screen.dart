@@ -439,7 +439,12 @@ class _RidersList extends ConsumerWidget {
                           children: [
                             Avatar(photoPath: rider.photoPath, name: rider.firstName, radius: 20),
                             const SizedBox(width: 12),
-                            Expanded(child: Text(rider.firstName, style: theme.textTheme.bodyLarge)),
+                            Expanded(
+                              child: Text(
+                                rider.seats > 1 ? l10n.riderWithSeats(rider.firstName, rider.seats) : rider.firstName,
+                                style: theme.textTheme.bodyLarge,
+                              ),
+                            ),
                             Text(
                               l10n.riderShare(formatRwf(rider.share)),
                               style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.secondary),

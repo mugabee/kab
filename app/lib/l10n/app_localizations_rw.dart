@@ -1579,4 +1579,26 @@ class AppLocalizationsRw extends AppLocalizations {
   String seriesUpdatedKept(int count) {
     return 'Byabitswe. Ingendo $count abagenzi biyandikishijemo zigumana isaha yazo.';
   }
+
+  @override
+  String get seatsToReserve => 'Imyanya';
+
+  @override
+  String seatsEach(int seats, String amount) {
+    return 'Ku myanya $seats · $amount buri umwe';
+  }
+
+  @override
+  String get joinNotEnoughSeats =>
+      'Nta myanya ingana ityo isigaye. Hitamo mike.';
+
+  @override
+  String riderWithSeats(String name, int seats) {
+    return '$name · imyanya $seats';
+  }
+
+  @override
+  String forSeats(int seats) {
+    return 'Ku myanya $seats';
+  }
 }

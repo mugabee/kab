@@ -196,8 +196,11 @@ class RideRider {
     this.rating,
     this.ratingCount = 0,
     this.myStars,
+    this.seats = 1,
   });
 
+  /// Seats this rider reserved; [share] and [finalShare] are for all of them.
+  final int seats;
   final String bookingId;
   final String firstName;
   final String? photoPath;
@@ -458,6 +461,7 @@ class RideRepository {
           rating: (r['rating'] as num?)?.toDouble(),
           ratingCount: r['rating_count'] as int? ?? 0,
           myStars: r['my_stars'] as int?,
+          seats: r['seats'] as int? ?? 1,
         ),
     ];
   }

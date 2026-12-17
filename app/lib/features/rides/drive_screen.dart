@@ -350,7 +350,11 @@ class _RiderRow extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(rider.firstName, style: theme.textTheme.bodyLarge),
+                      Text(
+                        rider.seats > 1 ? l10n.riderWithSeats(rider.firstName, rider.seats) : rider.firstName,
+                        key: Key('drive-rider-name-${rider.bookingId}'),
+                        style: theme.textTheme.bodyLarge,
+                      ),
                       RatingLabel(
                         average: rider.rating,
                         count: rider.ratingCount,

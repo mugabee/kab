@@ -26,6 +26,7 @@ class RideDetailsScreen extends ConsumerStatefulWidget {
 class _RideDetailsScreenState extends ConsumerState<RideDetailsScreen> {
   bool _joining = false;
   String? _error;
+  int _seats = 1; // seats the rider reserves (for a child or a friend without the app)
 
   RideMatch get _m => widget.match;
 
@@ -42,7 +43,7 @@ class _RideDetailsScreenState extends ConsumerState<RideDetailsScreen> {
       _error = null;
     });
     try {
-      final booked = await ref.read(tripRepositoryProvider).join(_m.rideId);
+      final booked = await ref.read(tripRepositoryProvider).join(_m.rideId, seats: _seats);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.seatReserved(booked.pin))));
       _openTrips();
@@ -52,6 +53,7 @@ class _RideDetailsScreenState extends ConsumerState<RideDetailsScreen> {
         _joining = false;
         _error = switch (joinProblem(e)) {
           JoinProblem.full => l10n.joinFull,
+          JoinProblem.notEnoughSeats => l10n.joinNotEnoughSeats,
           JoinProblem.gone => l10n.joinGone,
           JoinProblem.alreadyJoined => l10n.alreadyJoinedNote,
           JoinProblem.womenOnly => l10n.joinWomenOnly,
@@ -66,6 +68,11 @@ class _RideDetailsScreenState extends ConsumerState<RideDetailsScreen> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    // One seat: the search's price. More seats: the database's quote for that many.
+    final maxSeats = _m.seatsLeft.clamp(1, 7);
+    final quote = _seats == 1 ? null : ref.watch(joinQuoteProvider((_m.rideId, _seats)));
+    final total = _seats == 1 ? _m.shareIfJoin : quote?.value?.total;
+    final perSeat = _seats == 1 ? _m.shareIfJoin : quote?.value?.perSeat;
     return KabScreen(
       label: rideWhen(context, _m.departureAt),
       title: '${_m.pickupLabel} → ${_m.dropoffLabel}',
@@ -134,13 +141,39 @@ class _RideDetailsScreenState extends ConsumerState<RideDetailsScreen> {
         ),
         const SizedBox(height: 24),
 
-        // The rider's fuel share: the biggest number on the screen.
+        // Seats: only when more than one is left and the rider hasn't joined yet.
+        if (!_m.alreadyJoined && maxSeats > 1) ...[
+          Row(
+            children: [
+              Expanded(child: Text(l10n.seatsToReserve, style: theme.textTheme.titleMedium)),
+              IconButton(
+                key: const Key('details-seats-minus'),
+                onPressed: _seats > 1 && !_joining ? () => setState(() => _seats--) : null,
+                icon: const Icon(Icons.remove_circle_outline),
+              ),
+              SizedBox(
+                width: 32,
+                child: Text('$_seats', key: const Key('details-seats-value'), textAlign: TextAlign.center, style: theme.textTheme.titleLarge),
+              ),
+              IconButton(
+                key: const Key('details-seats-plus'),
+                onPressed: _seats < maxSeats && !_joining ? () => setState(() => _seats++) : null,
+                icon: const Icon(Icons.add_circle_outline),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+        ],
+
+        // The rider's travel cost: the biggest number on the screen.
         Text(l10n.yourFuelShare, style: muted),
         Text(
-          formatRwf(_m.shareIfJoin),
+          total == null ? '…' : formatRwf(total),
           key: const Key('details-share'),
           style: theme.textTheme.displaySmall?.copyWith(color: theme.colorScheme.secondary),
         ),
+        if (_seats > 1 && perSeat != null)
+          Text(l10n.seatsEach(_seats, formatRwf(perSeat)), key: const Key('details-per-seat'), style: muted),
         const SizedBox(height: 4),
         Text(l10n.shareNote, style: theme.textTheme.bodyMedium),
         const SizedBox(height: 4),

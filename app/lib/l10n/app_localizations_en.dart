@@ -1579,4 +1579,26 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get seatsToReserve => 'Seats';
+
+  @override
+  String seatsEach(int seats, String amount) {
+    return 'For $seats seats · $amount each';
+  }
+
+  @override
+  String get joinNotEnoughSeats =>
+      'Not that many seats are left. Choose fewer.';
+
+  @override
+  String riderWithSeats(String name, int seats) {
+    return '$name · $seats seats';
+  }
+
+  @override
+  String forSeats(int seats) {
+    return 'For $seats seats';
+  }
 }

@@ -2647,6 +2647,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Saved. 1 ride riders joined keeps its old time.} other{Saved. {count} rides riders joined keep their old time.}}'**
   String seriesUpdatedKept(int count);
+
+  /// No description provided for @seatsToReserve.
+  ///
+  /// In en, this message translates to:
+  /// **'Seats'**
+  String get seatsToReserve;
+
+  /// No description provided for @seatsEach.
+  ///
+  /// In en, this message translates to:
+  /// **'For {seats} seats · {amount} each'**
+  String seatsEach(int seats, String amount);
+
+  /// No description provided for @joinNotEnoughSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Not that many seats are left. Choose fewer.'**
+  String get joinNotEnoughSeats;
+
+  /// No description provided for @riderWithSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {seats} seats'**
+  String riderWithSeats(String name, int seats);
+
+  /// No description provided for @forSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'For {seats} seats'**
+  String forSeats(int seats);
 }
 
 class _AppLocalizationsDelegate

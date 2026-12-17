@@ -396,16 +396,19 @@ class FakeTripRepository implements TripRepository {
   }
 
   @override
-  Future<Booked> join(String rideId) async {
+  Future<Booked> join(String rideId, {int seats = 1}) async {
     if (joinError != null) throw joinError!;
     final m = matches.firstWhere((m) => m.rideId == rideId);
+    joinedSeats.add(seats);
     final id = 'booking-${bookings.length + 1}';
+    final quote = _quote(m, seats);
     bookings.add(MyBooking(
       bookingId: id,
       status: BookingStatus.booked,
       pin: '4821',
-      share: m.shareIfJoin,
-      quotedShare: m.shareIfJoin,
+      share: quote.total,
+      quotedShare: quote.total,
+      seats: seats,
       rideId: rideId,
       rideStatus: RideStatus.scheduled,
       departureAt: m.departureAt,
@@ -417,7 +420,24 @@ class FakeTripRepository implements TripRepository {
       carColour: m.carColour,
       carPlate: 'RAD 512 B',
     ));
-    return Booked(bookingId: id, pin: '4821', quotedShare: m.shareIfJoin);
+    return Booked(bookingId: id, pin: '4821', quotedShare: quote.perSeat);
+  }
+
+  /// Like join_quote(): one seat is the search's share; more seats share the cost with
+  /// everyone already on board and the driver, rounded down to 50 RWF.
+  JoinQuote _quote(RideMatch m, int seats) {
+    if (seats == 1) return JoinQuote(perSeat: m.shareIfJoin, total: m.shareIfJoin, seatsLeft: m.seatsLeft);
+    final people = (m.seatsOffered - m.seatsLeft) + seats + 1;
+    final perSeat = m.fuelCost ~/ people ~/ 50 * 50;
+    return JoinQuote(perSeat: perSeat, total: perSeat * seats, seatsLeft: m.seatsLeft);
+  }
+
+  final joinedSeats = <int>[];
+
+  @override
+  Future<JoinQuote?> joinQuote(String rideId, int seats) async {
+    final m = matches.where((m) => m.rideId == rideId).firstOrNull;
+    return m == null ? null : _quote(m, seats);
   }
 
   @override
