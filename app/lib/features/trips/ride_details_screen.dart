@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
 import '../profile/avatar.dart';
+import '../profile/preferences.dart';
 import '../ratings/rating_widgets.dart';
 import '../rides/money.dart';
 import '../rides/ride_time.dart';
@@ -90,7 +91,12 @@ class _RideDetailsScreenState extends ConsumerState<RideDetailsScreen> {
         ],
       ),
       children: [
-        Row(
+        // Tapping the driver opens their profile page.
+        InkWell(
+          key: const Key('details-driver'),
+          borderRadius: BorderRadius.circular(14),
+          onTap: _m.driverId == null ? null : () => context.push('/person/${_m.driverId}'),
+          child: Row(
           children: [
             Avatar(photoPath: _m.driverPhotoPath, name: _m.driverFirstName, radius: 28),
             const SizedBox(width: 16),
@@ -108,8 +114,14 @@ class _RideDetailsScreenState extends ConsumerState<RideDetailsScreen> {
                 ],
               ),
             ),
+            if (_m.driverId != null) Icon(Icons.chevron_right, color: theme.colorScheme.onSurfaceVariant),
           ],
         ),
+        ),
+        if (_m.driverPreferences.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          PreferenceChips(preferences: _m.driverPreferences),
+        ],
         const SizedBox(height: 16),
         Wrap(
           spacing: 12,

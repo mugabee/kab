@@ -11,6 +11,7 @@ import 'features/auth/phone_screen.dart';
 import 'features/chat/chat_screen.dart';
 import 'features/driver/become_driver_screen.dart';
 import 'features/home/home_screen.dart';
+import 'features/profile/person_screen.dart';
 import 'features/profile/loading_screen.dart';
 import 'features/profile/my_profile.dart';
 import 'features/profile/profile_screen.dart';
@@ -66,6 +67,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/welcome', builder: (context, state) => const WelcomeScreen()),
       GoRoute(path: '/profile', builder: (context, state) => const ProfileScreen()),
       GoRoute(path: '/about', builder: (context, state) => const AboutScreen()),
+      GoRoute(
+        path: '/person/:id',
+        builder: (context, state) => PersonScreen(personId: state.pathParameters['id']!),
+      ),
       GoRoute(path: '/driver/apply', builder: (context, state) => const BecomeDriverScreen()),
       GoRoute(path: '/rides', builder: (context, state) => const MyRidesScreen()),
       GoRoute(path: '/payout', builder: (context, state) => const PayoutScreen()),

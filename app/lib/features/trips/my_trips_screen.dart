@@ -163,7 +163,12 @@ class _TripCardState extends ConsumerState<_TripCard> {
               style: theme.textTheme.titleMedium,
             ),
             const SizedBox(height: 12),
-            Row(
+            // Tapping the driver opens their profile page.
+            InkWell(
+              key: Key('trip-driver-${_b.bookingId}'),
+              borderRadius: BorderRadius.circular(14),
+              onTap: () => context.push('/person/${_b.driverId}'),
+              child: Row(
               children: [
                 Avatar(
                   photoPath: _b.driverPhotoPath,
@@ -195,7 +200,9 @@ class _TripCardState extends ConsumerState<_TripCard> {
                     ],
                   ),
                 ),
+                Icon(Icons.chevron_right, color: theme.colorScheme.onSurfaceVariant),
               ],
+            ),
             ),
             if (_b.womenOnly) ...[
               const SizedBox(height: 8),

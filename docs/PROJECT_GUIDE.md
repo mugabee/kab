@@ -83,7 +83,7 @@ All amounts are whole Rwandan francs (RWF), stored as integers. Never use floati
 - **Payment accounts:** riders see a driver's MoMo numbers and bank accounts only after a trip they boarded and still have to pay. Nobody else sees them.
 - Starting values (placeholders until tested with drivers): petrol 2,938 and diesel 2,927 RWF per litre (update when RURA revises prices), 8 L/100 km default, road factor 1.3, 10% commission, collected at 25,000 RWF.
 - The commission is income from rides: describe this model to RURA when applying for approval.
-- Phone numbers are never shown to other users. Other users see first name, photo and rating only (use the `public_profiles` view).
+- Phone numbers are never shown to other users. Other users see first name, photo, rating, trip counts, a short "about" and ride preferences only (the `public_profiles` view and `person_profile()`). Written rating comments stay private.
 - Times are stored as `timestamptz`; display in Africa/Kigali time.
 - No paid rides before RURA approval: the Phase 4 beta is free.
 

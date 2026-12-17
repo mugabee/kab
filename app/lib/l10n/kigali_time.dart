@@ -34,3 +34,9 @@ String formatKigaliDate(DateTime time) {
 
 /// The day of the week in Kigali: 1 = Monday ... 7 = Sunday.
 int kigaliWeekday(DateTime time) => time.toUtc().add(_kigaliOffset).weekday;
+
+/// Month (1–12) and year of [time] in Kigali.
+(int, int) kigaliMonthYear(DateTime time) {
+  final k = time.toUtc().add(_kigaliOffset);
+  return (k.month, k.year);
+}

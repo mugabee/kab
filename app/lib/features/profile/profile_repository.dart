@@ -14,6 +14,8 @@ class Profile {
     this.language = 'rw',
     this.isAdmin = false,
     this.gender,
+    this.about,
+    this.preferences = const [],
   });
 
   final String id;
@@ -33,6 +35,12 @@ class Profile {
   /// the database checks this too.
   final String? gender;
 
+  /// A short "about me" (at most 200 characters) that others see on the profile page.
+  final String? about;
+
+  /// Ride preferences from a fixed list (see preferences.dart); the database checks the values.
+  final List<String> preferences;
+
   bool get isFemale => gender == 'female';
 
   bool get hasName => (firstName ?? '').trim().isNotEmpty;
@@ -44,6 +52,9 @@ class Profile {
     String? language,
     String? gender,
     bool clearGender = false,
+    String? about,
+    bool clearAbout = false,
+    List<String>? preferences,
   }) =>
       Profile(
         id: id,
@@ -52,6 +63,8 @@ class Profile {
         language: language ?? this.language,
         isAdmin: isAdmin,
         gender: clearGender ? null : (gender ?? this.gender),
+        about: clearAbout ? null : (about ?? this.about),
+        preferences: preferences ?? this.preferences,
       );
 }
 
@@ -69,7 +82,7 @@ class ProfileRepository {
   Future<Profile> loadMine() async {
     final row = await _client
         .from('profiles')
-        .select('id, first_name, photo_path, language, is_admin, gender')
+        .select('id, first_name, photo_path, language, is_admin, gender, about, preferences')
         .eq('id', _userId)
         .single();
     return Profile(
@@ -79,6 +92,8 @@ class ProfileRepository {
       language: row['language'] as String,
       isAdmin: row['is_admin'] as bool? ?? false,
       gender: row['gender'] as String?,
+      about: row['about'] as String?,
+      preferences: List<String>.from(row['preferences'] as List? ?? const []),
     );
   }
 
@@ -88,6 +103,15 @@ class ProfileRepository {
   /// [gender] is 'female', 'male' or null (prefer not to say).
   Future<void> saveGender(String? gender) =>
       _client.from('profiles').update({'gender': gender}).eq('id', _userId);
+
+  /// Empty text removes the "about me".
+  Future<void> saveAbout(String about) {
+    final text = about.trim();
+    return _client.from('profiles').update({'about': text.isEmpty ? null : text}).eq('id', _userId);
+  }
+
+  Future<void> savePreferences(List<String> preferences) =>
+      _client.from('profiles').update({'preferences': preferences}).eq('id', _userId);
 
   Future<void> saveFirstName(String firstName) => _client
       .from('profiles')

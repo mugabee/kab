@@ -2437,6 +2437,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open-source licences'**
   String get licencesButton;
+
+  /// No description provided for @prefNoSmoking.
+  ///
+  /// In en, this message translates to:
+  /// **'No smoking'**
+  String get prefNoSmoking;
+
+  /// No description provided for @prefPetsOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Pets OK'**
+  String get prefPetsOk;
+
+  /// No description provided for @prefQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet ride'**
+  String get prefQuiet;
+
+  /// No description provided for @prefMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get prefMusic;
+
+  /// No description provided for @prefChildrenOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Children OK'**
+  String get prefChildrenOk;
+
+  /// No description provided for @prefLuggage.
+  ///
+  /// In en, this message translates to:
+  /// **'Room for luggage'**
+  String get prefLuggage;
+
+  /// No description provided for @ridePreferencesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride preferences'**
+  String get ridePreferencesTitle;
+
+  /// No description provided for @ridePreferencesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Others see these on your profile and your rides.'**
+  String get ridePreferencesNote;
+
+  /// No description provided for @preferencesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences saved'**
+  String get preferencesSaved;
+
+  /// No description provided for @aboutYou.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get aboutYou;
+
+  /// No description provided for @aboutYouNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A sentence or two others see on your profile. No phone numbers.'**
+  String get aboutYouNote;
+
+  /// No description provided for @aboutSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get aboutSaved;
+
+  /// No description provided for @aboutPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutPerson;
+
+  /// No description provided for @memberSince.
+  ///
+  /// In en, this message translates to:
+  /// **'On KAB since {date}'**
+  String memberSince(String date);
+
+  /// No description provided for @personTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'{driven} trips driven · {ridden} trips taken'**
+  String personTrips(int driven, int ridden);
+
+  /// No description provided for @personNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This profile is not available.'**
+  String get personNotFound;
+
+  /// No description provided for @errorCouldNotLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load. Check your connection and try again.'**
+  String get errorCouldNotLoad;
+
+  /// No description provided for @monthsLong.
+  ///
+  /// In en, this message translates to:
+  /// **'January,February,March,April,May,June,July,August,September,October,November,December'**
+  String get monthsLong;
 }
 
 class _AppLocalizationsDelegate

@@ -1455,4 +1455,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get licencesButton => 'Open-source licences';
+
+  @override
+  String get prefNoSmoking => 'No smoking';
+
+  @override
+  String get prefPetsOk => 'Pets OK';
+
+  @override
+  String get prefQuiet => 'Quiet ride';
+
+  @override
+  String get prefMusic => 'Music';
+
+  @override
+  String get prefChildrenOk => 'Children OK';
+
+  @override
+  String get prefLuggage => 'Room for luggage';
+
+  @override
+  String get ridePreferencesTitle => 'Ride preferences';
+
+  @override
+  String get ridePreferencesNote =>
+      'Others see these on your profile and your rides.';
+
+  @override
+  String get preferencesSaved => 'Preferences saved';
+
+  @override
+  String get aboutYou => 'About you';
+
+  @override
+  String get aboutYouNote =>
+      'A sentence or two others see on your profile. No phone numbers.';
+
+  @override
+  String get aboutSaved => 'Saved';
+
+  @override
+  String get aboutPerson => 'About';
+
+  @override
+  String memberSince(String date) {
+    return 'On KAB since $date';
+  }
+
+  @override
+  String personTrips(int driven, int ridden) {
+    return '$driven trips driven · $ridden trips taken';
+  }
+
+  @override
+  String get personNotFound => 'This profile is not available.';
+
+  @override
+  String get errorCouldNotLoad =>
+      'Could not load. Check your connection and try again.';
+
+  @override
+  String get monthsLong =>
+      'January,February,March,April,May,June,July,August,September,October,November,December';
 }

@@ -9,6 +9,7 @@ import 'avatar.dart';
 import 'my_profile.dart';
 import 'pick_photo.dart';
 import 'profile_repository.dart';
+import 'preferences.dart';
 
 /// Change your first name or photo, and sign out.
 class ProfileScreen extends ConsumerStatefulWidget {
@@ -20,6 +21,7 @@ class ProfileScreen extends ConsumerStatefulWidget {
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   late final TextEditingController _nameController;
+  late final TextEditingController _aboutController;
   bool _busy = false;
   String? _nameError;
 
@@ -28,11 +30,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     super.initState();
     final name = ref.read(myProfileProvider).value?.firstName ?? '';
     _nameController = TextEditingController(text: name);
+    _aboutController = TextEditingController(text: ref.read(myProfileProvider).value?.about ?? '');
   }
 
   @override
   void dispose() {
     _nameController.dispose();
+    _aboutController.dispose();
     super.dispose();
   }
 
@@ -81,6 +85,17 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         () => ref.read(myProfileProvider.notifier).setLanguage(code),
         languageNames[code]!,
       );
+
+  Future<void> _saveAbout() async {
+    FocusScope.of(context).unfocus();
+    await _run(() => ref.read(myProfileProvider.notifier).saveAbout(_aboutController.text), context.l10n.aboutSaved);
+  }
+
+  /// Turns one preference on or off, keeping the fixed order.
+  Future<void> _togglePreference(List<String> current, String key) {
+    final next = [for (final k in ridePreferences) if ((k == key) != current.contains(k)) k];
+    return _run(() => ref.read(myProfileProvider.notifier).setPreferences(next), context.l10n.preferencesSaved);
+  }
 
   Future<void> _setGender(String? gender) =>
       _run(() => ref.read(myProfileProvider.notifier).setGender(gender), context.l10n.genderSaved);
@@ -172,6 +187,49 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     : (_) {
                         if (profile?.gender != value) _setGender(value);
                       },
+              ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        Text(l10n.aboutYou, style: theme.textTheme.titleMedium),
+        const SizedBox(height: 4),
+        Text(l10n.aboutYouNote, style: theme.textTheme.bodySmall),
+        const SizedBox(height: 8),
+        TextField(
+          key: const Key('about-field'),
+          controller: _aboutController,
+          maxLength: 200,
+          minLines: 2,
+          maxLines: 4,
+          textCapitalization: TextCapitalization.sentences,
+          onChanged: (_) => setState(() {}),
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: TextButton(
+            key: const Key('about-save'),
+            onPressed: _busy || _aboutController.text.trim() == (profile?.about ?? '').trim() ? null : _saveAbout,
+            child: Text(l10n.save),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Text(l10n.ridePreferencesTitle, style: theme.textTheme.titleMedium),
+        const SizedBox(height: 4),
+        Text(l10n.ridePreferencesNote, style: theme.textTheme.bodySmall),
+        const SizedBox(height: 8),
+        Wrap(
+          key: const Key('preferences-choice'),
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final key in ridePreferences)
+              FilterChip(
+                key: Key('pref-choice-$key'),
+                avatar: Icon(preferenceIcon(key), size: 18),
+                showCheckmark: false,
+                label: Text(preferenceLabel(l10n, key)),
+                selected: profile?.preferences.contains(key) ?? false,
+                onSelected: _busy || profile == null ? null : (_) => _togglePreference(profile.preferences, key),
               ),
           ],
         ),

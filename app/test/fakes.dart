@@ -23,6 +23,7 @@ import 'package:kab/features/chat/chat_repository.dart';
 import 'package:kab/features/safety/phone_actions.dart';
 import 'package:kab/features/safety/trip_safety_repository.dart';
 import 'package:kab/features/safety/safety_repository.dart';
+import 'package:kab/features/profile/person_repository.dart';
 import 'package:kab/l10n/language.dart';
 
 /// Sign-in: the code 123456 always works, nothing else does.
@@ -59,13 +60,23 @@ class FakeAuthRepository implements AuthRepository {
 
 /// Profile kept in memory. Starts with [firstName] (null = brand-new user).
 class FakeProfileRepository implements ProfileRepository {
-  FakeProfileRepository({this.firstName, this.photoPath, this.language = 'en', this.isAdmin = false, this.gender});
+  FakeProfileRepository({
+    this.firstName,
+    this.photoPath,
+    this.language = 'en',
+    this.isAdmin = false,
+    this.gender,
+    this.about,
+    List<String>? preferences,
+  }) : preferences = preferences ?? [];
 
   String? firstName;
   String? photoPath;
   String language;
   bool isAdmin;
   String? gender;
+  String? about;
+  List<String> preferences;
 
   @override
   Future<Profile> loadMine() async => Profile(
@@ -75,7 +86,15 @@ class FakeProfileRepository implements ProfileRepository {
         language: language,
         isAdmin: isAdmin,
         gender: gender,
+        about: about,
+        preferences: List.of(preferences),
       );
+
+  @override
+  Future<void> saveAbout(String value) async => about = value.trim().isEmpty ? null : value.trim();
+
+  @override
+  Future<void> savePreferences(List<String> value) async => preferences = List.of(value);
 
   @override
   Future<void> saveGender(String? value) async => gender = value;
@@ -522,6 +541,16 @@ class FakeSafetyRepository implements SafetyRepository {
 /// Overrides that swap the real server for the fakes above.
 /// [signedOutLanguage] is the language picked on the sign-in screen: most
 /// tests use English so they can look for English text; null = the real default.
+/// Other people's profile pages, kept in memory by id.
+class FakePersonRepository implements PersonRepository {
+  FakePersonRepository([Map<String, PersonProfile>? people]) : people = people ?? {};
+
+  final Map<String, PersonProfile> people;
+
+  @override
+  Future<PersonProfile?> load(String personId) async => people[personId];
+}
+
 List<Override> fakeServer(
   FakeAuthRepository auth,
   FakeProfileRepository profile, {
@@ -541,9 +570,11 @@ List<Override> fakeServer(
   FakeMyLocation? location,
   FakePayoutRepository? payouts,
   FakeCommissionRepository? commission,
+  FakePersonRepository? people,
 }) =>
     [
       commissionPctProvider.overrideWith((ref) async => 10),
+      personRepositoryProvider.overrideWithValue(people ?? FakePersonRepository()),
       commissionRepositoryProvider.overrideWithValue(commission ?? FakeCommissionRepository()),
       payoutRepositoryProvider.overrideWithValue(payouts ?? FakePayoutRepository()),
       myLocationProvider.overrideWithValue(location ?? FakeMyLocation()),

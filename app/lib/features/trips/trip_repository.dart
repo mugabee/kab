@@ -52,6 +52,8 @@ class RideMatch {
     required this.carColour,
     this.driverRating,
     this.driverRatingCount = 0,
+    this.driverId,
+    this.driverPreferences = const [],
   });
 
   factory RideMatch.fromJson(Map<String, dynamic> r) => RideMatch(
@@ -75,6 +77,8 @@ class RideMatch {
         carColour: r['car_colour'] as String,
         driverRating: (r['driver_rating'] as num?)?.toDouble(),
         driverRatingCount: r['driver_rating_count'] as int? ?? 0,
+        driverId: r['driver_id'] as String?,
+        driverPreferences: List<String>.from(r['driver_preferences'] as List? ?? const []),
       );
 
   final String rideId;
@@ -97,6 +101,12 @@ class RideMatch {
   final String carColour;
   final double? driverRating; // average stars, null until the driver has a rating
   final int driverRatingCount;
+
+  /// Opens the driver's profile page; null in old results.
+  final String? driverId;
+
+  /// The driver's ride preferences (no smoking, quiet ride…).
+  final List<String> driverPreferences;
 }
 
 /// What joining gives the rider (see book_ride() in the database).

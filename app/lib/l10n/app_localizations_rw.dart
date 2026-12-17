@@ -1461,4 +1461,66 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get licencesButton => 'Impushya z\'ikoranabuhanga rifunguye';
+
+  @override
+  String get prefNoSmoking => 'Nta kunywa itabi';
+
+  @override
+  String get prefPetsOk => 'Amatungo yemewe';
+
+  @override
+  String get prefQuiet => 'Urugendo rutuje';
+
+  @override
+  String get prefMusic => 'Umuziki';
+
+  @override
+  String get prefChildrenOk => 'Abana bemewe';
+
+  @override
+  String get prefLuggage => 'Umwanya w\'imizigo';
+
+  @override
+  String get ridePreferencesTitle => 'Ibyo ukunda mu rugendo';
+
+  @override
+  String get ridePreferencesNote =>
+      'Abandi babibona ku mwirondoro wawe no ku ngendo zawe.';
+
+  @override
+  String get preferencesSaved => 'Ibyo ukunda byabitswe';
+
+  @override
+  String get aboutYou => 'Ibikwerekeyeho';
+
+  @override
+  String get aboutYouNote =>
+      'Interuro imwe cyangwa ebyiri abandi babona ku mwirondoro wawe. Nta nimero za telefoni.';
+
+  @override
+  String get aboutSaved => 'Byabitswe';
+
+  @override
+  String get aboutPerson => 'Ibimwerekeyeho';
+
+  @override
+  String memberSince(String date) {
+    return 'Kuri KAB kuva $date';
+  }
+
+  @override
+  String personTrips(int driven, int ridden) {
+    return 'Ingendo $driven yatwaye · $ridden yagiyemo';
+  }
+
+  @override
+  String get personNotFound => 'Uyu mwirondoro ntuboneka.';
+
+  @override
+  String get errorCouldNotLoad =>
+      'Ntibyashobotse gufunguka. Reba interineti wongere ugerageze.';
+
+  @override
+  String get monthsLong =>
+      'Mutarama,Gashyantare,Werurwe,Mata,Gicurasi,Kamena,Nyakanga,Kanama,Nzeri,Ukwakira,Ugushyingo,Ukuboza';
 }
