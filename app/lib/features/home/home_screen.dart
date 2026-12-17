@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/language.dart';
 import '../admin/admin_screens.dart';
+import '../admin/commission_screen.dart';
 import '../driver/driver_card.dart';
 import '../trips/rider_card.dart';
 import '../notifications/notifications_screen.dart';
@@ -45,6 +46,8 @@ class HomeScreen extends ConsumerWidget {
               const AdminCard(),
               const SizedBox(height: 16),
               const ReportsCard(),
+              const SizedBox(height: 16),
+              const CommissionCard(),
               const SizedBox(height: 16),
             ],
             const RiderCard(),

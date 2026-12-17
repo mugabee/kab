@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'features/driver/payout_screen.dart';
+import 'features/admin/commission_screen.dart';
 import 'features/admin/admin_screens.dart';
 import 'features/auth/code_screen.dart';
 import 'features/auth/phone_screen.dart';
@@ -93,6 +94,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             ChatScreen(rideId: state.pathParameters['rideId']!, title: state.extra as String? ?? ''),
       ),
       GoRoute(path: '/admin/reports', builder: (context, state) => const ReportsScreen()),
+      GoRoute(path: '/admin/commission', builder: (context, state) => const CommissionScreen()),
       GoRoute(path: '/notifications', builder: (context, state) => const NotificationsScreen()),
       GoRoute(
         path: '/admin/drivers',

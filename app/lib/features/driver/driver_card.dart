@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/language.dart';
+import '../rides/money.dart';
+import 'commission_repository.dart';
 import 'driver_repository.dart';
 import 'my_driver.dart';
 
@@ -74,6 +76,7 @@ class DriverCard extends ConsumerWidget {
             ),
             const SizedBox(height: 8),
             Text(body),
+            if (app?.status == DriverStatus.approved) const _CommissionLine(),
             const SizedBox(height: 12),
             // Wrap, not Row: with large text the buttons go on two lines instead of overflowing.
             Align(
@@ -92,7 +95,11 @@ class DriverCard extends ConsumerWidget {
                   if (app?.status == DriverStatus.approved)
                     OutlinedButton(
                       key: const Key('my-rides-button'),
-                      onPressed: () => context.push('/rides'),
+                      onPressed: () async {
+                        await context.push('/rides');
+                        // A trip may have ended there: what he owes KAB may have changed.
+                        ref.invalidate(myCommissionProvider);
+                      },
                       child: Text(l10n.myRides),
                     ),
                   FilledButton.tonal(
@@ -105,6 +112,30 @@ class DriverCard extends ConsumerWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// "You owe KAB 3,450 RWF…", only when the driver owes something.
+class _CommissionLine extends ConsumerWidget {
+  const _CommissionLine();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final c = ref.watch(myCommissionProvider).value;
+    if (c == null || c.owed <= 0) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Text(
+        c.blocked
+            ? l10n.commissionBlocked(formatRwf(c.owed))
+            : l10n.commissionOwed(formatRwf(c.owed), formatRwf(c.collectAt)),
+        key: const Key('commission-line'),
+        style: (c.blocked ? theme.textTheme.titleSmall : theme.textTheme.bodyMedium)
+            ?.copyWith(color: theme.colorScheme.secondary),
       ),
     );
   }

@@ -329,6 +329,17 @@ void main() {
     expect(find.text('Pickup and destination are too close together.'), findsWidgets);
   });
 
+  testWidgets('a driver who owes KAB is told why he cannot post', (tester) async {
+    rides.postError = const PostgrestException(
+        message: 'You owe KAB 25300 RWF. Pay it to post new rides.', code: 'KB001', details: '25300');
+    await openPostRide(tester);
+    await fillEverything(tester);
+    await tapKey(tester, 'post-ride-button');
+    await show(tester, 'post-error');
+    expect(find.text('You owe KAB 25,300 RWF. Pay it to post new rides. Rides you already posted still go ahead.'),
+        findsOneWidget);
+  });
+
   testWidgets('when the database says the car has fewer seats, the screen says so', (tester) async {
     rides.postError = const PostgrestException(message: 'This vehicle has only 4 passenger seats', code: '23514');
     await openPostRide(tester);

@@ -7,6 +7,7 @@ import '../../l10n/app_localizations.dart';
 import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
+import '../driver/commission_repository.dart';
 import '../driver/fuel.dart';
 import '../driver/fuel_fields.dart';
 import '../driver/plate.dart';
@@ -267,7 +268,12 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
       context.pop();
     } catch (error) {
       if (!mounted) return;
-      setState(() => _postError = _explain(l10n, postRideProblem(error)));
+      final owed = owedFromError(error);
+      setState(
+        () => _postError = owed != null
+            ? l10n.commissionBlocked(formatRwf(owed))
+            : _explain(l10n, postRideProblem(error)),
+      );
     } finally {
       if (mounted) setState(() => _posting = false);
     }

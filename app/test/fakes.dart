@@ -5,6 +5,7 @@ import 'dart:ui' show Rect;
 
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthException, PostgrestException;
+import 'package:kab/features/driver/commission_repository.dart';
 import 'package:kab/features/driver/payout_repository.dart';
 import 'package:kab/features/admin/admin_repository.dart';
 import 'package:kab/features/auth/auth_repository.dart';
@@ -538,8 +539,10 @@ List<Override> fakeServer(
   FakePhoneActions? phone,
   FakeMyLocation? location,
   FakePayoutRepository? payouts,
+  FakeCommissionRepository? commission,
 }) =>
     [
+      commissionRepositoryProvider.overrideWithValue(commission ?? FakeCommissionRepository()),
       payoutRepositoryProvider.overrideWithValue(payouts ?? FakePayoutRepository()),
       myLocationProvider.overrideWithValue(location ?? FakeMyLocation()),
       tripSafetyRepositoryProvider.overrideWithValue(safetyTrips ?? FakeTripSafetyRepository()),
@@ -558,6 +561,25 @@ List<Override> fakeServer(
       serverReachableProvider.overrideWith((ref) async => reachable),
       signedOutLanguageProvider.overrideWith(() => SignedOutLanguage(initial: signedOutLanguage)),
     ];
+
+/// What drivers owe KAB, in memory. [status] null = not a driver.
+class FakeCommissionRepository implements CommissionRepository {
+  CommissionStatus? status = const CommissionStatus(owed: 0, collectAt: 25000, pct: 10, blocked: false);
+  final balanceList = <CommissionBalance>[];
+  final recorded = <({String driverId, int amount, String method})>[];
+
+  @override
+  Future<CommissionStatus?> mine() async => status;
+
+  @override
+  Future<List<CommissionBalance>> balances() async => List.of(balanceList);
+
+  @override
+  Future<void> recordPayment(String driverId, int amount, String method) async {
+    recorded.add((driverId: driverId, amount: amount, method: method));
+    balanceList.removeWhere((b) => b.driverId == driverId && b.owed == amount);
+  }
+}
 
 /// Payment accounts in memory. [options] is what riders see after a trip, by booking id.
 class FakePayoutRepository implements PayoutRepository {

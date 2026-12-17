@@ -2245,6 +2245,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Number copied'**
   String get numberCopied;
+
+  /// No description provided for @commissionOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe KAB {amount}. KAB collects it when it reaches {collectAt}.'**
+  String commissionOwed(String amount, String collectAt);
+
+  /// No description provided for @commissionBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe KAB {amount}. Pay it to post new rides. Rides you already posted still go ahead.'**
+  String commissionBlocked(String amount);
+
+  /// No description provided for @commissionExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'KAB earns {pct}% of what each rider who boarded pays you.'**
+  String commissionExplain(int pct);
+
+  /// No description provided for @notifCommissionDue.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe KAB {amount}. Pay it to keep posting rides.'**
+  String notifCommissionDue(String amount);
+
+  /// No description provided for @adminCommissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What drivers owe'**
+  String get adminCommissionTitle;
+
+  /// No description provided for @adminCommissionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No driver owes KAB anything.'**
+  String get adminCommissionNone;
+
+  /// No description provided for @adminCommissionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 driver owes KAB} other{{count} drivers owe KAB}}'**
+  String adminCommissionCount(int count);
+
+  /// No description provided for @adminBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t post rides'**
+  String get adminBlocked;
+
+  /// No description provided for @adminRecordPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record payment'**
+  String get adminRecordPayment;
+
+  /// No description provided for @adminRecordPaymentFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment from {name}'**
+  String adminRecordPaymentFor(String name);
+
+  /// No description provided for @adminAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (RWF)'**
+  String get adminAmount;
+
+  /// No description provided for @adminAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount from 1 to {max}.'**
+  String adminAmountInvalid(String max);
+
+  /// No description provided for @adminPaymentRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment recorded'**
+  String get adminPaymentRecorded;
 }
 
 class _AppLocalizationsDelegate

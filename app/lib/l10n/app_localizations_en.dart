@@ -1329,4 +1329,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get numberCopied => 'Number copied';
+
+  @override
+  String commissionOwed(String amount, String collectAt) {
+    return 'You owe KAB $amount. KAB collects it when it reaches $collectAt.';
+  }
+
+  @override
+  String commissionBlocked(String amount) {
+    return 'You owe KAB $amount. Pay it to post new rides. Rides you already posted still go ahead.';
+  }
+
+  @override
+  String commissionExplain(int pct) {
+    return 'KAB earns $pct% of what each rider who boarded pays you.';
+  }
+
+  @override
+  String notifCommissionDue(String amount) {
+    return 'You owe KAB $amount. Pay it to keep posting rides.';
+  }
+
+  @override
+  String get adminCommissionTitle => 'What drivers owe';
+
+  @override
+  String get adminCommissionNone => 'No driver owes KAB anything.';
+
+  @override
+  String adminCommissionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count drivers owe KAB',
+      one: '1 driver owes KAB',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminBlocked => 'Can\'t post rides';
+
+  @override
+  String get adminRecordPayment => 'Record payment';
+
+  @override
+  String adminRecordPaymentFor(String name) {
+    return 'Payment from $name';
+  }
+
+  @override
+  String get adminAmount => 'Amount (RWF)';
+
+  @override
+  String adminAmountInvalid(String max) {
+    return 'Enter an amount from 1 to $max.';
+  }
+
+  @override
+  String get adminPaymentRecorded => 'Payment recorded';
 }

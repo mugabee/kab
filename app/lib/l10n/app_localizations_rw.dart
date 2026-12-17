@@ -1335,4 +1335,63 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get numberCopied => 'Nimero yakoporowe';
+
+  @override
+  String commissionOwed(String amount, String collectAt) {
+    return 'Ufitiye KAB $amount. KAB izayakira nageza kuri $collectAt.';
+  }
+
+  @override
+  String commissionBlocked(String amount) {
+    return 'Ufitiye KAB $amount. Yishyure kugira ngo ushyireho ingendo nshya. Ingendo wamaze gushyiraho zirakomeza.';
+  }
+
+  @override
+  String commissionExplain(int pct) {
+    return 'KAB ihabwa $pct% by\'ibyo buri mugenzi winjiye mu modoka akwishyura.';
+  }
+
+  @override
+  String notifCommissionDue(String amount) {
+    return 'Ufitiye KAB $amount. Yishyure kugira ngo ukomeze gushyiraho ingendo.';
+  }
+
+  @override
+  String get adminCommissionTitle => 'Ibyo abashoferi bafitiye KAB';
+
+  @override
+  String get adminCommissionNone => 'Nta mushoferi ufitiye KAB umwenda.';
+
+  @override
+  String adminCommissionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Abashoferi $count bafitiye KAB umwenda',
+      one: 'Umushoferi 1 afitiye KAB umwenda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminBlocked => 'Ntashobora gushyiraho ingendo';
+
+  @override
+  String get adminRecordPayment => 'Andika ubwishyu';
+
+  @override
+  String adminRecordPaymentFor(String name) {
+    return 'Ubwishyu bwa $name';
+  }
+
+  @override
+  String get adminAmount => 'Amafaranga (RWF)';
+
+  @override
+  String adminAmountInvalid(String max) {
+    return 'Andika amafaranga hagati ya 1 na $max.';
+  }
+
+  @override
+  String get adminPaymentRecorded => 'Ubwishyu bwanditswe';
 }

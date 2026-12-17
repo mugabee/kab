@@ -124,6 +124,10 @@ class _NotificationCard extends StatelessWidget {
         Icons.warning_amber_outlined,
         l10n.notifSos(name),
       ),
+      NotificationKind.commissionDue => (
+        Icons.account_balance_wallet_outlined,
+        l10n.notifCommissionDue(formatRwf(n.amountRwf ?? 0)),
+      ),
       NotificationKind.tripEnded => (
         Icons.flag_outlined,
         (n.amountRwf ?? 0) > 0
@@ -157,13 +161,15 @@ class _NotificationCard extends StatelessWidget {
                   child: const SizedBox(width: 10, height: 10),
                 ),
               ),
-        onTap: () => context.push(
-          n.kind == NotificationKind.sos
-              ? '/admin/reports' // admins: the SOS alert is at the top
-              : n.forDriver
-              ? '/rides'
-              : '/trips',
-        ),
+        onTap: () => n.kind == NotificationKind.commissionDue
+            ? context.go('/') // the driver card on Home shows what he owes
+            : context.push(
+                n.kind == NotificationKind.sos
+                    ? '/admin/reports' // admins: the SOS alert is at the top
+                    : n.forDriver
+                    ? '/rides'
+                    : '/trips',
+              ),
       ),
     );
   }
