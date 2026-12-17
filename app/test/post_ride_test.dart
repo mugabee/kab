@@ -170,7 +170,7 @@ void main() {
     await show(tester, 'fuel-share');
     expect(tester.widget<Text>(inForm('fuel-share')).data, '600 RWF', reason: 'the big number: a full car (4 riders)');
     expect(tester.widget<Text>(inForm('fuel-share')).style?.fontSize, 40);
-    expect(tester.widget<Text>(inForm('fuel-cost')).data, 'Trip fuel 3,000 RWF · 4.0 km');
+    expect(tester.widget<Text>(inForm('fuel-cost')).data, 'Trip cost 3,000 RWF · 4.0 km');
   });
 
   testWidgets('fewer seats shows the share for a smaller full car', (tester) async {

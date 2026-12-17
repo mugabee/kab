@@ -543,15 +543,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openSettings => 'Settings';
 
   @override
-  String get fuelSection => 'Fuel sharing';
+  String get fuelSection => 'Sharing the cost';
 
   @override
   String get fuelAfterPlaces =>
-      'Choose the pickup and destination to see the fuel cost.';
+      'Choose the pickup and destination to see the trip cost.';
 
   @override
   String fuelTripLine(String cost, String km) {
-    return 'Trip fuel $cost · $km km';
+    return 'Trip cost $cost · $km km';
   }
 
   @override
@@ -578,11 +578,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fuelExplainShared =>
-      'You and your riders share the fuel. Riders pay you their share directly after the ride. Shares are rounded down, so you never make a profit.';
+      'You and your riders share the cost of the trip. Riders pay you their part directly after the ride. Amounts are rounded down, so you never make a profit.';
 
   @override
   String get fuelExplainRiders =>
-      'Your riders share the fuel. They pay you their share directly after the ride. Shares are rounded down, so you never make a profit.';
+      'Your riders share the cost of the trip. They pay you their part directly after the ride. Amounts are rounded down, so you never make a profit.';
 
   @override
   String get fuelType => 'Fuel';
@@ -610,7 +610,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String myRideFuel(String amount) {
-    return 'Fuel $amount';
+    return 'Trip cost $amount';
   }
 
   @override
@@ -626,7 +626,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String riderShare(String amount) {
-    return 'Fuel share $amount';
+    return 'Travel cost $amount';
   }
 
   @override
@@ -648,7 +648,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get findRideTitle => 'Need a ride?';
 
   @override
-  String get findRideBody => 'Find a driver going your way and share the fuel.';
+  String get findRideBody => 'Find a driver going your way and share the cost.';
 
   @override
   String get whereTo => 'Where to?';
@@ -721,7 +721,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get yourFuelShare => 'Your fuel share';
+  String get yourFuelShare => 'Your travel cost';
 
   @override
   String get shareNote =>
@@ -734,7 +734,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tripFuelTotal(String amount) {
-    return 'Fuel for the whole trip: $amount';
+    return 'Cost of the whole trip: $amount';
   }
 
   @override
@@ -915,7 +915,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noNotifications =>
-      'Nothing new. You will see here when someone joins or leaves your ride, when your fuel share drops, or when a ride is cancelled.';
+      'Nothing new. You will see here when someone joins or leaves your ride, when your travel cost drops, or when a ride is cancelled.';
 
   @override
   String notifRiderJoined(String name) {
@@ -929,7 +929,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String notifShareDropped(String amount) {
-    return 'Your fuel share dropped to $amount';
+    return 'Your travel cost dropped to $amount';
   }
 
   @override
@@ -970,7 +970,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String notifTripEndedPay(String amount) {
-    return 'You have arrived. Your fuel share is $amount.';
+    return 'You have arrived. Your travel cost is $amount.';
   }
 
   @override

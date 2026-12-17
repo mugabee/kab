@@ -546,15 +546,15 @@ class AppLocalizationsRw extends AppLocalizations {
   String get openSettings => 'Igenamiterere';
 
   @override
-  String get fuelSection => 'Gusangira lisansi';
+  String get fuelSection => 'Gusangira ikiguzi cy\'urugendo';
 
   @override
   String get fuelAfterPlaces =>
-      'Hitamo aho uhagurukira n\'aho ujya kugira ngo ubone ikiguzi cya lisansi.';
+      'Hitamo aho uhagurukira n\'aho ujya kugira ngo ubone ikiguzi cy\'urugendo.';
 
   @override
   String fuelTripLine(String cost, String km) {
-    return 'Lisansi y\'urugendo $cost · km $km';
+    return 'Ikiguzi cy\'urugendo $cost · km $km';
   }
 
   @override
@@ -581,11 +581,11 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get fuelExplainShared =>
-      'Wowe n\'abagenzi bawe musangira lisansi. Abagenzi bakwishyura umugabane wabo nyuma y\'urugendo. Imigabane ishyirwa hasi, ku buryo utigera wunguka.';
+      'Wowe n\'abagenzi bawe musangira ikiguzi cy\'urugendo. Abagenzi bakwishyura umugabane wabo nyuma y\'urugendo. Amafaranga ashyirwa hasi, ku buryo utigera wunguka.';
 
   @override
   String get fuelExplainRiders =>
-      'Abagenzi bawe basangira lisansi. Bakwishyura umugabane wabo nyuma y\'urugendo. Imigabane ishyirwa hasi, ku buryo utigera wunguka.';
+      'Abagenzi bawe basangira ikiguzi cy\'urugendo. Bakwishyura umugabane wabo nyuma y\'urugendo. Amafaranga ashyirwa hasi, ku buryo utigera wunguka.';
 
   @override
   String get fuelType => 'Ubwoko bwa lisansi';
@@ -613,7 +613,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String myRideFuel(String amount) {
-    return 'Lisansi $amount';
+    return 'Ikiguzi $amount';
   }
 
   @override
@@ -629,7 +629,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String riderShare(String amount) {
-    return 'Umugabane wa lisansi $amount';
+    return 'Igiciro cy\'urugendo $amount';
   }
 
   @override
@@ -652,7 +652,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get findRideBody =>
-      'Shaka umushoferi ujya aho ujya, musangire lisansi.';
+      'Shaka umushoferi ujya aho ujya, musangire ikiguzi cy\'urugendo.';
 
   @override
   String get whereTo => 'Ujya he?';
@@ -724,7 +724,7 @@ class AppLocalizationsRw extends AppLocalizations {
   }
 
   @override
-  String get yourFuelShare => 'Umugabane wawe wa lisansi';
+  String get yourFuelShare => 'Igiciro cy\'urugendo rwawe';
 
   @override
   String get shareNote =>
@@ -737,7 +737,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String tripFuelTotal(String amount) {
-    return 'Lisansi y\'urugendo rwose: $amount';
+    return 'Ikiguzi cy\'urugendo rwose: $amount';
   }
 
   @override
@@ -919,7 +919,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get noNotifications =>
-      'Nta gishya. Hano uzabona igihe umuntu yinjiye cyangwa avuye mu rugendo rwawe, igihe umugabane wawe wa lisansi wagabanutse, cyangwa igihe urugendo ruhagaritswe.';
+      'Nta gishya. Hano uzabona igihe umuntu yinjiye cyangwa avuye mu rugendo rwawe, igihe igiciro cy\'urugendo rwawe cyagabanutse, cyangwa igihe urugendo ruhagaritswe.';
 
   @override
   String notifRiderJoined(String name) {
@@ -933,7 +933,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String notifShareDropped(String amount) {
-    return 'Umugabane wawe wa lisansi wagabanutse ugera kuri $amount';
+    return 'Igiciro cy\'urugendo rwawe cyagabanutse kigera kuri $amount';
   }
 
   @override
@@ -974,7 +974,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String notifTripEndedPay(String amount) {
-    return 'Wageze. Umugabane wawe wa lisansi ni $amount.';
+    return 'Wageze. Igiciro cy\'urugendo rwawe ni $amount.';
   }
 
   @override

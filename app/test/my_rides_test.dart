@@ -104,7 +104,7 @@ void main() {
     expect(find.byKey(const Key('ride-b')), findsOneWidget);
     expect(find.text('Kicukiro → Kacyiru'), findsNWidgets(2));
     expect(find.text('3 seats'), findsNWidgets(2));
-    expect(find.text('Fuel 3,000 RWF'), findsNWidgets(2));
+    expect(find.text('Trip cost 3,000 RWF'), findsNWidgets(2));
     expect(find.text('Every Mon–Fri'), findsOneWidget, reason: 'only ride b repeats');
     expect(find.text('Mon–Fri · 07:00'), findsOneWidget);
   });
@@ -138,7 +138,7 @@ void main() {
     expect(find.text('Riders who joined'), findsOneWidget);
     expect(find.text('Rose'), findsOneWidget);
     expect(find.text('Remy'), findsOneWidget);
-    expect(find.text('Fuel share 750 RWF'), findsNWidgets(2));
+    expect(find.text('Travel cost 750 RWF'), findsNWidgets(2));
     await tap(tester, 'edit-seats-minus'); // 3 -> 2
     expect(tester.widget<IconButton>(find.byKey(const Key('edit-seats-minus'))).onPressed, isNull,
         reason: 'two riders have joined');

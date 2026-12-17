@@ -77,7 +77,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Notifications'), findsWidgets);
       expect(find.text('Aline joined your ride'), findsOneWidget);
-      expect(find.text('Your fuel share dropped to 400 RWF'), findsOneWidget);
+      expect(find.text('Your travel cost dropped to 400 RWF'), findsOneWidget);
       expect(find.text('The driver cancelled this ride'), findsOneWidget);
       expect(find.textContaining('Kicukiro → Kacyiru'), findsNWidgets(3));
       expect(

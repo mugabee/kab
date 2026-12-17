@@ -995,19 +995,19 @@ abstract class AppLocalizations {
   /// No description provided for @fuelSection.
   ///
   /// In en, this message translates to:
-  /// **'Fuel sharing'**
+  /// **'Sharing the cost'**
   String get fuelSection;
 
   /// No description provided for @fuelAfterPlaces.
   ///
   /// In en, this message translates to:
-  /// **'Choose the pickup and destination to see the fuel cost.'**
+  /// **'Choose the pickup and destination to see the trip cost.'**
   String get fuelAfterPlaces;
 
   /// No description provided for @fuelTripLine.
   ///
   /// In en, this message translates to:
-  /// **'Trip fuel {cost} · {km} km'**
+  /// **'Trip cost {cost} · {km} km'**
   String fuelTripLine(String cost, String km);
 
   /// No description provided for @fuelCarLine.
@@ -1037,13 +1037,13 @@ abstract class AppLocalizations {
   /// No description provided for @fuelExplainShared.
   ///
   /// In en, this message translates to:
-  /// **'You and your riders share the fuel. Riders pay you their share directly after the ride. Shares are rounded down, so you never make a profit.'**
+  /// **'You and your riders share the cost of the trip. Riders pay you their part directly after the ride. Amounts are rounded down, so you never make a profit.'**
   String get fuelExplainShared;
 
   /// No description provided for @fuelExplainRiders.
   ///
   /// In en, this message translates to:
-  /// **'Your riders share the fuel. They pay you their share directly after the ride. Shares are rounded down, so you never make a profit.'**
+  /// **'Your riders share the cost of the trip. They pay you their part directly after the ride. Amounts are rounded down, so you never make a profit.'**
   String get fuelExplainRiders;
 
   /// No description provided for @fuelType.
@@ -1097,7 +1097,7 @@ abstract class AppLocalizations {
   /// No description provided for @myRideFuel.
   ///
   /// In en, this message translates to:
-  /// **'Fuel {amount}'**
+  /// **'Trip cost {amount}'**
   String myRideFuel(String amount);
 
   /// No description provided for @seatsTaken.
@@ -1121,7 +1121,7 @@ abstract class AppLocalizations {
   /// No description provided for @riderShare.
   ///
   /// In en, this message translates to:
-  /// **'Fuel share {amount}'**
+  /// **'Travel cost {amount}'**
   String riderShare(String amount);
 
   /// No description provided for @fewerSeatsThanRiders.
@@ -1145,7 +1145,7 @@ abstract class AppLocalizations {
   /// No description provided for @findRideBody.
   ///
   /// In en, this message translates to:
-  /// **'Find a driver going your way and share the fuel.'**
+  /// **'Find a driver going your way and share the cost.'**
   String get findRideBody;
 
   /// No description provided for @whereTo.
@@ -1241,7 +1241,7 @@ abstract class AppLocalizations {
   /// No description provided for @yourFuelShare.
   ///
   /// In en, this message translates to:
-  /// **'Your fuel share'**
+  /// **'Your travel cost'**
   String get yourFuelShare;
 
   /// No description provided for @shareNote.
@@ -1259,7 +1259,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripFuelTotal.
   ///
   /// In en, this message translates to:
-  /// **'Fuel for the whole trip: {amount}'**
+  /// **'Cost of the whole trip: {amount}'**
   String tripFuelTotal(String amount);
 
   /// No description provided for @reserveSeat.
@@ -1559,7 +1559,7 @@ abstract class AppLocalizations {
   /// No description provided for @noNotifications.
   ///
   /// In en, this message translates to:
-  /// **'Nothing new. You will see here when someone joins or leaves your ride, when your fuel share drops, or when a ride is cancelled.'**
+  /// **'Nothing new. You will see here when someone joins or leaves your ride, when your travel cost drops, or when a ride is cancelled.'**
   String get noNotifications;
 
   /// No description provided for @notifRiderJoined.
@@ -1577,7 +1577,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifShareDropped.
   ///
   /// In en, this message translates to:
-  /// **'Your fuel share dropped to {amount}'**
+  /// **'Your travel cost dropped to {amount}'**
   String notifShareDropped(String amount);
 
   /// No description provided for @notifRideCancelled.
@@ -1649,7 +1649,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifTripEndedPay.
   ///
   /// In en, this message translates to:
-  /// **'You have arrived. Your fuel share is {amount}.'**
+  /// **'You have arrived. Your travel cost is {amount}.'**
   String notifTripEndedPay(String amount);
 
   /// No description provided for @notifTripEndedFree.
