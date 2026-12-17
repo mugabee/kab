@@ -2677,6 +2677,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For {seats} seats'**
   String forSeats(int seats);
+
+  /// No description provided for @approveRidersSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'I approve each rider'**
+  String get approveRidersSwitch;
+
+  /// No description provided for @approveRidersNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Riders send a request; you accept or decline it. Off: riders reserve at once.'**
+  String get approveRidersNote;
+
+  /// No description provided for @requestSeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Request seat'**
+  String get requestSeat;
+
+  /// No description provided for @requestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. {name} will accept or decline it.'**
+  String requestSent(String name);
+
+  /// No description provided for @approvesRidersNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} accepts each rider. Send a request; you get your PIN once {name} accepts.'**
+  String approvesRidersNote(String name);
+
+  /// No description provided for @alreadyRequestedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You asked to join. Waiting for {name}.'**
+  String alreadyRequestedNote(String name);
+
+  /// No description provided for @yourRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get yourRequests;
+
+  /// No description provided for @requestWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name} to accept'**
+  String requestWaiting(String name);
+
+  /// No description provided for @requestDeclinedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can\'t take you on this ride.'**
+  String requestDeclinedNote(String name);
+
+  /// No description provided for @requestClosedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This ride is no longer available.'**
+  String get requestClosedNote;
+
+  /// No description provided for @requestAtMost.
+  ///
+  /// In en, this message translates to:
+  /// **'Your travel cost: at most {amount}'**
+  String requestAtMost(String amount);
+
+  /// No description provided for @requestAtMostSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Your travel cost: at most {amount} for {seats} seats'**
+  String requestAtMostSeats(String amount, int seats);
+
+  /// No description provided for @withdrawRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw request'**
+  String get withdrawRequest;
+
+  /// No description provided for @requestWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Request withdrawn'**
+  String get requestWithdrawn;
+
+  /// No description provided for @requestsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 request} other{{count} requests}}'**
+  String requestsWaiting(int count);
+
+  /// No description provided for @askingToJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking to join'**
+  String get askingToJoin;
+
+  /// No description provided for @acceptRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get acceptRequest;
+
+  /// No description provided for @declineRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get declineRequest;
+
+  /// No description provided for @requestAcceptedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can join. They get their PIN in Your trips.'**
+  String requestAcceptedNote(String name);
+
+  /// No description provided for @requestDeclinedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is told you can\'t take them.'**
+  String requestDeclinedDone(String name);
+
+  /// No description provided for @requestNoSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough seats left for this request.'**
+  String get requestNoSeats;
+
+  /// No description provided for @notifRideRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asks to join your ride'**
+  String notifRideRequested(String name);
+
+  /// No description provided for @notifRequestAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request was accepted. Your PIN is in Your trips.'**
+  String get notifRequestAccepted;
+
+  /// No description provided for @notifRequestDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver can\'t take you on this ride.'**
+  String get notifRequestDeclined;
 }
 
 class _AppLocalizationsDelegate

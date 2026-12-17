@@ -128,6 +128,18 @@ class _NotificationCard extends StatelessWidget {
         Icons.account_balance_wallet_outlined,
         l10n.notifCommissionDue(formatRwf(n.amountRwf ?? 0)),
       ),
+      NotificationKind.rideRequested => (
+        Icons.how_to_reg_outlined,
+        l10n.notifRideRequested(name),
+      ),
+      NotificationKind.requestAccepted => (
+        Icons.check_circle_outline,
+        l10n.notifRequestAccepted,
+      ),
+      NotificationKind.requestDeclined => (
+        Icons.do_not_disturb_on_outlined,
+        l10n.notifRequestDeclined,
+      ),
       NotificationKind.tripEnded => (
         Icons.flag_outlined,
         (n.amountRwf ?? 0) > 0

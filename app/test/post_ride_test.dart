@@ -229,12 +229,21 @@ void main() {
     expect(rides.posted.single.womenOnly, isTrue);
   });
 
+  testWidgets('a driver can choose to approve each rider', (tester) async {
+    await openPostRide(tester, gender: 'male');
+    await fillEverything(tester);
+    await tapKey(tester, 'approve-riders-switch');
+    await tapKey(tester, 'post-ride-button');
+    expect(rides.posted.single.approveRiders, isTrue);
+  });
+
   testWidgets('other drivers do not see the women-only switch', (tester) async {
     await openPostRide(tester, gender: 'male');
     expect(find.byKey(const Key('women-only-switch')), findsNothing);
     await fillEverything(tester);
     await tapKey(tester, 'post-ride-button');
     expect(rides.posted.single.womenOnly, isFalse);
+    expect(rides.posted.single.approveRiders, isFalse, reason: 'reserving is instant unless the driver chooses');
   });
 
   testWidgets('the keyboard stays closed after choosing the date and time', (tester) async {

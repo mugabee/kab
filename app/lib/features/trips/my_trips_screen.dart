@@ -22,11 +22,27 @@ class MyTripsScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final bookings = ref.watch(myBookingsProvider);
+    // Requests to drivers who approve each rider: shown first while they wait.
+    final requests = ref.watch(myRequestsProvider).value ?? const <RideRequest>[];
+    final requestCards = [
+      if (requests.isNotEmpty) ...[
+        Text(l10n.yourRequests, style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        for (final r in requests) ...[
+          _RequestCard(request: r),
+          const SizedBox(height: 12),
+        ],
+        const SizedBox(height: 12),
+      ],
+    ];
     return KabScreen(
       title: l10n.yourTrips,
-      onRefresh: () => ref.refresh(myBookingsProvider.future),
+      onRefresh: () {
+        ref.invalidate(myRequestsProvider);
+        return ref.refresh(myBookingsProvider.future);
+      },
       children: switch (bookings) {
-        AsyncData(:final value) when value.isEmpty => [
+        AsyncData(:final value) when value.isEmpty && requests.isEmpty => [
           Text(
             l10n.noTripsYet,
             key: const Key('no-trips'),
@@ -38,6 +54,7 @@ class MyTripsScreen extends ConsumerWidget {
             ..sort((a, b) => a.departureAt.compareTo(b.departureAt));
           final earlier = value.where((b) => !b.upcoming).toList();
           return [
+            ...requestCards,
             if (upcoming.isNotEmpty) ...[
               Text(l10n.upcomingTrips, style: theme.textTheme.titleMedium),
               const SizedBox(height: 8),
@@ -77,6 +94,92 @@ class MyTripsScreen extends ConsumerWidget {
           ),
         ],
       },
+    );
+  }
+}
+
+/// A request to join a ride: waiting for the driver (the rider can withdraw it), declined,
+/// or closed because the ride left or was cancelled.
+class _RequestCard extends ConsumerStatefulWidget {
+  const _RequestCard({required this.request});
+
+  final RideRequest request;
+
+  @override
+  ConsumerState<_RequestCard> createState() => _RequestCardState();
+}
+
+class _RequestCardState extends ConsumerState<_RequestCard> {
+  bool _busy = false;
+
+  Future<void> _withdraw() async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _busy = true);
+    try {
+      await ref.read(tripRepositoryProvider).withdrawRequest(widget.request.id);
+      messenger.showSnackBar(SnackBar(content: Text(l10n.requestWithdrawn)));
+      ref.invalidate(myRequestsProvider);
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.errorGeneric)));
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    final r = widget.request;
+    return Card(
+      key: Key('request-${r.id}'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(rideWhen(context, r.departureAt), style: muted),
+            const SizedBox(height: 2),
+            Text('${r.pickupLabel} → ${r.dropoffLabel}', style: theme.textTheme.titleMedium),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Avatar(photoPath: r.driverPhotoPath, name: r.driverFirstName, radius: 20),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    switch (r.status) {
+                      RequestStatus.pending => l10n.requestWaiting(r.driverFirstName),
+                      RequestStatus.declined => l10n.requestDeclinedNote(r.driverFirstName),
+                      RequestStatus.closed => l10n.requestClosedNote,
+                    },
+                    key: Key('request-status-${r.id}'),
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ),
+              ],
+            ),
+            if (r.status == RequestStatus.pending) ...[
+              const SizedBox(height: 8),
+              Text(
+                r.seats > 1
+                    ? l10n.requestAtMostSeats(formatRwf(r.quotedTotal), r.seats)
+                    : l10n.requestAtMost(formatRwf(r.quotedTotal)),
+                style: muted,
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton(
+                  key: Key('withdraw-${r.id}'),
+                  onPressed: _busy ? null : _withdraw,
+                  child: Text(l10n.withdrawRequest),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }

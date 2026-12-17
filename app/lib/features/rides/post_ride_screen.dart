@@ -82,6 +82,7 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
   DateTime? _date; // a Kigali calendar day
   TimeOfDay? _time; // Kigali wall-clock time
   bool _womenOnly = false; // only shown to women drivers
+  bool _approveRiders = false; // riders send a request the driver accepts
   bool _repeat = false; // false: once on _date; true: every week on _days
   Set<int> _days = {1, 2, 3, 4, 5}; // 1 = Monday ... 7 = Sunday; weekdays to start with
   late DriverCar _car = widget.setup.cars.first;
@@ -248,6 +249,7 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
           minute: _time!.minute,
           seats: _seats,
           womenOnly: _womenOnly,
+          approveRiders: _approveRiders,
         ));
         done = l10n.seriesSaved(made);
       } else {
@@ -260,6 +262,7 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
           departureAt: _departure!,
           seats: _seats,
           womenOnly: _womenOnly,
+          approveRiders: _approveRiders,
         ));
         done = l10n.ridePosted;
       }
@@ -465,6 +468,16 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
             value: _womenOnly,
             onChanged: (value) => setState(() => _womenOnly = value),
           ),
+
+        // Approving riders: off by default, so reserving is instant.
+        SwitchListTile(
+          key: const Key('approve-riders-switch'),
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.approveRidersSwitch),
+          subtitle: Text(l10n.approveRidersNote),
+          value: _approveRiders,
+          onChanged: (value) => setState(() => _approveRiders = value),
+        ),
 
         section(l10n.fuelSection),
         _fuelBlock(context),

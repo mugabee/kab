@@ -4,7 +4,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// What happened (see the notification_kind enum in the database).
-enum NotificationKind { riderJoined, riderLeft, shareDropped, rideCancelled, tripStarted, tripEnded, sos, commissionDue }
+enum NotificationKind {
+  riderJoined,
+  riderLeft,
+  shareDropped,
+  rideCancelled,
+  tripStarted,
+  tripEnded,
+  sos,
+  commissionDue,
+  rideRequested,
+  requestAccepted,
+  requestDeclined,
+}
 
 NotificationKind _kind(String k) => switch (k) {
   'rider_joined' => NotificationKind.riderJoined,
@@ -14,6 +26,9 @@ NotificationKind _kind(String k) => switch (k) {
   'trip_ended' => NotificationKind.tripEnded,
   'sos' => NotificationKind.sos,
   'commission_due' => NotificationKind.commissionDue,
+  'ride_requested' => NotificationKind.rideRequested,
+  'request_accepted' => NotificationKind.requestAccepted,
+  'request_declined' => NotificationKind.requestDeclined,
   _ => NotificationKind.rideCancelled,
 };
 
@@ -60,7 +75,8 @@ class KabNotification {
   /// Riders' notifications lead to "Your trips"; drivers' to "Your rides".
   bool get forDriver =>
       kind == NotificationKind.riderJoined ||
-      kind == NotificationKind.riderLeft;
+      kind == NotificationKind.riderLeft ||
+      kind == NotificationKind.rideRequested;
 }
 
 /// The signed-in user's notifications. The database makes them (when someone joins,

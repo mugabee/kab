@@ -54,6 +54,8 @@ class RideMatch {
     this.driverRatingCount = 0,
     this.driverId,
     this.driverPreferences = const [],
+    this.approveRiders = false,
+    this.alreadyRequested = false,
   });
 
   factory RideMatch.fromJson(Map<String, dynamic> r) => RideMatch(
@@ -79,6 +81,8 @@ class RideMatch {
         driverRatingCount: r['driver_rating_count'] as int? ?? 0,
         driverId: r['driver_id'] as String?,
         driverPreferences: List<String>.from(r['driver_preferences'] as List? ?? const []),
+        approveRiders: r['approve_riders'] as bool? ?? false,
+        alreadyRequested: r['already_requested'] as bool? ?? false,
       );
 
   final String rideId;
@@ -107,6 +111,12 @@ class RideMatch {
 
   /// The driver's ride preferences (no smoking, quiet ride…).
   final List<String> driverPreferences;
+
+  /// The driver accepts each rider: riders send a request instead of reserving at once.
+  final bool approveRiders;
+
+  /// This rider has a request waiting on this ride.
+  final bool alreadyRequested;
 }
 
 /// What joining with some seats would cost (see join_quote() in the database).
@@ -122,6 +132,55 @@ class JoinQuote {
 final joinQuoteProvider = FutureProvider.autoDispose.family<JoinQuote?, (String, int)>(
   (ref, key) => ref.watch(tripRepositoryProvider).joinQuote(key.$1, key.$2),
 );
+
+enum RequestStatus { pending, declined, closed }
+
+/// One of the rider's requests to join a ride that needs the driver's approval
+/// (see my_requests() in the database). Accepted requests become bookings.
+class RideRequest {
+  const RideRequest({
+    required this.id,
+    required this.status,
+    required this.seats,
+    required this.quotedTotal,
+    required this.rideId,
+    required this.departureAt,
+    required this.pickupLabel,
+    required this.dropoffLabel,
+    required this.driverFirstName,
+    this.driverPhotoPath,
+    this.driverId = '',
+  });
+
+  factory RideRequest.fromJson(Map<String, dynamic> r) => RideRequest(
+        id: r['request_id'] as String,
+        // A pending request on a ride that has left or was cancelled is shown as closed.
+        status: r['ride_status'] != 'scheduled' && r['status'] == 'pending'
+            ? RequestStatus.closed
+            : RequestStatus.values.byName(r['status'] as String),
+        seats: r['seats'] as int,
+        quotedTotal: r['quoted_total_rwf'] as int,
+        rideId: r['ride_id'] as String,
+        departureAt: DateTime.parse(r['departure_at'] as String).toUtc(),
+        pickupLabel: r['pickup_label'] as String,
+        dropoffLabel: r['dropoff_label'] as String,
+        driverFirstName: r['driver_first_name'] as String? ?? '',
+        driverPhotoPath: r['driver_photo_path'] as String?,
+        driverId: r['driver_id'] as String? ?? '',
+      );
+
+  final String id;
+  final RequestStatus status;
+  final int seats;
+  final int quotedTotal; // the most the rider will pay if accepted (all seats)
+  final String rideId;
+  final DateTime departureAt;
+  final String pickupLabel;
+  final String dropoffLabel;
+  final String driverFirstName;
+  final String? driverPhotoPath;
+  final String driverId;
+}
 
 /// What joining gives the rider (see book_ride() in the database).
 class Booked {
@@ -255,6 +314,7 @@ JoinProblem joinProblem(Object error) {
   if (message.contains('no longer available')) return JoinProblem.gone;
   if (message.contains('already joined')) return JoinProblem.alreadyJoined;
   if (message.contains('women only')) return JoinProblem.womenOnly;
+  if (message.contains('already asked')) return JoinProblem.alreadyJoined;
   return JoinProblem.other;
 }
 
@@ -295,6 +355,18 @@ class TripRepository {
     return JoinQuote(perSeat: r['per_seat_rwf'] as int, total: r['total_rwf'] as int, seatsLeft: r['seats_left'] as int);
   }
 
+  /// Asks to join a ride whose driver approves each rider. No seat is taken yet.
+  Future<void> request(String rideId, {int seats = 1}) =>
+      _client.rpc('request_ride', params: {'ride': rideId, 'seats': seats});
+
+  Future<void> withdrawRequest(String requestId) =>
+      _client.rpc('withdraw_request', params: {'request': requestId});
+
+  Future<List<RideRequest>> myRequests() async {
+    final rows = await _client.rpc('my_requests') as List;
+    return [for (final r in rows.cast<Map<String, dynamic>>()) RideRequest.fromJson(r)];
+  }
+
   Future<void> leave(String bookingId) => _client.rpc('cancel_booking', params: {'booking': bookingId});
 
   /// Whether riders pay their fuel share yet. Off during the free beta.
@@ -332,4 +404,13 @@ final myBookingsProvider = FutureProvider.autoDispose<List<MyBooking>>((ref) {
     if (previous is AsyncData && next is AsyncData) ref.invalidateSelf();
   });
   return ref.watch(tripRepositoryProvider).myBookings();
+});
+
+/// The rider's requests that are waiting, declined or closed (reloaded on each notification,
+/// so an accepted request moves to the bookings at once).
+final myRequestsProvider = FutureProvider.autoDispose<List<RideRequest>>((ref) {
+  ref.listen(notificationsProvider, (previous, next) {
+    if (previous is AsyncData && next is AsyncData) ref.invalidateSelf();
+  });
+  return ref.watch(tripRepositoryProvider).myRequests();
 });

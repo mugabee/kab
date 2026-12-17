@@ -247,6 +247,21 @@ class FakeRideRepository implements RideRepository {
   final updates = <({String id, int seats, DateTime? departureAt})>[];
   final cancelled = <String>[];
   final stopped = <String>[];
+
+  /// Riders asking to join, by ride id; decisions made (request id, accepted?).
+  final joinRequests = <String, List<JoinRequest>>{};
+  final decisions = <(String, bool)>[];
+
+  @override
+  Future<List<JoinRequest>> requestsFor(String rideId) async => List.of(joinRequests[rideId] ?? const []);
+
+  @override
+  Future<void> decideRequest(String requestId, {required bool accept}) async {
+    decisions.add((requestId, accept));
+    for (final list in joinRequests.values) {
+      list.removeWhere((q) => q.id == requestId);
+    }
+  }
   final seriesUpdates = <({String id, Set<int> days, int hour, int minute, int seats})>[];
   int keptAfterSeriesUpdate = 0;
   Object? updateSeriesError;
@@ -268,6 +283,7 @@ class FakeRideRepository implements RideRepository {
               seriesId: r.seriesId,
               stage: stages[r.id] ?? r.stage,
               canStartAt: r.canStartAt,
+              requestsWaiting: r.requestsWaiting,
             ),
         ],
         series: List.of(mySeries),
@@ -433,6 +449,26 @@ class FakeTripRepository implements TripRepository {
   }
 
   final joinedSeats = <int>[];
+
+  /// Requests sent (ride id, seats) and the rider's requests shown in Your trips.
+  final requested = <(String, int)>[];
+  final requests = <RideRequest>[];
+  final withdrawn = <String>[];
+
+  @override
+  Future<void> request(String rideId, {int seats = 1}) async {
+    if (joinError != null) throw joinError!;
+    requested.add((rideId, seats));
+  }
+
+  @override
+  Future<void> withdrawRequest(String requestId) async {
+    withdrawn.add(requestId);
+    requests.removeWhere((r) => r.id == requestId);
+  }
+
+  @override
+  Future<List<RideRequest>> myRequests() async => List.of(requests);
 
   @override
   Future<JoinQuote?> joinQuote(String rideId, int seats) async {

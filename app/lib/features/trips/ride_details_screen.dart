@@ -43,9 +43,17 @@ class _RideDetailsScreenState extends ConsumerState<RideDetailsScreen> {
       _error = null;
     });
     try {
-      final booked = await ref.read(tripRepositoryProvider).join(_m.rideId, seats: _seats);
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.seatReserved(booked.pin))));
+      final trips = ref.read(tripRepositoryProvider);
+      if (_m.approveRiders) {
+        // The driver accepts each rider: send a request; no seat is taken yet.
+        await trips.request(_m.rideId, seats: _seats);
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.requestSent(_m.driverFirstName))));
+      } else {
+        final booked = await trips.join(_m.rideId, seats: _seats);
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.seatReserved(booked.pin))));
+      }
       _openTrips();
     } catch (e) {
       if (!mounted) return;
@@ -85,7 +93,7 @@ class _RideDetailsScreenState extends ConsumerState<RideDetailsScreen> {
             Text(_error!, key: const Key('join-error'), style: TextStyle(color: theme.colorScheme.error)),
             const SizedBox(height: 8),
           ],
-          if (_m.alreadyJoined)
+          if (_m.alreadyJoined || _m.alreadyRequested)
             FilledButton(key: const Key('open-trips'), onPressed: _openTrips, child: Text(l10n.openYourTrips))
           else
             FilledButton(
@@ -93,7 +101,7 @@ class _RideDetailsScreenState extends ConsumerState<RideDetailsScreen> {
               onPressed: _joining ? null : _join,
               child: _joining
                   ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))
-                  : Text(l10n.reserveSeat),
+                  : Text(_m.approveRiders ? l10n.requestSeat : l10n.reserveSeat),
             ),
         ],
       ),
@@ -141,8 +149,16 @@ class _RideDetailsScreenState extends ConsumerState<RideDetailsScreen> {
         ),
         const SizedBox(height: 24),
 
+        if (_m.approveRiders) ...[
+          Text(
+            _m.alreadyRequested ? l10n.alreadyRequestedNote(_m.driverFirstName) : l10n.approvesRidersNote(_m.driverFirstName),
+            key: const Key('details-approval'),
+            style: theme.textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 16),
+        ],
         // Seats: only when more than one is left and the rider hasn't joined yet.
-        if (!_m.alreadyJoined && maxSeats > 1) ...[
+        if (!_m.alreadyJoined && !_m.alreadyRequested && maxSeats > 1) ...[
           Row(
             children: [
               Expanded(child: Text(l10n.seatsToReserve, style: theme.textTheme.titleMedium)),

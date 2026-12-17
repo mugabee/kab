@@ -100,6 +100,7 @@ class RideDraft {
     required this.departureAt,
     required this.seats,
     this.womenOnly = false,
+    this.approveRiders = false,
   });
 
   final String carId;
@@ -110,6 +111,7 @@ class RideDraft {
   final DateTime departureAt; // UTC
   final int seats;
   final bool womenOnly; // only women may join (the driver must be a woman too)
+  final bool approveRiders; // riders send a request; the driver accepts or declines
 }
 
 /// A ride that repeats every week on the chosen days (a row in ride_series).
@@ -126,6 +128,7 @@ class SeriesDraft {
     required this.minute,
     required this.seats,
     this.womenOnly = false,
+    this.approveRiders = false,
   });
 
   final String carId;
@@ -138,6 +141,7 @@ class SeriesDraft {
   final int minute;
   final int seats;
   final bool womenOnly; // only women may join (the driver must be a woman too)
+  final bool approveRiders; // riders send a request; the driver accepts or declines
 }
 
 /// One of the driver's upcoming rides, as shown on "Your rides".
@@ -154,7 +158,11 @@ class MyRide {
     this.seriesId,
     this.stage = TripStage.scheduled,
     DateTime? canStartAt,
+    this.requestsWaiting = 0,
   }) : canStartAt = canStartAt ?? departureAt;
+
+  /// Riders asking to join (rides where the driver approves each rider).
+  final int requestsWaiting;
 
   final String id;
   final DateTime departureAt; // UTC
@@ -246,6 +254,27 @@ class DriveTrip {
 
 /// What happened when the driver typed a rider's PIN.
 enum BoardResult { boarded, wrongPin, locked }
+
+/// A rider asking to join one of the driver's rides (see ride_requests_for()).
+class JoinRequest {
+  const JoinRequest({
+    required this.id,
+    required this.riderId,
+    required this.firstName,
+    this.photoPath,
+    this.seats = 1,
+    this.rating,
+    this.ratingCount = 0,
+  });
+
+  final String id;
+  final String riderId;
+  final String firstName;
+  final String? photoPath;
+  final int seats;
+  final double? rating;
+  final int ratingCount;
+}
 
 /// One of the driver's active repeating rides (a row in ride_series).
 class MySeries {
@@ -353,6 +382,7 @@ class RideRepository {
         'departure_at': ride.departureAt.toUtc().toIso8601String(),
         'seats_offered': ride.seats,
         'women_only': ride.womenOnly,
+        'approve_riders': ride.approveRiders,
         // No price: the database works out the fuel cost.
       });
 
@@ -371,6 +401,7 @@ class RideRepository {
           'repeat_days': (series.days.toList()..sort()),
           'seats_offered': series.seats,
           'women_only': series.womenOnly,
+          'approve_riders': series.approveRiders,
         })
         .select('id')
         .single();
@@ -399,6 +430,10 @@ class RideRepository {
         .eq('is_active', true)
         .order('departure_time', ascending: true);
     final settings = await _client.from('settings').select('min_notice_minutes, trip_start_early_minutes').single();
+    final waiting = {
+      for (final w in (await _client.rpc('my_pending_requests') as List).cast<Map<String, dynamic>>())
+        w['ride_id'] as String: w['waiting'] as int,
+    };
     final early = Duration(minutes: settings['trip_start_early_minutes'] as int);
     return MyRides(
       rides: [
@@ -413,6 +448,7 @@ class RideRepository {
             fuelCost: r['fuel_cost_rwf'] as int,
             seatsBooked: r['seats_booked'] as int,
             seriesId: r['series_id'] as String?,
+            requestsWaiting: waiting[r['id']] ?? 0,
             stage: tripStage(r['status'] as String),
             canStartAt: DateTime.parse(r['departure_at'] as String).toUtc().subtract(early),
           ),
@@ -517,6 +553,27 @@ class RideRepository {
     });
     return kept as int;
   }
+
+  /// Riders asking to join one of the driver's rides.
+  Future<List<JoinRequest>> requestsFor(String rideId) async {
+    final rows = await _client.rpc('ride_requests_for', params: {'ride': rideId}) as List;
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        JoinRequest(
+          id: r['request_id'] as String,
+          riderId: r['rider_id'] as String,
+          firstName: r['first_name'] as String? ?? '',
+          photoPath: r['photo_path'] as String?,
+          seats: r['seats'] as int,
+          rating: (r['rating'] as num?)?.toDouble(),
+          ratingCount: r['rating_count'] as int? ?? 0,
+        ),
+    ];
+  }
+
+  /// Accepts (the rider gets a booking and a PIN) or declines a request.
+  Future<void> decideRequest(String requestId, {required bool accept}) =>
+      _client.rpc('decide_request', params: {'request': requestId, 'accept': accept});
 
   /// Stops a repeating ride: no more rides are added at night, and its upcoming
   /// rides are cancelled. Stopping first means the nightly job can't add a new one in between.

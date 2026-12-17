@@ -1601,4 +1601,101 @@ class AppLocalizationsRw extends AppLocalizations {
   String forSeats(int seats) {
     return 'Ku myanya $seats';
   }
+
+  @override
+  String get approveRidersSwitch => 'Nemeza buri mugenzi';
+
+  @override
+  String get approveRidersNote =>
+      'Abagenzi bohereza ubusabe; wowe ukemera cyangwa ukanga. Bifunze: abagenzi bafata imyanya ako kanya.';
+
+  @override
+  String get requestSeat => 'Saba umwanya';
+
+  @override
+  String requestSent(String name) {
+    return 'Ubusabe bwoherejwe. $name azabwemera cyangwa abwange.';
+  }
+
+  @override
+  String approvesRidersNote(String name) {
+    return '$name yemeza buri mugenzi. Ohereza ubusabe; uzahabwa PIN $name amaze kubwemera.';
+  }
+
+  @override
+  String alreadyRequestedNote(String name) {
+    return 'Wasabye kwinjira. Dutegereje $name.';
+  }
+
+  @override
+  String get yourRequests => 'Ubusabe';
+
+  @override
+  String requestWaiting(String name) {
+    return 'Dutegereje ko $name abyemera';
+  }
+
+  @override
+  String requestDeclinedNote(String name) {
+    return '$name ntashobora kugutwara kuri uru rugendo.';
+  }
+
+  @override
+  String get requestClosedNote => 'Uru rugendo ntirukiboneka.';
+
+  @override
+  String requestAtMost(String amount) {
+    return 'Igiciro cy\'urugendo: ntikirenga $amount';
+  }
+
+  @override
+  String requestAtMostSeats(String amount, int seats) {
+    return 'Igiciro cy\'urugendo: ntikirenga $amount ku myanya $seats';
+  }
+
+  @override
+  String get withdrawRequest => 'Kuraho ubusabe';
+
+  @override
+  String get requestWithdrawn => 'Ubusabe bwavanyweho';
+
+  @override
+  String requestsWaiting(int count) {
+    return 'Ubusabe $count';
+  }
+
+  @override
+  String get askingToJoin => 'Abasaba kwinjira';
+
+  @override
+  String get acceptRequest => 'Emera';
+
+  @override
+  String get declineRequest => 'Anga';
+
+  @override
+  String requestAcceptedNote(String name) {
+    return '$name ashobora kwinjira. Arabona PIN mu Ngendo zanjye.';
+  }
+
+  @override
+  String requestDeclinedDone(String name) {
+    return '$name aramenyeshwa ko udashobora kumutwara.';
+  }
+
+  @override
+  String get requestNoSeats => 'Nta myanya ihagije isigaye kuri ubu busabe.';
+
+  @override
+  String notifRideRequested(String name) {
+    return '$name arasaba kwinjira mu rugendo rwawe';
+  }
+
+  @override
+  String get notifRequestAccepted =>
+      'Ubusabe bwawe bwemewe. PIN yawe iri mu Ngendo zanjye.';
+
+  @override
+  String get notifRequestDeclined =>
+      'Umushoferi ntashobora kugutwara kuri uru rugendo.';
 }

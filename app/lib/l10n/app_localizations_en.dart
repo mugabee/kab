@@ -1601,4 +1601,106 @@ class AppLocalizationsEn extends AppLocalizations {
   String forSeats(int seats) {
     return 'For $seats seats';
   }
+
+  @override
+  String get approveRidersSwitch => 'I approve each rider';
+
+  @override
+  String get approveRidersNote =>
+      'Riders send a request; you accept or decline it. Off: riders reserve at once.';
+
+  @override
+  String get requestSeat => 'Request seat';
+
+  @override
+  String requestSent(String name) {
+    return 'Request sent. $name will accept or decline it.';
+  }
+
+  @override
+  String approvesRidersNote(String name) {
+    return '$name accepts each rider. Send a request; you get your PIN once $name accepts.';
+  }
+
+  @override
+  String alreadyRequestedNote(String name) {
+    return 'You asked to join. Waiting for $name.';
+  }
+
+  @override
+  String get yourRequests => 'Requests';
+
+  @override
+  String requestWaiting(String name) {
+    return 'Waiting for $name to accept';
+  }
+
+  @override
+  String requestDeclinedNote(String name) {
+    return '$name can\'t take you on this ride.';
+  }
+
+  @override
+  String get requestClosedNote => 'This ride is no longer available.';
+
+  @override
+  String requestAtMost(String amount) {
+    return 'Your travel cost: at most $amount';
+  }
+
+  @override
+  String requestAtMostSeats(String amount, int seats) {
+    return 'Your travel cost: at most $amount for $seats seats';
+  }
+
+  @override
+  String get withdrawRequest => 'Withdraw request';
+
+  @override
+  String get requestWithdrawn => 'Request withdrawn';
+
+  @override
+  String requestsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count requests',
+      one: '1 request',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get askingToJoin => 'Asking to join';
+
+  @override
+  String get acceptRequest => 'Accept';
+
+  @override
+  String get declineRequest => 'Decline';
+
+  @override
+  String requestAcceptedNote(String name) {
+    return '$name can join. They get their PIN in Your trips.';
+  }
+
+  @override
+  String requestDeclinedDone(String name) {
+    return '$name is told you can\'t take them.';
+  }
+
+  @override
+  String get requestNoSeats => 'Not enough seats left for this request.';
+
+  @override
+  String notifRideRequested(String name) {
+    return '$name asks to join your ride';
+  }
+
+  @override
+  String get notifRequestAccepted =>
+      'Your request was accepted. Your PIN is in Your trips.';
+
+  @override
+  String get notifRequestDeclined => 'The driver can\'t take you on this ride.';
 }

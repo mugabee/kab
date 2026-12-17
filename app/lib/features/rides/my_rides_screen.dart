@@ -7,6 +7,7 @@ import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
 import '../profile/avatar.dart';
+import '../ratings/rating_widgets.dart';
 import 'money.dart';
 import '../driver/commission_repository.dart' show owedFromError;
 import 'post_ride_screen.dart' show WeekdayChips, dateTimePickersProvider;
@@ -33,6 +34,11 @@ List<String> _dayNames(BuildContext context) => [for (final n in context.l10n.we
 String _when(BuildContext context, DateTime at) => rideWhen(context, at);
 
 String _two(int n) => n.toString().padLeft(2, '0');
+
+/// Riders asking to join a ride, for its sheet.
+final rideRequestsProvider = FutureProvider.autoDispose.family<List<JoinRequest>, String>(
+  (ref, rideId) => ref.watch(rideRepositoryProvider).requestsFor(rideId),
+);
 
 /// The riders who joined a ride, for its sheet.
 final rideRidersProvider = FutureProvider.autoDispose.family<List<RideRider>, String>(
@@ -155,6 +161,12 @@ class _RideCard extends ConsumerWidget {
                     ride.seatsBooked > 0 ? l10n.seatsTaken(ride.seatsBooked, ride.seats) : l10n.seatsCount(ride.seats),
                     key: Key('ride-seats-${ride.id}'),
                   ),
+                  if (ride.requestsWaiting > 0)
+                    Text(
+                      l10n.requestsWaiting(ride.requestsWaiting),
+                      key: Key('ride-requests-${ride.id}'),
+                      style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.secondary, fontWeight: FontWeight.w600),
+                    ),
                   Text(
                     l10n.myRideFuel(formatRwf(ride.fuelCost)),
                     style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.secondary, fontWeight: FontWeight.w600),
@@ -372,6 +384,13 @@ class _RideSheetState extends ConsumerState<_RideSheet> {
               ],
             ),
 
+            if (_ride.requestsWaiting > 0) ...[
+              const SizedBox(height: 20),
+              Text(l10n.askingToJoin, style: theme.textTheme.titleMedium),
+              const SizedBox(height: 8),
+              _RequestsList(rideId: _ride.id),
+            ],
+
             if (_ride.seatsBooked > 0) ...[
               const SizedBox(height: 20),
               Text(l10n.ridersJoined, style: theme.textTheme.titleMedium),
@@ -415,6 +434,98 @@ class _RideSheetState extends ConsumerState<_RideSheet> {
 }
 
 /// First name, photo and fuel share of each rider who joined. No phone numbers, no PINs.
+/// Riders asking to join: Accept gives them a booking and a PIN; Decline tells them.
+class _RequestsList extends ConsumerStatefulWidget {
+  const _RequestsList({required this.rideId});
+
+  final String rideId;
+
+  @override
+  ConsumerState<_RequestsList> createState() => _RequestsListState();
+}
+
+class _RequestsListState extends ConsumerState<_RequestsList> {
+  bool _busy = false;
+
+  Future<void> _decide(JoinRequest request, bool accept) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _busy = true);
+    try {
+      await ref.read(rideRepositoryProvider).decideRequest(request.id, accept: accept);
+      messenger.showSnackBar(SnackBar(
+        content: Text(accept ? l10n.requestAcceptedNote(request.firstName) : l10n.requestDeclinedDone(request.firstName)),
+      ));
+      ref.invalidate(rideRequestsProvider(widget.rideId));
+      ref.invalidate(rideRidersProvider(widget.rideId));
+      ref.invalidate(myRidesProvider);
+      // The sheet shows the ride as it was opened: close it so the new seats show.
+      if (accept && mounted) Navigator.of(context).pop();
+    } catch (e) {
+      final left = e is PostgrestException && e.message.contains('seats left');
+      messenger.showSnackBar(SnackBar(content: Text(left ? l10n.requestNoSeats : l10n.errorGeneric)));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return ref.watch(rideRequestsProvider(widget.rideId)).when(
+          loading: () => const Center(child: Padding(padding: EdgeInsets.all(8), child: CircularProgressIndicator())),
+          error: (_, _) => Text(l10n.errorGeneric),
+          data: (requests) => Column(
+            children: [
+              for (final q in requests)
+                Padding(
+                  key: Key('join-request-${q.id}'),
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Avatar(photoPath: q.photoPath, name: q.firstName, radius: 20),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(q.seats > 1 ? l10n.riderWithSeats(q.firstName, q.seats) : q.firstName,
+                                    style: theme.textTheme.bodyLarge),
+                                RatingLabel(average: q.rating, count: q.ratingCount),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          TextButton(
+                            key: Key('decline-${q.id}'),
+                            onPressed: _busy ? null : () => _decide(q, false),
+                            child: Text(l10n.declineRequest),
+                          ),
+                          const SizedBox(width: 8),
+                          OutlinedButton(
+                            key: Key('accept-${q.id}'),
+                            onPressed: _busy ? null : () => _decide(q, true),
+                            child: Text(l10n.acceptRequest),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        );
+  }
+}
+
 class _RidersList extends ConsumerWidget {
   const _RidersList({required this.rideId});
 
