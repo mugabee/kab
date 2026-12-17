@@ -85,6 +85,12 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # Licence texts shown on the in-app "Open-source licences" page (see lib/features/about/).
+  assets:
+    - assets/fonts/Inter-OFL.txt
+    - assets/fonts/PlayfairDisplay-OFL.txt
+    - assets/licenses/MOTIS-MIT.txt
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/kab_screen.dart';
@@ -174,7 +175,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               ),
           ],
         ),
-        const SizedBox(height: 48),
+        const SizedBox(height: 32),
+        TextButton.icon(
+          key: const Key('about-button'),
+          onPressed: () => context.push('/about'),
+          icon: const Icon(Icons.help_outline),
+          label: Text(l10n.aboutTitle),
+        ),
+        const SizedBox(height: 16),
         OutlinedButton.icon(
           key: const Key('sign-out-button'),
           onPressed: _busy ? null : () => ref.read(authRepositoryProvider).signOut(),

@@ -1394,4 +1394,71 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get adminPaymentRecorded => 'Ubwishyu bwanditswe';
+
+  @override
+  String get aboutTitle => 'Ibyerekeye KAB n\'ubufasha';
+
+  @override
+  String get aboutIntro =>
+      'KAB ni ugusangira imodoka: abashoferi basangiza abandi imyanya irimo ubusa mu ngendo basanzwe bakora, kandi abari mu modoka bose bagasangira ikiguzi cy\'urugendo.';
+
+  @override
+  String get faqTitle => 'Ibibazo';
+
+  @override
+  String get faqCostQ => 'Igiciro cy\'urugendo kibarwa gute?';
+
+  @override
+  String get faqCostA =>
+      'Bishingira ku ntera y\'urugendo, lisansi imodoka ikoresha n\'igiciro cya lisansi. Abari mu modoka bose barakisangira, n\'umushoferi, kandi amafaranga ashyirwa hasi, ku buryo abashoferi batunguka.';
+
+  @override
+  String get faqDropQ => 'Kuki igiciro cy\'urugendo rwanjye cyagabanutse?';
+
+  @override
+  String get faqDropA =>
+      'Iyo abagenzi benshi bifatanyije, buri wese yishyura make. Ntikirenga icyo werekwe igihe wafataga umwanya.';
+
+  @override
+  String get faqPayQ => 'Nishyura nte?';
+
+  @override
+  String get faqPayA =>
+      'Ishyura umushoferi ubwawe nyuma y\'urugendo, kuri MoMo, banki cyangwa mu ntoki, ukoresheje uburyo umushoferi yashyizeho. KAB ntifata amafaranga yawe. Mu gihe cy\'igerageza nta kwishyura.';
+
+  @override
+  String get faqPinQ => 'PIN yo kwinjira ni iki?';
+
+  @override
+  String get faqPinA =>
+      'Yibwire umushoferi igihe winjiye mu modoka. Niba utinjiye, nta cyo wishyura.';
+
+  @override
+  String get faqEarnQ => 'KAB ibona amafaranga ite?';
+
+  @override
+  String faqEarnA(int pct) {
+    return 'Abagenzi bakoresha KAB ku buntu. Abashoferi bafitiye KAB $pct% by\'ibyo abagenzi babishyura.';
+  }
+
+  @override
+  String get faqEarnAGeneric =>
+      'Abagenzi bakoresha KAB ku buntu. Abashoferi bafitiye KAB igice gito cy\'ibyo abagenzi babishyura.';
+
+  @override
+  String get faqPrivacyQ => 'Ni nde ubona nimero yanjye ya telefoni?';
+
+  @override
+  String get faqPrivacyA =>
+      'Nta we. Abandi babona izina ryawe, ifoto n\'amanota. Konti z\'umushoferi zerekwa gusa abagenzi bagomba kwishyura urugendo.';
+
+  @override
+  String get helpTitle => 'Hari ikibazo?';
+
+  @override
+  String get helpBody =>
+      'Ku kibazo cy\'umuntu cyangwa urugendo, fungura urugendo ukoreshe Tanga raporo. Mu kaga, koresha SOS: ihamagara 112 ikanamenyesha KAB.';
+
+  @override
+  String get licencesButton => 'Impushya z\'ikoranabuhanga rifunguye';
 }

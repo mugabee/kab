@@ -1388,4 +1388,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminPaymentRecorded => 'Payment recorded';
+
+  @override
+  String get aboutTitle => 'About and help';
+
+  @override
+  String get aboutIntro =>
+      'KAB is carpooling: drivers share the empty seats on trips they already make, and everyone in the car shares the cost of the trip.';
+
+  @override
+  String get faqTitle => 'Questions';
+
+  @override
+  String get faqCostQ => 'How is the travel cost worked out?';
+
+  @override
+  String get faqCostA =>
+      'From the trip\'s distance, the car\'s fuel use and the pump price. Everyone in the car shares it, the driver too, and amounts are rounded down, so drivers never make a profit.';
+
+  @override
+  String get faqDropQ => 'Why did my travel cost drop?';
+
+  @override
+  String get faqDropA =>
+      'When more riders join, everyone pays less. It never goes above what you were shown when you reserved your seat.';
+
+  @override
+  String get faqPayQ => 'How do I pay?';
+
+  @override
+  String get faqPayA =>
+      'Pay the driver directly after the ride, by MoMo, bank or cash, using the ways the driver added. KAB never holds your money. During the free beta there is nothing to pay.';
+
+  @override
+  String get faqPinQ => 'What is the boarding PIN?';
+
+  @override
+  String get faqPinA =>
+      'Tell it to the driver when you get in. If you don\'t board, you owe nothing.';
+
+  @override
+  String get faqEarnQ => 'How does KAB earn money?';
+
+  @override
+  String faqEarnA(int pct) {
+    return 'Riders use KAB for free. Drivers owe KAB $pct% of what riders pay them.';
+  }
+
+  @override
+  String get faqEarnAGeneric =>
+      'Riders use KAB for free. Drivers owe KAB a small part of what riders pay them.';
+
+  @override
+  String get faqPrivacyQ => 'Who sees my phone number?';
+
+  @override
+  String get faqPrivacyA =>
+      'Nobody. Others see your first name, photo and rating. A driver\'s payment accounts are shown only to riders of a trip they still have to pay.';
+
+  @override
+  String get helpTitle => 'Something went wrong?';
+
+  @override
+  String get helpBody =>
+      'For a problem with a person or a trip, open the trip and use Report. In danger, use SOS: it calls 112 and alerts KAB.';
+
+  @override
+  String get licencesButton => 'Open-source licences';
 }

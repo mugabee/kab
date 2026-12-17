@@ -5,6 +5,7 @@ import 'dart:ui' show Rect;
 
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthException, PostgrestException;
+import 'package:kab/features/about/about_screen.dart';
 import 'package:kab/features/driver/commission_repository.dart';
 import 'package:kab/features/driver/payout_repository.dart';
 import 'package:kab/features/admin/admin_repository.dart';
@@ -542,6 +543,7 @@ List<Override> fakeServer(
   FakeCommissionRepository? commission,
 }) =>
     [
+      commissionPctProvider.overrideWith((ref) async => 10),
       commissionRepositoryProvider.overrideWithValue(commission ?? FakeCommissionRepository()),
       payoutRepositoryProvider.overrideWithValue(payouts ?? FakePayoutRepository()),
       myLocationProvider.overrideWithValue(location ?? FakeMyLocation()),

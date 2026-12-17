@@ -2323,6 +2323,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment recorded'**
   String get adminPaymentRecorded;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About and help'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'KAB is carpooling: drivers share the empty seats on trips they already make, and everyone in the car shares the cost of the trip.'**
+  String get aboutIntro;
+
+  /// No description provided for @faqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get faqTitle;
+
+  /// No description provided for @faqCostQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How is the travel cost worked out?'**
+  String get faqCostQ;
+
+  /// No description provided for @faqCostA.
+  ///
+  /// In en, this message translates to:
+  /// **'From the trip\'s distance, the car\'s fuel use and the pump price. Everyone in the car shares it, the driver too, and amounts are rounded down, so drivers never make a profit.'**
+  String get faqCostA;
+
+  /// No description provided for @faqDropQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Why did my travel cost drop?'**
+  String get faqDropQ;
+
+  /// No description provided for @faqDropA.
+  ///
+  /// In en, this message translates to:
+  /// **'When more riders join, everyone pays less. It never goes above what you were shown when you reserved your seat.'**
+  String get faqDropA;
+
+  /// No description provided for @faqPayQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I pay?'**
+  String get faqPayQ;
+
+  /// No description provided for @faqPayA.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay the driver directly after the ride, by MoMo, bank or cash, using the ways the driver added. KAB never holds your money. During the free beta there is nothing to pay.'**
+  String get faqPayA;
+
+  /// No description provided for @faqPinQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the boarding PIN?'**
+  String get faqPinQ;
+
+  /// No description provided for @faqPinA.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell it to the driver when you get in. If you don\'t board, you owe nothing.'**
+  String get faqPinA;
+
+  /// No description provided for @faqEarnQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How does KAB earn money?'**
+  String get faqEarnQ;
+
+  /// No description provided for @faqEarnA.
+  ///
+  /// In en, this message translates to:
+  /// **'Riders use KAB for free. Drivers owe KAB {pct}% of what riders pay them.'**
+  String faqEarnA(int pct);
+
+  /// No description provided for @faqEarnAGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Riders use KAB for free. Drivers owe KAB a small part of what riders pay them.'**
+  String get faqEarnAGeneric;
+
+  /// No description provided for @faqPrivacyQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sees my phone number?'**
+  String get faqPrivacyQ;
+
+  /// No description provided for @faqPrivacyA.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody. Others see your first name, photo and rating. A driver\'s payment accounts are shown only to riders of a trip they still have to pay.'**
+  String get faqPrivacyA;
+
+  /// No description provided for @helpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong?'**
+  String get helpTitle;
+
+  /// No description provided for @helpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For a problem with a person or a trip, open the trip and use Report. In danger, use SOS: it calls 112 and alerts KAB.'**
+  String get helpBody;
+
+  /// No description provided for @licencesButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licences'**
+  String get licencesButton;
 }
 
 class _AppLocalizationsDelegate
