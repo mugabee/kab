@@ -3067,6 +3067,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your payments to KAB'**
   String get walletPaidToKab;
+
+  /// No description provided for @payWithMomo.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with MoMo'**
+  String get payWithMomo;
+
+  /// No description provided for @momoCodeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'MoMo code copied: {code}. Open the Phone app, paste it and call.'**
+  String momoCodeCopied(String code);
+
+  /// No description provided for @iPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve paid'**
+  String get iPaid;
+
+  /// No description provided for @iPaidChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change how I paid'**
+  String get iPaidChange;
+
+  /// No description provided for @iPaidHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How did you pay?'**
+  String get iPaidHow;
+
+  /// No description provided for @iPaidSent.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was told. They confirm it when they see the money.'**
+  String iPaidSent(String name);
+
+  /// No description provided for @iPaidWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'You said you paid by {method}. Waiting for {name} to confirm.'**
+  String iPaidWaiting(String method, String name);
+
+  /// No description provided for @riderSaysPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} says they paid by {method}. Check, then confirm below.'**
+  String riderSaysPaid(String name, String method);
+
+  /// No description provided for @notifRiderPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} says they paid you {amount}'**
+  String notifRiderPaid(String name, String amount);
 }
 
 class _AppLocalizationsDelegate

@@ -373,6 +373,18 @@ class _RiderRow extends StatelessWidget {
             ),
             // The trip ended and this rider still owes their share: the driver marks how they paid.
             if (stage == TripStage.completed && rider.owes) ...[
+              // The rider tapped "I've paid": a hint for the driver, who still checks and confirms.
+              if (rider.riderPaidMethod != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  l10n.riderSaysPaid(
+                    rider.firstName,
+                    switch (rider.riderPaidMethod) { 'momo' => l10n.payMomo, 'bank' => l10n.payBank, _ => l10n.payCash },
+                  ),
+                  key: Key('rider-says-paid-${rider.bookingId}'),
+                  style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.secondary),
+                ),
+              ],
               const SizedBox(height: 8),
               Wrap(
                 alignment: WrapAlignment.end,

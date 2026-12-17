@@ -140,6 +140,10 @@ class _NotificationCard extends StatelessWidget {
         Icons.do_not_disturb_on_outlined,
         l10n.notifRequestDeclined,
       ),
+      NotificationKind.riderPaid => (
+        Icons.payments_outlined,
+        l10n.notifRiderPaid(name, formatRwf(n.amountRwf ?? 0)),
+      ),
       NotificationKind.tripEnded => (
         Icons.flag_outlined,
         (n.amountRwf ?? 0) > 0

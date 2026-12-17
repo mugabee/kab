@@ -616,5 +616,19 @@
   "walletNoTrips": "No finished trips with riders yet.",
   "walletTripLine": "{seats, plural, =1{1 rider} other{{seats} riders}} · received {received} · KAB {commission}",
   "@walletTripLine": { "placeholders": { "seats": { "type": "int" }, "received": { "type": "String" }, "commission": { "type": "String" } } },
-  "walletPaidToKab": "Your payments to KAB"
+  "walletPaidToKab": "Your payments to KAB",
+  "payWithMomo": "Pay with MoMo",
+  "momoCodeCopied": "MoMo code copied: {code}. Open the Phone app, paste it and call.",
+  "@momoCodeCopied": { "placeholders": { "code": { "type": "String" } } },
+  "iPaid": "I've paid",
+  "iPaidChange": "Change how I paid",
+  "iPaidHow": "How did you pay?",
+  "iPaidSent": "{name} was told. They confirm it when they see the money.",
+  "@iPaidSent": { "placeholders": { "name": { "type": "String" } } },
+  "iPaidWaiting": "You said you paid by {method}. Waiting for {name} to confirm.",
+  "@iPaidWaiting": { "placeholders": { "method": { "type": "String" }, "name": { "type": "String" } } },
+  "riderSaysPaid": "{name} says they paid by {method}. Check, then confirm below.",
+  "@riderSaysPaid": { "placeholders": { "name": { "type": "String" }, "method": { "type": "String" } } },
+  "notifRiderPaid": "{name} says they paid you {amount}",
+  "@notifRiderPaid": { "placeholders": { "name": { "type": "String" }, "amount": { "type": "String" } } }
 }

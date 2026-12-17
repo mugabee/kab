@@ -351,6 +351,7 @@ class FakeRideRepository implements RideRepository {
             rating: r.rating,
             ratingCount: r.ratingCount,
             myStars: r.myStars,
+            riderPaidMethod: r.riderPaidMethod,
           ),
       ],
     );
@@ -487,6 +488,12 @@ class FakeTripRepository implements TripRepository {
     if (joinError != null) throw joinError!;
     requested.add((rideId, seats));
   }
+
+  /// "I've paid" taps: (booking id, method).
+  final saidPaid = <(String, String)>[];
+
+  @override
+  Future<void> riderPaid(String bookingId, String method) async => saidPaid.add((bookingId, method));
 
   @override
   Future<void> withdrawRequest(String requestId) async {

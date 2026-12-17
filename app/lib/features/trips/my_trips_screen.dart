@@ -427,7 +427,13 @@ class _TripCardState extends ConsumerState<_TripCard> {
                     ? theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.secondary)
                     : muted,
               ),
-              if (_b.owes) PayOptions(bookingId: _b.bookingId, driverFirstName: _b.driverFirstName),
+              if (_b.owes)
+                PayOptions(
+                  bookingId: _b.bookingId,
+                  driverFirstName: _b.driverFirstName,
+                  amount: _b.finalShare!,
+                  riderPaidMethod: _b.riderPaidMethod,
+                ),
               // After the trip, a rider who was on board rates the driver once.
               if (_b.canRate) ...[
                 const SizedBox(height: 12),

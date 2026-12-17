@@ -1845,4 +1845,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get walletPaidToKab => 'Your payments to KAB';
+
+  @override
+  String get payWithMomo => 'Pay with MoMo';
+
+  @override
+  String momoCodeCopied(String code) {
+    return 'MoMo code copied: $code. Open the Phone app, paste it and call.';
+  }
+
+  @override
+  String get iPaid => 'I\'ve paid';
+
+  @override
+  String get iPaidChange => 'Change how I paid';
+
+  @override
+  String get iPaidHow => 'How did you pay?';
+
+  @override
+  String iPaidSent(String name) {
+    return '$name was told. They confirm it when they see the money.';
+  }
+
+  @override
+  String iPaidWaiting(String method, String name) {
+    return 'You said you paid by $method. Waiting for $name to confirm.';
+  }
+
+  @override
+  String riderSaysPaid(String name, String method) {
+    return '$name says they paid by $method. Check, then confirm below.';
+  }
+
+  @override
+  String notifRiderPaid(String name, String amount) {
+    return '$name says they paid you $amount';
+  }
 }

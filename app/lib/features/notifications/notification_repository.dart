@@ -16,6 +16,7 @@ enum NotificationKind {
   rideRequested,
   requestAccepted,
   requestDeclined,
+  riderPaid,
 }
 
 NotificationKind _kind(String k) => switch (k) {
@@ -29,6 +30,7 @@ NotificationKind _kind(String k) => switch (k) {
   'ride_requested' => NotificationKind.rideRequested,
   'request_accepted' => NotificationKind.requestAccepted,
   'request_declined' => NotificationKind.requestDeclined,
+  'rider_paid' => NotificationKind.riderPaid,
   _ => NotificationKind.rideCancelled,
 };
 
@@ -76,7 +78,8 @@ class KabNotification {
   bool get forDriver =>
       kind == NotificationKind.riderJoined ||
       kind == NotificationKind.riderLeft ||
-      kind == NotificationKind.rideRequested;
+      kind == NotificationKind.rideRequested ||
+      kind == NotificationKind.riderPaid;
 }
 
 /// The signed-in user's notifications. The database makes them (when someone joins,

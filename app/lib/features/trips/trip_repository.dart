@@ -217,6 +217,7 @@ class MyBooking {
     this.boarded = false,
     this.finalShare,
     this.paidMethod,
+    this.riderPaidMethod,
     this.collectShares = false,
     this.driverId = '',
     this.driverRating,
@@ -248,6 +249,7 @@ class MyBooking {
         boarded: r['boarded'] as bool? ?? false,
         finalShare: r['final_share_rwf'] as int?,
         paidMethod: r['paid_method'] as String?,
+        riderPaidMethod: r['rider_paid_method'] as String?,
         collectShares: r['collect_fuel_shares'] as bool? ?? false,
         driverId: r['driver_id'] as String? ?? '',
         driverRating: (r['driver_rating'] as num?)?.toDouble(),
@@ -278,6 +280,7 @@ class MyBooking {
   final bool boarded; // the driver checked the rider's PIN
   final int? finalShare; // set when the trip ends, for riders who boarded (0 while rides are free)
   final String? paidMethod; // 'momo' or 'cash', once the driver confirmed the payment
+  final String? riderPaidMethod; // what the rider said they paid with ("I've paid"), before the driver confirms
   final bool collectShares; // false during the free beta: nobody pays
   final String driverId;
   final double? driverRating; // average stars, null until the driver has a rating
@@ -366,6 +369,10 @@ class TripRepository {
     final rows = await _client.rpc('my_requests') as List;
     return [for (final r in rows.cast<Map<String, dynamic>>()) RideRequest.fromJson(r)];
   }
+
+  /// "I've paid": tells the driver. It counts as paid only once the driver confirms.
+  Future<void> riderPaid(String bookingId, String method) =>
+      _client.rpc('rider_paid', params: {'booking': bookingId, 'method': method});
 
   Future<void> leave(String bookingId) => _client.rpc('cancel_booking', params: {'booking': bookingId});
 

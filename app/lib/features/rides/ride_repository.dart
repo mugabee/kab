@@ -205,6 +205,7 @@ class RideRider {
     this.ratingCount = 0,
     this.myStars,
     this.seats = 1,
+    this.riderPaidMethod,
   });
 
   /// Seats this rider reserved; [share] and [finalShare] are for all of them.
@@ -216,6 +217,7 @@ class RideRider {
   final bool boarded;
   final int? finalShare; // set at the end of the trip for riders on board (0 while rides are free)
   final String? paidMethod; // 'momo' or 'cash' once the driver confirmed it
+  final String? riderPaidMethod; // what the rider said they paid with, before the driver confirms
   final bool pinLocked; // 10 wrong PINs: boarding refused
   final String riderId;
   final double? rating; // the rider's average stars, null until rated
@@ -498,6 +500,7 @@ class RideRepository {
           ratingCount: r['rating_count'] as int? ?? 0,
           myStars: r['my_stars'] as int?,
           seats: r['seats'] as int? ?? 1,
+          riderPaidMethod: r['rider_paid_method'] as String?,
         ),
     ];
   }

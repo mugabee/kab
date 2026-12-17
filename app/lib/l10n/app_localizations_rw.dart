@@ -1835,4 +1835,41 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get walletPaidToKab => 'Ibyo wishyuye KAB';
+
+  @override
+  String get payWithMomo => 'Ishyura na MoMo';
+
+  @override
+  String momoCodeCopied(String code) {
+    return 'Kode ya MoMo yakoporowe: $code. Fungura Telefoni, uyishyiremo maze uhamagare.';
+  }
+
+  @override
+  String get iPaid => 'Narishyuye';
+
+  @override
+  String get iPaidChange => 'Hindura uko nishyuye';
+
+  @override
+  String get iPaidHow => 'Wishyuye ute?';
+
+  @override
+  String iPaidSent(String name) {
+    return '$name yamenyeshejwe. Arabyemeza namara kubona amafaranga.';
+  }
+
+  @override
+  String iPaidWaiting(String method, String name) {
+    return 'Wavuze ko wishyuye ukoresheje $method. Dutegereje ko $name abyemeza.';
+  }
+
+  @override
+  String riderSaysPaid(String name, String method) {
+    return '$name avuga ko yishyuye ukoresheje $method. Reba, hanyuma wemeze hasi.';
+  }
+
+  @override
+  String notifRiderPaid(String name, String amount) {
+    return '$name avuga ko yakwishyuye $amount';
+  }
 }
