@@ -1698,4 +1698,56 @@ class AppLocalizationsRw extends AppLocalizations {
   @override
   String get notifRequestDeclined =>
       'Umushoferi ntashobora kugutwara kuri uru rugendo.';
+
+  @override
+  String get emailTitle => 'Email yawe ni iyihe?';
+
+  @override
+  String get emailSubtitle =>
+      'Turakoherereza kode y\'imibare 6 kuri email. Nta ijambo ry\'ibanga rikenewe.';
+
+  @override
+  String get useEmailInstead => 'Koresha email';
+
+  @override
+  String get usePhoneInstead => 'Koresha nimero ya telefoni';
+
+  @override
+  String get changeEmail => 'Hindura email';
+
+  @override
+  String get errorEmailInvalid => 'Iyi email ntisa neza.';
+
+  @override
+  String get errorContactTaken =>
+      'Ibi bisanzwe bikoreshwa na konti indi ya KAB.';
+
+  @override
+  String get contactAdded => 'Byongeweho. Ubu ushobora no kubikoresha winjira.';
+
+  @override
+  String get signInMethods => 'Kwinjira';
+
+  @override
+  String get signInMethodsNote =>
+      'Kimwe muri ibi gifungura iyi konti. Abandi ntibabibona.';
+
+  @override
+  String get noPhoneYet => 'Nta nimero ya telefoni';
+
+  @override
+  String get noEmailYet => 'Nta email';
+
+  @override
+  String get addContact => 'Ongeraho';
+
+  @override
+  String get addPhoneTitle => 'Ongeraho nimero ya telefoni';
+
+  @override
+  String get addEmailTitle => 'Ongeraho email';
+
+  @override
+  String get driverNeedsPhone =>
+      'Abashoferi bakenera nimero ya telefoni kuri konti: KAB iyikoresha ikuvugisha ku byangombwa no ku bwishyu. Abandi ntibayibona.';
 }

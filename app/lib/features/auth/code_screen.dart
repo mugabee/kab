@@ -13,13 +13,17 @@ import 'phone_number.dart';
 /// How long the user waits before they can ask for a new code.
 const resendWait = Duration(seconds: 60);
 
-/// Step 2 of sign-in: the user types the 6-digit code from the SMS.
+/// Step 2 of sign-in: the user types the 6-digit code from the SMS or email.
 /// When the code is right, the router notices the sign-in and opens Home.
+///
+/// Also used by a signed-in user adding a phone or email to their account
+/// ([addToAccount]): then a right code adds it and goes back to the profile.
 class CodeScreen extends ConsumerStatefulWidget {
-  const CodeScreen({super.key, required this.phone});
+  const CodeScreen({super.key, required this.to, this.addToAccount = false});
 
-  /// Full number, like "+250780000001".
-  final String phone;
+  /// Full number, like "+250780000001", or an email address.
+  final String to;
+  final bool addToAccount;
 
   @override
   ConsumerState<CodeScreen> createState() => _CodeScreenState();
@@ -63,7 +67,16 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
       _info = null;
     });
     try {
-      await ref.read(authRepositoryProvider).verifyCode(widget.phone, _controller.text);
+      final auth = ref.read(authRepositoryProvider);
+      if (widget.addToAccount) {
+        await auth.confirmContact(widget.to, _controller.text);
+        ref.invalidate(contactsProvider);
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.contactAdded)));
+        context.pop(true);
+        return;
+      }
+      await auth.verifyCode(widget.to, _controller.text);
       // Success: the router redirects to Home by itself.
     } catch (e) {
       if (mounted) setState(() => _error = authErrorMessage(e, context.l10n));
@@ -79,7 +92,8 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
       _info = null;
     });
     try {
-      await ref.read(authRepositoryProvider).sendCode(widget.phone);
+      final auth = ref.read(authRepositoryProvider);
+      await (widget.addToAccount ? auth.addContact(widget.to) : auth.sendCode(widget.to));
       if (mounted) {
         setState(() => _info = context.l10n.newCodeSent);
         _startCountdown();
@@ -105,7 +119,10 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
             : Text(l10n.continueButton),
       ),
       children: [
-        Text(l10n.codeSentTo(formatRwandanPhone(widget.phone)), style: theme.textTheme.bodyMedium),
+        Text(
+          l10n.codeSentTo(isEmail(widget.to) ? widget.to : formatRwandanPhone(widget.to)),
+          style: theme.textTheme.bodyMedium,
+        ),
         const SizedBox(height: 24),
         TextField(
           key: const Key('code-field'),
@@ -145,7 +162,7 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
           alignment: AlignmentDirectional.centerStart,
           child: TextButton(
             onPressed: _busy ? null : () => context.pop(),
-            child: Text(l10n.changePhone),
+            child: Text(isEmail(widget.to) ? l10n.changeEmail : l10n.changePhone),
           ),
         ),
       ],

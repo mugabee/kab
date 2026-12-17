@@ -1,3 +1,4 @@
+import '../auth/account_contacts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -233,6 +234,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               ),
           ],
         ),
+        const SizedBox(height: 32),
+        const SignInMethods(),
         const SizedBox(height: 32),
         TextButton.icon(
           key: const Key('about-button'),

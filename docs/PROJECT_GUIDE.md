@@ -26,7 +26,7 @@ The original requirements are in `docs/SRS.pdf` (Software Requirements Specifica
 | Part | Choice |
 |---|---|
 | Mobile app | Flutter for Android and iPhone (one codebase), one app with rider mode and driver mode, in `app/`. Android is the main test device; check every feature on iPhone too before committing. |
-| Backend | Supabase: Postgres + PostGIS, Auth (phone + SMS code), Storage, Realtime, Edge Functions |
+| Backend | Supabase: Postgres + PostGIS, Auth (phone + SMS code, or email + email code; no passwords), Storage, Realtime, Edge Functions |
 | Database changes | SQL migration files in `supabase/migrations/`, applied with the Supabase CLI |
 | Maps | Google Maps (`google_maps_flutter`) |
 | Push | Firebase Cloud Messaging |
@@ -38,7 +38,7 @@ State management: `flutter_riverpod`. Navigation: `go_router`. Supabase client: 
 ## First version scope
 
 Phase 1 – Accounts and rides
-- Phone sign-up with SMS code; profile with first name and photo
+- Sign-up with a phone (SMS code) or an email (email code); either can be added to the account later, and both open the same account. Drivers must have a phone number on their account before applying. Profile with first name and photo
 - Kinyarwanda and English
 - Driver mode: upload ID, licence, car details; admin approves
 - Driver posts a ride (pickup, destination, time, seats); the app shows the trip cost and each person's share; repeating rides (weekdays)
@@ -85,7 +85,7 @@ All amounts are whole Rwandan francs (RWF), stored as integers. Never use floati
 - **Payment accounts:** riders see a driver's MoMo numbers and bank accounts only after a trip they boarded and still have to pay. Nobody else sees them.
 - Starting values (placeholders until tested with drivers): petrol 2,938 and diesel 2,927 RWF per litre (update when RURA revises prices), 8 L/100 km default, road factor 1.3, 10% commission, collected at 25,000 RWF.
 - The commission is income from rides: describe this model to RURA when applying for approval.
-- Phone numbers are never shown to other users. Other users see first name, photo, rating, trip counts, a short "about" and ride preferences only (the `public_profiles` view and `person_profile()`). Written rating comments stay private.
+- Phone numbers and emails are never shown to other users. Other users see first name, photo, rating, trip counts, a short "about" and ride preferences only (the `public_profiles` view and `person_profile()`). Written rating comments stay private.
 - Times are stored as `timestamptz`; display in Africa/Kigali time.
 - No paid rides before RURA approval: the Phase 4 beta is free.
 

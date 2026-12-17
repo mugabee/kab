@@ -67,6 +67,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/welcome', builder: (context, state) => const WelcomeScreen()),
       GoRoute(path: '/profile', builder: (context, state) => const ProfileScreen()),
       GoRoute(path: '/about', builder: (context, state) => const AboutScreen()),
+      // Adding a phone or email to the account: the code sent to it.
+      GoRoute(
+        path: '/account/code',
+        redirect: (context, state) => state.extra is String ? null : '/profile',
+        builder: (context, state) => CodeScreen(to: state.extra! as String, addToAccount: true),
+      ),
       GoRoute(
         path: '/person/:id',
         builder: (context, state) => PersonScreen(personId: state.pathParameters['id']!),
@@ -122,7 +128,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             // The phone number is passed from the phone screen. If it is
             // missing (for example after the app restarts), go back a step.
             redirect: (context, state) => state.extra is String ? null : '/sign-in',
-            builder: (context, state) => CodeScreen(phone: state.extra! as String),
+            builder: (context, state) => CodeScreen(to: state.extra! as String),
           ),
         ],
       ),

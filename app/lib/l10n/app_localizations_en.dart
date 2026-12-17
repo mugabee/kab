@@ -1703,4 +1703,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifRequestDeclined => 'The driver can\'t take you on this ride.';
+
+  @override
+  String get emailTitle => 'What\'s your email?';
+
+  @override
+  String get emailSubtitle =>
+      'We\'ll email you a 6-digit code. No password needed.';
+
+  @override
+  String get useEmailInstead => 'Use email instead';
+
+  @override
+  String get usePhoneInstead => 'Use phone number instead';
+
+  @override
+  String get changeEmail => 'Change email';
+
+  @override
+  String get errorEmailInvalid => 'This email address doesn\'t look right.';
+
+  @override
+  String get errorContactTaken =>
+      'This is already used by another KAB account.';
+
+  @override
+  String get contactAdded => 'Added. You can now sign in with it too.';
+
+  @override
+  String get signInMethods => 'Sign-in';
+
+  @override
+  String get signInMethodsNote =>
+      'Either one opens this account. Other people never see them.';
+
+  @override
+  String get noPhoneYet => 'No phone number';
+
+  @override
+  String get noEmailYet => 'No email';
+
+  @override
+  String get addContact => 'Add';
+
+  @override
+  String get addPhoneTitle => 'Add a phone number';
+
+  @override
+  String get addEmailTitle => 'Add an email';
+
+  @override
+  String get driverNeedsPhone =>
+      'Drivers need a phone number on their account: KAB uses it to reach you about your documents and payments. Other people never see it.';
 }

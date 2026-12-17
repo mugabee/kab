@@ -28,7 +28,14 @@ import 'package:kab/l10n/language.dart';
 
 /// Sign-in: the code 123456 always works, nothing else does.
 class FakeAuthRepository implements AuthRepository {
-  FakeAuthRepository({bool signedIn = false}) : isSignedIn = signedIn;
+  FakeAuthRepository({bool signedIn = false, this.phone = '250780000002', this.email}) : isSignedIn = signedIn;
+
+  /// The account's phone and email (a phone by default, like most KAB accounts).
+  String? phone;
+  String? email;
+
+  /// Phones or emails a code was sent to for adding to the account.
+  final addRequests = <String>[];
 
   final _changes = StreamController<bool>.broadcast();
   final sentTo = <String>[];
@@ -55,6 +62,24 @@ class FakeAuthRepository implements AuthRepository {
   Future<void> signOut() async {
     isSignedIn = false;
     _changes.add(false);
+  }
+
+  @override
+  ({String? phone, String? email}) get contacts => (phone: phone, email: email);
+
+  @override
+  Future<void> addContact(String to) async => addRequests.add(to);
+
+  @override
+  Future<void> confirmContact(String to, String code) async {
+    if (code != '123456') {
+      throw const AuthException('bad code', code: 'otp_expired');
+    }
+    if (to.contains('@')) {
+      email = to;
+    } else {
+      phone = to.replaceFirst('+', '');
+    }
   }
 }
 

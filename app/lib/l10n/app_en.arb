@@ -573,5 +573,21 @@
   "notifRideRequested": "{name} asks to join your ride",
   "@notifRideRequested": { "placeholders": { "name": { "type": "String" } } },
   "notifRequestAccepted": "Your request was accepted. Your PIN is in Your trips.",
-  "notifRequestDeclined": "The driver can't take you on this ride."
+  "notifRequestDeclined": "The driver can't take you on this ride.",
+  "emailTitle": "What's your email?",
+  "emailSubtitle": "We'll email you a 6-digit code. No password needed.",
+  "useEmailInstead": "Use email instead",
+  "usePhoneInstead": "Use phone number instead",
+  "changeEmail": "Change email",
+  "errorEmailInvalid": "This email address doesn't look right.",
+  "errorContactTaken": "This is already used by another KAB account.",
+  "contactAdded": "Added. You can now sign in with it too.",
+  "signInMethods": "Sign-in",
+  "signInMethodsNote": "Either one opens this account. Other people never see them.",
+  "noPhoneYet": "No phone number",
+  "noEmailYet": "No email",
+  "addContact": "Add",
+  "addPhoneTitle": "Add a phone number",
+  "addEmailTitle": "Add an email",
+  "driverNeedsPhone": "Drivers need a phone number on their account: KAB uses it to reach you about your documents and payments. Other people never see it."
 }

@@ -9,7 +9,8 @@ import 'auth_repository.dart';
 import '../../theme/kab_theme.dart';
 import 'phone_number.dart';
 
-/// Step 1 of sign-in: the user types their phone number and we send a code.
+/// Step 1 of sign-in: the user types their phone number (or, after "Use email
+/// instead", their email) and we send a code.
 class PhoneScreen extends ConsumerStatefulWidget {
   const PhoneScreen({super.key});
 
@@ -19,21 +20,30 @@ class PhoneScreen extends ConsumerStatefulWidget {
 
 class _PhoneScreenState extends ConsumerState<PhoneScreen> {
   final _controller = TextEditingController();
+  final _emailController = TextEditingController();
+  bool _useEmail = false;
   bool _sending = false;
   String? _error;
 
-  /// The full number (+250...) if what was typed is valid, otherwise null.
-  String? get _phone => normalizeRwandanPhone(_controller.text);
+  /// The full number (+250...) or the email, if what was typed is valid, otherwise null.
+  String? get _phone {
+    if (_useEmail) {
+      final email = _emailController.text.trim().toLowerCase();
+      return looksLikeEmail(email) ? email : null;
+    }
+    return normalizeRwandanPhone(_controller.text);
+  }
 
   @override
   void dispose() {
     _controller.dispose();
+    _emailController.dispose();
     super.dispose();
   }
 
   Future<void> _sendCode() async {
     final phone = _phone;
-    if (phone == null) return;
+    if (phone == null || _sending) return;
     setState(() {
       _sending = true;
       _error = null;
@@ -55,7 +65,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
     final otherLanguage = ref.watch(appLanguageProvider) == 'rw' ? 'en' : 'rw';
     final typed = _controller.text.trim();
     // Only complain about the format once something has been typed.
-    final formatError = typed.isNotEmpty && _phone == null && typed.length >= 9
+    final formatError = !_useEmail && typed.isNotEmpty && _phone == null && typed.length >= 9
         ? l10n.phoneFormatError
         : null;
 
@@ -78,7 +88,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
           const Align(alignment: AlignmentDirectional.centerStart, child: KabLogo(size: 44)),
         ],
       ),
-      title: l10n.phoneTitle,
+      title: _useEmail ? l10n.emailTitle : l10n.phoneTitle,
       mainButton: FilledButton(
         key: const Key('send-code-button'),
         onPressed: _phone != null && !_sending ? _sendCode : null,
@@ -87,8 +97,23 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
             : Text(l10n.sendCode),
       ),
       children: [
-        Text(l10n.phoneSubtitle, style: theme.textTheme.bodyMedium),
+        Text(_useEmail ? l10n.emailSubtitle : l10n.phoneSubtitle, style: theme.textTheme.bodyMedium),
         const SizedBox(height: 24),
+        if (_useEmail)
+          TextField(
+            key: const Key('email-field'),
+            controller: _emailController,
+            keyboardType: TextInputType.emailAddress,
+            autofocus: true,
+            autocorrect: false,
+            enableSuggestions: false,
+            autofillHints: const [AutofillHints.email],
+            textCapitalization: TextCapitalization.none,
+            decoration: const InputDecoration(hintText: 'name@example.com', border: OutlineInputBorder()),
+            onChanged: (_) => setState(() => _error = null),
+            onSubmitted: (_) => _sendCode(),
+          )
+        else
         TextField(
           key: const Key('phone-field'),
           controller: _controller,
@@ -111,6 +136,19 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
           const SizedBox(height: 16),
           Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
         ],
+        const SizedBox(height: 16),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            key: Key(_useEmail ? 'use-phone-button' : 'use-email-button'),
+            icon: Icon(_useEmail ? Icons.phone_android_outlined : Icons.mail_outline),
+            label: Text(_useEmail ? l10n.usePhoneInstead : l10n.useEmailInstead),
+            onPressed: _sending ? null : () => setState(() {
+              _useEmail = !_useEmail;
+              _error = null;
+            }),
+          ),
+        ),
       ],
     );
   }

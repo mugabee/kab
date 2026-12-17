@@ -2821,6 +2821,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The driver can\'t take you on this ride.'**
   String get notifRequestDeclined;
+
+  /// No description provided for @emailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s your email?'**
+  String get emailTitle;
+
+  /// No description provided for @emailSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll email you a 6-digit code. No password needed.'**
+  String get emailSubtitle;
+
+  /// No description provided for @useEmailInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Use email instead'**
+  String get useEmailInstead;
+
+  /// No description provided for @usePhoneInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Use phone number instead'**
+  String get usePhoneInstead;
+
+  /// No description provided for @changeEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Change email'**
+  String get changeEmail;
+
+  /// No description provided for @errorEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This email address doesn\'t look right.'**
+  String get errorEmailInvalid;
+
+  /// No description provided for @errorContactTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This is already used by another KAB account.'**
+  String get errorContactTaken;
+
+  /// No description provided for @contactAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added. You can now sign in with it too.'**
+  String get contactAdded;
+
+  /// No description provided for @signInMethods.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in'**
+  String get signInMethods;
+
+  /// No description provided for @signInMethodsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Either one opens this account. Other people never see them.'**
+  String get signInMethodsNote;
+
+  /// No description provided for @noPhoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No phone number'**
+  String get noPhoneYet;
+
+  /// No description provided for @noEmailYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No email'**
+  String get noEmailYet;
+
+  /// No description provided for @addContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addContact;
+
+  /// No description provided for @addPhoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a phone number'**
+  String get addPhoneTitle;
+
+  /// No description provided for @addEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an email'**
+  String get addEmailTitle;
+
+  /// No description provided for @driverNeedsPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Drivers need a phone number on their account: KAB uses it to reach you about your documents and payments. Other people never see it.'**
+  String get driverNeedsPhone;
 }
 
 class _AppLocalizationsDelegate

@@ -282,6 +282,13 @@
       //   "sender_name": "Admin"
       // },
 
+      // KAB emails carry a 6-digit code only (no link): links open the browser, not the app.
+      "template": {
+        "magic_link":   { "subject": "Your KAB code", "content_path": "./supabase/templates/sign_in_code.html" },
+        "confirmation": { "subject": "Your KAB code", "content_path": "./supabase/templates/sign_in_code.html" },
+        "email_change": { "subject": "Your KAB code", "content_path": "./supabase/templates/sign_in_code.html" }
+      },
+
       // Uncomment to customize email template
       // "template": {
       //   "invite": {

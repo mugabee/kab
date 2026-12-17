@@ -19,12 +19,31 @@ class AuthRepository {
   Stream<bool> get signedInChanges =>
       _auth.onAuthStateChange.map((state) => state.session != null);
 
-  /// Sends a 6-digit code by SMS. [phone] must look like "+250780000001".
-  Future<void> sendCode(String phone) => _auth.signInWithOtp(phone: phone);
+  /// Sends a 6-digit sign-in code: by SMS to a phone ("+250780000001")
+  /// or by email to an address (anything with an "@").
+  Future<void> sendCode(String to) =>
+      isEmail(to) ? _auth.signInWithOtp(email: to) : _auth.signInWithOtp(phone: to);
 
   /// Checks the code. On success the user is signed in.
-  Future<void> verifyCode(String phone, String code) =>
-      _auth.verifyOTP(phone: phone, token: code, type: OtpType.sms);
+  Future<void> verifyCode(String to, String code) => isEmail(to)
+      ? _auth.verifyOTP(email: to, token: code, type: OtpType.email)
+      : _auth.verifyOTP(phone: to, token: code, type: OtpType.sms);
+
+  /// The signed-in user's phone ("250780000001", without "+") and email, if they have them.
+  ({String? phone, String? email}) get contacts {
+    final user = _auth.currentUser;
+    String? nonEmpty(String? s) => s == null || s.isEmpty ? null : s;
+    return (phone: nonEmpty(user?.phone), email: nonEmpty(user?.email));
+  }
+
+  /// Adds a phone or an email to the signed-in account: a code is sent to it,
+  /// and it is only added once [confirmContact] gets the right code.
+  Future<void> addContact(String to) =>
+      _auth.updateUser(isEmail(to) ? UserAttributes(email: to) : UserAttributes(phone: to));
+
+  Future<void> confirmContact(String to, String code) => isEmail(to)
+      ? _auth.verifyOTP(email: to, token: code, type: OtpType.emailChange)
+      : _auth.verifyOTP(phone: to, token: code, type: OtpType.phoneChange);
 
   Future<void> signOut() => _auth.signOut();
 }
@@ -32,6 +51,16 @@ class AuthRepository {
 final authRepositoryProvider = Provider<AuthRepository>(
   (ref) => AuthRepository(Supabase.instance.client.auth),
 );
+
+/// The signed-in user's phone and email (reload after adding one).
+final contactsProvider = Provider.autoDispose<({String? phone, String? email})>(
+  (ref) => ref.watch(authRepositoryProvider).contacts,
+);
+
+bool isEmail(String to) => to.contains('@');
+
+/// A simple check before sending: something@something.something, no spaces.
+bool looksLikeEmail(String s) => RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(s.trim());
 
 /// Turns a sign-in error into a short message in the user's language.
 String authErrorMessage(Object error, AppLocalizations l10n) {
@@ -45,6 +74,13 @@ String authErrorMessage(Object error, AppLocalizations l10n) {
         return l10n.errorTooManyTries;
       case 'sms_send_failed':
         return l10n.errorSmsFailed;
+      case 'over_email_send_rate_limit':
+        return l10n.errorTooManyTries;
+      case 'email_address_invalid':
+        return l10n.errorEmailInvalid;
+      case 'email_exists':
+      case 'phone_exists':
+        return l10n.errorContactTaken;
     }
   }
   return l10n.errorGeneric;

@@ -1,3 +1,6 @@
+import '../auth/account_contacts.dart';
+import '../auth/auth_repository.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -178,6 +181,8 @@ class _BecomeDriverScreenState extends ConsumerState<BecomeDriverScreen> {
         setState(
           () => _error = isPlateTakenError(e)
               ? l10n.plateTaken
+              : e is PostgrestException && e.code == 'KB002'
+              ? l10n.driverNeedsPhone
               : l10n.errorCouldNotSave,
         );
       }
@@ -215,6 +220,20 @@ class _BecomeDriverScreenState extends ConsumerState<BecomeDriverScreen> {
         onChanged: (_) => setState(() {}),
       ),
     );
+
+    // Drivers need a phone number on their account (admins and MoMo use it).
+    // The database checks too; this says so before the form is filled in.
+    if (ref.watch(contactsProvider).phone == null) {
+      return KabScreen(
+        title: l10n.becomeDriver,
+        mainButton: FilledButton(
+          key: const Key('driver-add-phone'),
+          onPressed: () => addContact(context, ref, email: false),
+          child: Text(l10n.addPhoneTitle),
+        ),
+        children: [Text(l10n.driverNeedsPhone, key: const Key('driver-needs-phone'), style: theme.textTheme.bodyLarge)],
+      );
+    }
 
     return PopScope(
       canPop: _done || _sending || !_changed,
