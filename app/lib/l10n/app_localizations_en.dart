@@ -1914,7 +1914,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alertNoneYet =>
-      'No ride on this route yet. KAB can tell you when a driver posts one.';
+      'No ride at that time yet. KAB can tell you when a driver posts one.';
 
   @override
   String get alertNoneSuit =>
@@ -1943,4 +1943,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifRideAlert(String name, String amount) {
     return '$name posted a ride on your route ($amount each)';
   }
+
+  @override
+  String get alertOn =>
+      'KAB will tell you when a driver posts a ride on this route.';
 }

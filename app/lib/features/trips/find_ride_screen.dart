@@ -333,6 +333,7 @@ class _SavePlaceDialogState extends State<_SavePlaceDialog> {
               for (final k in SavedPlaceKind.values)
                 ChoiceChip(
                   key: Key('save-kind-${k.name}'),
+                  showCheckmark: false, // the icon stays visible; the chip's colour shows the choice
                   avatar: Icon(savedPlaceIcon(k), size: 18),
                   label: Text(name(k)),
                   selected: _kind == k,

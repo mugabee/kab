@@ -1905,7 +1905,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get alertNoneYet =>
-      'Nta rugendo ruri kuri iyi nzira. KAB irakubwira umushoferi narushyiraho.';
+      'Nta rugendo ruraboneka icyo gihe. KAB irakubwira umushoferi narushyiraho.';
 
   @override
   String get alertNoneSuit =>
@@ -1934,4 +1934,8 @@ class AppLocalizationsRw extends AppLocalizations {
   String notifRideAlert(String name, String amount) {
     return '$name yashyizeho urugendo ku nzira yawe ($amount buri wese)';
   }
+
+  @override
+  String get alertOn =>
+      'KAB izakubwira umushoferi nashyiraho urugendo kuri iyi nzira.';
 }

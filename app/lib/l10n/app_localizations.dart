@@ -3179,7 +3179,7 @@ abstract class AppLocalizations {
   /// No description provided for @alertNoneYet.
   ///
   /// In en, this message translates to:
-  /// **'No ride on this route yet. KAB can tell you when a driver posts one.'**
+  /// **'No ride at that time yet. KAB can tell you when a driver posts one.'**
   String get alertNoneYet;
 
   /// No description provided for @alertNoneSuit.
@@ -3223,6 +3223,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} posted a ride on your route ({amount} each)'**
   String notifRideAlert(String name, String amount);
+
+  /// No description provided for @alertOn.
+  ///
+  /// In en, this message translates to:
+  /// **'KAB will tell you when a driver posts a ride on this route.'**
+  String get alertOn;
 }
 
 class _AppLocalizationsDelegate

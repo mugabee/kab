@@ -1007,7 +1007,7 @@
   "@removePlace": {"description": "TODO(rw): please check"},
   "findTripAgain": "Shaka uru rugendo nanone",
   "@findTripAgain": {"description": "TODO(rw): please check"},
-  "alertNoneYet": "Nta rugendo ruri kuri iyi nzira. KAB irakubwira umushoferi narushyiraho.",
+  "alertNoneYet": "Nta rugendo ruraboneka icyo gihe. KAB irakubwira umushoferi narushyiraho.",
   "@alertNoneYet": {"description": "TODO(rw): please check"},
   "alertNoneSuit": "Nta na rumwe rukunogeye? KAB irakubwira umushoferi nashyiraho urundi.",
   "@alertNoneSuit": {"description": "TODO(rw): please check"},
@@ -1022,5 +1022,7 @@
   "alertAround": "Ahagana {time}, umunsi uwo ari wo wose",
   "@alertAround": {"description": "TODO(rw): please check"},
   "notifRideAlert": "{name} yashyizeho urugendo ku nzira yawe ({amount} buri wese)",
-  "@notifRideAlert": {"description": "TODO(rw): please check"}
+  "@notifRideAlert": {"description": "TODO(rw): please check"},
+  "alertOn": "KAB izakubwira umushoferi nashyiraho urugendo kuri iyi nzira.",
+  "@alertOn": {"description": "TODO(rw): please check"}
 }

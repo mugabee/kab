@@ -641,7 +641,7 @@
   "placesFull": "You can save up to 10 places. Remove one first.",
   "removePlace": "Remove",
   "findTripAgain": "Find this trip again",
-  "alertNoneYet": "No ride on this route yet. KAB can tell you when a driver posts one.",
+  "alertNoneYet": "No ride at that time yet. KAB can tell you when a driver posts one.",
   "alertNoneSuit": "None suit you? KAB can tell you when a driver posts another.",
   "alertCreate": "Tell me when a ride is posted",
   "alertCreated": "Done. You'll get a notification for the next 30 days.",
@@ -650,5 +650,6 @@
   "alertAround": "Around {time}, any day",
   "@alertAround": { "placeholders": { "time": { "type": "String" } } },
   "notifRideAlert": "{name} posted a ride on your route ({amount} each)",
-  "@notifRideAlert": { "placeholders": { "name": { "type": "String" }, "amount": { "type": "String" } } }
+  "@notifRideAlert": { "placeholders": { "name": { "type": "String" }, "amount": { "type": "String" } } },
+  "alertOn": "KAB will tell you when a driver posts a ride on this route."
 }

@@ -94,6 +94,8 @@ void main() {
     expect(places.createdAlerts.single.pickupName, 'Kicukiro');
     expect(places.createdAlerts.single.leaveAt, search.leaveAt);
     expect(find.textContaining('next 30 days'), findsOneWidget);
+    expect(find.byKey(const Key('create-alert')), findsNothing, reason: 'no second alert for the same route');
+    expect(find.byKey(const Key('alert-on')), findsOneWidget);
   });
 
   testWidgets('alerts are listed on Where to?, and can be removed', (tester) async {

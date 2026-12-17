@@ -49,6 +49,11 @@ class _RideResultsScreenState extends ConsumerState<RideResultsScreen> {
 
   void _open(RideMatch match) => context.push('/find/ride', extra: match);
 
+  /// An alert already exists for this route (same place names).
+  bool _hasAlert(WidgetRef ref) => (ref.watch(rideAlertsProvider).value ?? const <RideAlert>[]).any(
+        (a) => a.pickupName == widget.search.pickupName && a.dropoffName == widget.search.dropoffName,
+      );
+
   Future<void> _createAlert() async {
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
@@ -153,18 +158,30 @@ class _RideResultsScreenState extends ConsumerState<RideResultsScreen> {
               ],
           ],
           // Nothing (suitable) yet: the rider is told when a driver posts a ride on this route.
+          // Once an alert exists for this route, it says so instead of offering another.
           const SizedBox(height: 24),
-          Text(all.isEmpty ? l10n.alertNoneYet : l10n.alertNoneSuit, style: theme.textTheme.bodyMedium),
-          const SizedBox(height: 8),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: OutlinedButton.icon(
-              key: const Key('create-alert'),
-              onPressed: _createAlert,
-              icon: const Icon(Icons.notifications_none_outlined),
-              label: Text(l10n.alertCreate),
+          if (_hasAlert(ref))
+            Row(
+              key: const Key('alert-on'),
+              children: [
+                const Icon(Icons.notifications_none_outlined),
+                const SizedBox(width: 8),
+                Expanded(child: Text(l10n.alertOn, style: theme.textTheme.bodyMedium)),
+              ],
+            )
+          else ...[
+            Text(all.isEmpty ? l10n.alertNoneYet : l10n.alertNoneSuit, style: theme.textTheme.bodyMedium),
+            const SizedBox(height: 8),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: OutlinedButton.icon(
+                key: const Key('create-alert'),
+                onPressed: _createAlert,
+                icon: const Icon(Icons.notifications_none_outlined),
+                label: Text(l10n.alertCreate),
+              ),
             ),
-          ),
+          ],
         ],
       );
       },
