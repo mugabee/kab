@@ -6,6 +6,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/language.dart';
+import '../../theme/kab_colors.dart';
 import '../../theme/map_style.dart';
 import 'my_location.dart';
 import 'place_search.dart';
@@ -145,7 +146,12 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
             child: Center(
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 48),
-                child: Icon(Icons.location_on, size: 48, color: theme.colorScheme.error),
+                // Red is kept for SOS and serious errors, so the pin uses the accent colour.
+                child: Icon(
+                  Icons.location_on_outlined,
+                  size: 48,
+                  color: theme.brightness == Brightness.dark ? KabColors.gold : KabColors.deepGold,
+                ),
               ),
             ),
           ),
