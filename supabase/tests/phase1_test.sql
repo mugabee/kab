@@ -140,7 +140,12 @@ reset role;
 select ok((select count(*)::int from public.rides r join public.vehicles v on v.id = r.vehicle_id
            where r.series_id is not null and v.plate = 'RAD123A') between 4 and 6,
           'saving the weekday series creates 4 to 6 rides over the next 8 days');
-select is(public.generate_series_rides(7), 0, 'running the generator again creates no duplicates');
+-- Count only this test's car: other series in a local database (test data) may be due rides too.
+create temp table rad_rides as
+  select count(*)::int as n from public.rides r join public.vehicles v on v.id = r.vehicle_id where v.plate = 'RAD123A';
+select public.generate_series_rides(7);
+select is((select count(*)::int from public.rides r join public.vehicles v on v.id = r.vehicle_id where v.plate = 'RAD123A'),
+          (select n from rad_rides), 'running the generator again creates no duplicates');
 select is((select count(*)::int from public.rides r join public.vehicles v on v.id = r.vehicle_id
            where r.series_id is not null and v.plate = 'RAD123A'  -- this test's rides only, not local test data
              and extract(isodow from r.departure_at at time zone 'Africa/Kigali') in (6, 7)), 0,
