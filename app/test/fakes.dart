@@ -6,6 +6,7 @@ import 'dart:ui' show Rect;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthException, PostgrestException;
 import 'package:kab/features/wallet/wallet_repository.dart';
+import 'package:kab/features/trips/places_repository.dart';
 import 'package:kab/features/auth/intro_screen.dart';
 import 'package:kab/features/about/about_screen.dart';
 import 'package:kab/features/driver/commission_repository.dart';
@@ -673,11 +674,13 @@ List<Override> fakeServer(
   FakeCommissionRepository? commission,
   FakePersonRepository? people,
   FakeWalletRepository? wallet,
+  FakePlacesRepository? places,
 }) =>
     [
       commissionPctProvider.overrideWith((ref) async => 10),
       personRepositoryProvider.overrideWithValue(people ?? FakePersonRepository()),
       walletRepositoryProvider.overrideWithValue(wallet ?? FakeWalletRepository()),
+      placesRepositoryProvider.overrideWithValue(places ?? FakePlacesRepository()),
       commissionRepositoryProvider.overrideWithValue(commission ?? FakeCommissionRepository()),
       payoutRepositoryProvider.overrideWithValue(payouts ?? FakePayoutRepository()),
       myLocationProvider.overrideWithValue(location ?? FakeMyLocation()),
@@ -860,4 +863,34 @@ class FakeWalletRepository implements WalletRepository {
 
   @override
   Future<Wallet> load() async => wallet;
+}
+
+/// Saved places and recent searches kept in memory, with the database's rules
+/// (one Home, one Work; the same route once; the last 5).
+class FakePlacesRepository implements PlacesRepository {
+  final places = <SavedPlace>[];
+  final searches = <RecentSearch>[];
+  var _next = 0;
+
+  @override
+  Future<List<SavedPlace>> saved() async => List.of(places);
+
+  @override
+  Future<void> save(SavedPlaceKind kind, String label, String placeName, GeoPoint point) async {
+    if (kind != SavedPlaceKind.other) places.removeWhere((p) => p.kind == kind);
+    places.add(SavedPlace(id: 'p${_next++}', kind: kind, label: label, placeName: placeName, point: point));
+  }
+
+  @override
+  Future<void> remove(String id) async => places.removeWhere((p) => p.id == id);
+
+  @override
+  Future<List<RecentSearch>> recent() async => List.of(searches);
+
+  @override
+  Future<void> recordSearch(String pickupName, GeoPoint pickup, String dropoffName, GeoPoint dropoff) async {
+    searches.removeWhere((s) => s.pickup == pickup && s.dropoff == dropoff);
+    searches.insert(0, RecentSearch(pickupName: pickupName, pickup: pickup, dropoffName: dropoffName, dropoff: dropoff));
+    if (searches.length > 5) searches.removeLast();
+  }
 }

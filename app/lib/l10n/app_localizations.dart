@@ -3121,6 +3121,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} says they paid you {amount}'**
   String notifRiderPaid(String name, String amount);
+
+  /// No description provided for @recentSearches.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get recentSearches;
+
+  /// No description provided for @savePlaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this place'**
+  String get savePlaceTitle;
+
+  /// No description provided for @placeHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get placeHome;
+
+  /// No description provided for @placeWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get placeWork;
+
+  /// No description provided for @placeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get placeOther;
+
+  /// No description provided for @placeSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as {name}'**
+  String placeSaved(String name);
+
+  /// No description provided for @placesFull.
+  ///
+  /// In en, this message translates to:
+  /// **'You can save up to 10 places. Remove one first.'**
+  String get placesFull;
+
+  /// No description provided for @removePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removePlace;
 }
 
 class _AppLocalizationsDelegate

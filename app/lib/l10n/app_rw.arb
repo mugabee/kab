@@ -988,5 +988,21 @@
   "riderSaysPaid": "{name} avuga ko yishyuye ukoresheje {method}. Reba, hanyuma wemeze hasi.",
   "@riderSaysPaid": {"description": "TODO(rw): please check"},
   "notifRiderPaid": "{name} avuga ko yakwishyuye {amount}",
-  "@notifRiderPaid": {"description": "TODO(rw): please check"}
+  "@notifRiderPaid": {"description": "TODO(rw): please check"},
+  "recentSearches": "Ibiheruka",
+  "@recentSearches": {"description": "TODO(rw): please check"},
+  "savePlaceTitle": "Bika aha hantu",
+  "@savePlaceTitle": {"description": "TODO(rw): please check"},
+  "placeHome": "Mu rugo",
+  "@placeHome": {"description": "TODO(rw): please check"},
+  "placeWork": "Ku kazi",
+  "@placeWork": {"description": "TODO(rw): please check"},
+  "placeOther": "Ahandi",
+  "@placeOther": {"description": "TODO(rw): please check"},
+  "placeSaved": "Byabitswe nka {name}",
+  "@placeSaved": {"description": "TODO(rw): please check"},
+  "placesFull": "Ushobora kubika ahantu 10 gusa. Banza ukureho hamwe.",
+  "@placesFull": {"description": "TODO(rw): please check"},
+  "removePlace": "Kuraho",
+  "@removePlace": {"description": "TODO(rw): please check"}
 }

@@ -630,5 +630,14 @@
   "riderSaysPaid": "{name} says they paid by {method}. Check, then confirm below.",
   "@riderSaysPaid": { "placeholders": { "name": { "type": "String" }, "method": { "type": "String" } } },
   "notifRiderPaid": "{name} says they paid you {amount}",
-  "@notifRiderPaid": { "placeholders": { "name": { "type": "String" }, "amount": { "type": "String" } } }
+  "@notifRiderPaid": { "placeholders": { "name": { "type": "String" }, "amount": { "type": "String" } } },
+  "recentSearches": "Recent",
+  "savePlaceTitle": "Save this place",
+  "placeHome": "Home",
+  "placeWork": "Work",
+  "placeOther": "Other",
+  "placeSaved": "Saved as {name}",
+  "@placeSaved": { "placeholders": { "name": { "type": "String" } } },
+  "placesFull": "You can save up to 10 places. Remove one first.",
+  "removePlace": "Remove"
 }

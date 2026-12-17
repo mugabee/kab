@@ -1872,4 +1872,31 @@ class AppLocalizationsRw extends AppLocalizations {
   String notifRiderPaid(String name, String amount) {
     return '$name avuga ko yakwishyuye $amount';
   }
+
+  @override
+  String get recentSearches => 'Ibiheruka';
+
+  @override
+  String get savePlaceTitle => 'Bika aha hantu';
+
+  @override
+  String get placeHome => 'Mu rugo';
+
+  @override
+  String get placeWork => 'Ku kazi';
+
+  @override
+  String get placeOther => 'Ahandi';
+
+  @override
+  String placeSaved(String name) {
+    return 'Byabitswe nka $name';
+  }
+
+  @override
+  String get placesFull =>
+      'Ushobora kubika ahantu 10 gusa. Banza ukureho hamwe.';
+
+  @override
+  String get removePlace => 'Kuraho';
 }

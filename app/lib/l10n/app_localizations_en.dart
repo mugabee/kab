@@ -1882,4 +1882,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifRiderPaid(String name, String amount) {
     return '$name says they paid you $amount';
   }
+
+  @override
+  String get recentSearches => 'Recent';
+
+  @override
+  String get savePlaceTitle => 'Save this place';
+
+  @override
+  String get placeHome => 'Home';
+
+  @override
+  String get placeWork => 'Work';
+
+  @override
+  String get placeOther => 'Other';
+
+  @override
+  String placeSaved(String name) {
+    return 'Saved as $name';
+  }
+
+  @override
+  String get placesFull => 'You can save up to 10 places. Remove one first.';
+
+  @override
+  String get removePlace => 'Remove';
 }
