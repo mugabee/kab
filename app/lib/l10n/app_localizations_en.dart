@@ -1785,4 +1785,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get introSkip => 'Skip';
+
+  @override
+  String get walletTitle => 'Wallet';
+
+  @override
+  String get walletNote =>
+      'KAB never holds your money: riders pay their driver directly. This is what your trips recorded.';
+
+  @override
+  String get walletOweNow => 'You owe now';
+
+  @override
+  String get walletPaidThisMonth => 'Paid this month';
+
+  @override
+  String get walletHowToPay => 'How to pay: open Your trips';
+
+  @override
+  String get walletPayments => 'Your payments';
+
+  @override
+  String get walletNoPayments =>
+      'No travel costs yet. Trips during the free beta cost nothing.';
+
+  @override
+  String walletToPay(String name) {
+    return 'To pay $name';
+  }
+
+  @override
+  String get walletAsDriver => 'As a driver';
+
+  @override
+  String get walletReceivedThisMonth => 'Received from riders this month';
+
+  @override
+  String get walletStillDue => 'Riders still owe you';
+
+  @override
+  String get walletOweKab => 'You owe KAB';
+
+  @override
+  String get walletTrips => 'Your trips with riders';
+
+  @override
+  String get walletNoTrips => 'No finished trips with riders yet.';
+
+  @override
+  String walletTripLine(int seats, String received, String commission) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seats,
+      locale: localeName,
+      other: '$seats riders',
+      one: '1 rider',
+    );
+    return '$_temp0 · received $received · KAB $commission';
+  }
+
+  @override
+  String get walletPaidToKab => 'Your payments to KAB';
 }

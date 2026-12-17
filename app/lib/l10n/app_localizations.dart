@@ -2971,6 +2971,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Skip'**
   String get introSkip;
+
+  /// No description provided for @walletTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get walletTitle;
+
+  /// No description provided for @walletNote.
+  ///
+  /// In en, this message translates to:
+  /// **'KAB never holds your money: riders pay their driver directly. This is what your trips recorded.'**
+  String get walletNote;
+
+  /// No description provided for @walletOweNow.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe now'**
+  String get walletOweNow;
+
+  /// No description provided for @walletPaidThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid this month'**
+  String get walletPaidThisMonth;
+
+  /// No description provided for @walletHowToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'How to pay: open Your trips'**
+  String get walletHowToPay;
+
+  /// No description provided for @walletPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payments'**
+  String get walletPayments;
+
+  /// No description provided for @walletNoPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No travel costs yet. Trips during the free beta cost nothing.'**
+  String get walletNoPayments;
+
+  /// No description provided for @walletToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay {name}'**
+  String walletToPay(String name);
+
+  /// No description provided for @walletAsDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'As a driver'**
+  String get walletAsDriver;
+
+  /// No description provided for @walletReceivedThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Received from riders this month'**
+  String get walletReceivedThisMonth;
+
+  /// No description provided for @walletStillDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Riders still owe you'**
+  String get walletStillDue;
+
+  /// No description provided for @walletOweKab.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe KAB'**
+  String get walletOweKab;
+
+  /// No description provided for @walletTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trips with riders'**
+  String get walletTrips;
+
+  /// No description provided for @walletNoTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'No finished trips with riders yet.'**
+  String get walletNoTrips;
+
+  /// No description provided for @walletTripLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{seats, plural, =1{1 rider} other{{seats} riders}} · received {received} · KAB {commission}'**
+  String walletTripLine(int seats, String received, String commission);
+
+  /// No description provided for @walletPaidToKab.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payments to KAB'**
+  String get walletPaidToKab;
 }
 
 class _AppLocalizationsDelegate

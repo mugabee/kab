@@ -8,6 +8,7 @@ import 'features/about/about_screen.dart';
 import 'features/admin/admin_screens.dart';
 import 'features/auth/code_screen.dart';
 import 'features/auth/intro_screen.dart';
+import 'features/wallet/wallet_screen.dart';
 import 'features/chat/chat_screen.dart';
 import 'features/driver/become_driver_screen.dart';
 import 'features/home/home_screen.dart';
@@ -67,6 +68,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/welcome', builder: (context, state) => const WelcomeScreen()),
       GoRoute(path: '/profile', builder: (context, state) => const ProfileScreen()),
       GoRoute(path: '/about', builder: (context, state) => const AboutScreen()),
+      GoRoute(path: '/wallet', builder: (context, state) => const WalletScreen()),
       // Adding a phone or email to the account: the code sent to it.
       GoRoute(
         path: '/account/code',

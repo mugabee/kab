@@ -1780,4 +1780,59 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get introSkip => 'Simbuka';
+
+  @override
+  String get walletTitle => 'Ikofi';
+
+  @override
+  String get walletNote =>
+      'KAB ntibika amafaranga yawe: abagenzi bishyura umushoferi ubwabo. Ibi ni ibyo ingendo zawe zanditse.';
+
+  @override
+  String get walletOweNow => 'Ugomba kwishyura ubu';
+
+  @override
+  String get walletPaidThisMonth => 'Ibyo wishyuye uku kwezi';
+
+  @override
+  String get walletHowToPay => 'Uko wishyura: fungura Ingendo zanjye';
+
+  @override
+  String get walletPayments => 'Ibyo wishyuye';
+
+  @override
+  String get walletNoPayments =>
+      'Nta giciro cy\'urugendo kiraba. Ingendo mu gihe cy\'igerageza ni ubuntu.';
+
+  @override
+  String walletToPay(String name) {
+    return 'Ugomba kwishyura $name';
+  }
+
+  @override
+  String get walletAsDriver => 'Nk\'umushoferi';
+
+  @override
+  String get walletReceivedThisMonth => 'Ibyo abagenzi bakwishyuye uku kwezi';
+
+  @override
+  String get walletStillDue => 'Ibyo abagenzi bakikurimo';
+
+  @override
+  String get walletOweKab => 'Urimo KAB';
+
+  @override
+  String get walletTrips => 'Ingendo zawe zirimo abagenzi';
+
+  @override
+  String get walletNoTrips =>
+      'Nta rugendo rurangiye rurimo abagenzi kugeza ubu.';
+
+  @override
+  String walletTripLine(int seats, String received, String commission) {
+    return 'Abagenzi $seats · byishyuwe $received · KAB $commission';
+  }
+
+  @override
+  String get walletPaidToKab => 'Ibyo wishyuye KAB';
 }

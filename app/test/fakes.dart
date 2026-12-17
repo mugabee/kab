@@ -5,6 +5,7 @@ import 'dart:ui' show Rect;
 
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthException, PostgrestException;
+import 'package:kab/features/wallet/wallet_repository.dart';
 import 'package:kab/features/auth/intro_screen.dart';
 import 'package:kab/features/about/about_screen.dart';
 import 'package:kab/features/driver/commission_repository.dart';
@@ -664,10 +665,12 @@ List<Override> fakeServer(
   FakePayoutRepository? payouts,
   FakeCommissionRepository? commission,
   FakePersonRepository? people,
+  FakeWalletRepository? wallet,
 }) =>
     [
       commissionPctProvider.overrideWith((ref) async => 10),
       personRepositoryProvider.overrideWithValue(people ?? FakePersonRepository()),
+      walletRepositoryProvider.overrideWithValue(wallet ?? FakeWalletRepository()),
       commissionRepositoryProvider.overrideWithValue(commission ?? FakeCommissionRepository()),
       payoutRepositoryProvider.overrideWithValue(payouts ?? FakePayoutRepository()),
       myLocationProvider.overrideWithValue(location ?? FakeMyLocation()),
@@ -840,4 +843,14 @@ class FakeMyLocation implements MyLocation {
 
   @override
   Future<void> openSettings() async {}
+}
+
+/// A wallet kept in memory (empty unless a test fills it).
+class FakeWalletRepository implements WalletRepository {
+  FakeWalletRepository([this.wallet = const Wallet()]);
+
+  Wallet wallet;
+
+  @override
+  Future<Wallet> load() async => wallet;
 }

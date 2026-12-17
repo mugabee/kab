@@ -25,7 +25,15 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(
         title: profile?.firstName != null ? Text(context.l10n.helloName(profile!.firstName!)) : null,
         actions: [
-          if (profile != null) const NotificationBell(),
+          if (profile != null) ...[
+            IconButton(
+              key: const Key('wallet-button'),
+              tooltip: context.l10n.walletTitle,
+              onPressed: () => context.push('/wallet'),
+              icon: const Icon(Icons.account_balance_wallet_outlined),
+            ),
+            const NotificationBell(),
+          ],
           IconButton(
             key: const Key('profile-button'),
             tooltip: context.l10n.profileTitle,
