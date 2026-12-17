@@ -3229,6 +3229,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'KAB will tell you when a driver posts a ride on this route.'**
   String get alertOn;
+
+  /// No description provided for @deleteAccountButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAccountButton;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This can\'t be undone.\n\nDeleted: your name, photo, About, ride preferences, phone number and email, payment accounts, driver documents, saved places, alerts, chat messages and rating comments. Your upcoming bookings and rides are cancelled.\n\nKept without your name, because others\' records need them: past trips and their amounts, what a driver owes KAB, star ratings, and safety reports.\n\nYou can sign up again later with the same phone or email, as a new account.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was deleted.'**
+  String get accountDeleted;
+
+  /// No description provided for @deleteAccountDuringTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your trip first, then delete your account.'**
+  String get deleteAccountDuringTrip;
 }
 
 class _AppLocalizationsDelegate

@@ -1947,4 +1947,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get alertOn =>
       'KAB will tell you when a driver posts a ride on this route.';
+
+  @override
+  String get deleteAccountButton => 'Delete my account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountBody =>
+      'This can\'t be undone.\n\nDeleted: your name, photo, About, ride preferences, phone number and email, payment accounts, driver documents, saved places, alerts, chat messages and rating comments. Your upcoming bookings and rides are cancelled.\n\nKept without your name, because others\' records need them: past trips and their amounts, what a driver owes KAB, star ratings, and safety reports.\n\nYou can sign up again later with the same phone or email, as a new account.';
+
+  @override
+  String get deleteAccountConfirm => 'Delete my account';
+
+  @override
+  String get accountDeleted => 'Your account was deleted.';
+
+  @override
+  String get deleteAccountDuringTrip =>
+      'Finish your trip first, then delete your account.';
 }

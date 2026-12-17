@@ -7,6 +7,7 @@ import '../../theme/kab_screen.dart';
 import '../../l10n/language.dart';
 import '../auth/auth_repository.dart';
 import 'avatar.dart';
+import 'delete_account.dart';
 import 'my_profile.dart';
 import 'pick_photo.dart';
 import 'profile_repository.dart';
@@ -251,6 +252,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           label: Text(l10n.signOut),
           style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
         ),
+        const SizedBox(height: 24),
+        const DeleteAccountButton(),
       ],
     );
   }

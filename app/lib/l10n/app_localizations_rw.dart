@@ -1938,4 +1938,24 @@ class AppLocalizationsRw extends AppLocalizations {
   @override
   String get alertOn =>
       'KAB izakubwira umushoferi nashyiraho urugendo kuri iyi nzira.';
+
+  @override
+  String get deleteAccountButton => 'Siba konti yanjye';
+
+  @override
+  String get deleteAccountTitle => 'Gusiba konti yawe?';
+
+  @override
+  String get deleteAccountBody =>
+      'Ntibishobora gusubizwaho.\n\nBirasibwa: izina ryawe, ifoto, Ibyawe, ibyo ukunda mu rugendo, nimero ya telefoni na imeri, konti zo kwishyurirwaho, impapuro z\'umushoferi, ahantu wabitse, ibyibutsa, ubutumwa mu biganiro n\'ibitekerezo ku manota. Ingendo zawe zitaraba ziraseswa.\n\nBibikwa nta zina ryawe, kuko abandi babikeneye: ingendo zashize n\'amafaranga yazo, ibyo umushoferi arimo KAB, amanota y\'inyenyeri, na raporo z\'umutekano.\n\nUshobora kongera kwiyandikisha nyuma ukoresheje telefoni cyangwa imeri imwe, nka konti nshya.';
+
+  @override
+  String get deleteAccountConfirm => 'Siba konti yanjye';
+
+  @override
+  String get accountDeleted => 'Konti yawe yasibwe.';
+
+  @override
+  String get deleteAccountDuringTrip =>
+      'Banza urangize urugendo, hanyuma usibe konti yawe.';
 }

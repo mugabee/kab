@@ -651,5 +651,11 @@
   "@alertAround": { "placeholders": { "time": { "type": "String" } } },
   "notifRideAlert": "{name} posted a ride on your route ({amount} each)",
   "@notifRideAlert": { "placeholders": { "name": { "type": "String" }, "amount": { "type": "String" } } },
-  "alertOn": "KAB will tell you when a driver posts a ride on this route."
+  "alertOn": "KAB will tell you when a driver posts a ride on this route.",
+  "deleteAccountButton": "Delete my account",
+  "deleteAccountTitle": "Delete your account?",
+  "deleteAccountBody": "This can't be undone.\n\nDeleted: your name, photo, About, ride preferences, phone number and email, payment accounts, driver documents, saved places, alerts, chat messages and rating comments. Your upcoming bookings and rides are cancelled.\n\nKept without your name, because others' records need them: past trips and their amounts, what a driver owes KAB, star ratings, and safety reports.\n\nYou can sign up again later with the same phone or email, as a new account.",
+  "deleteAccountConfirm": "Delete my account",
+  "accountDeleted": "Your account was deleted.",
+  "deleteAccountDuringTrip": "Finish your trip first, then delete your account."
 }

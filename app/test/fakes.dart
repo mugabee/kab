@@ -5,6 +5,7 @@ import 'dart:ui' show Rect;
 
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthException, PostgrestException;
+import 'package:kab/features/profile/delete_account.dart';
 import 'package:kab/features/wallet/wallet_repository.dart';
 import 'package:kab/features/trips/places_repository.dart';
 import 'package:kab/features/auth/intro_screen.dart';
@@ -688,12 +689,14 @@ List<Override> fakeServer(
   FakePersonRepository? people,
   FakeWalletRepository? wallet,
   FakePlacesRepository? places,
+  FakeAccountDeletion? deletion,
 }) =>
     [
       commissionPctProvider.overrideWith((ref) async => 10),
       personRepositoryProvider.overrideWithValue(people ?? FakePersonRepository()),
       walletRepositoryProvider.overrideWithValue(wallet ?? FakeWalletRepository()),
       placesRepositoryProvider.overrideWithValue(places ?? FakePlacesRepository()),
+      accountDeletionProvider.overrideWithValue(deletion ?? FakeAccountDeletion(auth)),
       commissionRepositoryProvider.overrideWithValue(commission ?? FakeCommissionRepository()),
       payoutRepositoryProvider.overrideWithValue(payouts ?? FakePayoutRepository()),
       myLocationProvider.overrideWithValue(location ?? FakeMyLocation()),
@@ -929,5 +932,21 @@ class FakePlacesRepository implements PlacesRepository {
     searches.removeWhere((s) => s.pickup == pickup && s.dropoff == dropoff);
     searches.insert(0, RecentSearch(pickupName: pickupName, pickup: pickup, dropoffName: dropoffName, dropoff: dropoff));
     if (searches.length > 5) searches.removeLast();
+  }
+}
+
+/// "Delete my account" in memory: signs out like the real one, or fails during a trip.
+class FakeAccountDeletion implements AccountDeletion {
+  FakeAccountDeletion(this.auth);
+
+  final FakeAuthRepository auth;
+  int deleted = 0;
+  bool duringTrip = false;
+
+  @override
+  Future<void> deleteMyAccount() async {
+    if (duringTrip) throw const PostgrestException(message: 'Finish your trip', code: 'KB003');
+    deleted++;
+    await auth.signOut();
   }
 }

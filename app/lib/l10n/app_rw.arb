@@ -1024,5 +1024,17 @@
   "notifRideAlert": "{name} yashyizeho urugendo ku nzira yawe ({amount} buri wese)",
   "@notifRideAlert": {"description": "TODO(rw): please check"},
   "alertOn": "KAB izakubwira umushoferi nashyiraho urugendo kuri iyi nzira.",
-  "@alertOn": {"description": "TODO(rw): please check"}
+  "@alertOn": {"description": "TODO(rw): please check"},
+  "deleteAccountButton": "Siba konti yanjye",
+  "@deleteAccountButton": {"description": "TODO(rw): please check"},
+  "deleteAccountTitle": "Gusiba konti yawe?",
+  "@deleteAccountTitle": {"description": "TODO(rw): please check"},
+  "deleteAccountBody": "Ntibishobora gusubizwaho.\n\nBirasibwa: izina ryawe, ifoto, Ibyawe, ibyo ukunda mu rugendo, nimero ya telefoni na imeri, konti zo kwishyurirwaho, impapuro z'umushoferi, ahantu wabitse, ibyibutsa, ubutumwa mu biganiro n'ibitekerezo ku manota. Ingendo zawe zitaraba ziraseswa.\n\nBibikwa nta zina ryawe, kuko abandi babikeneye: ingendo zashize n'amafaranga yazo, ibyo umushoferi arimo KAB, amanota y'inyenyeri, na raporo z'umutekano.\n\nUshobora kongera kwiyandikisha nyuma ukoresheje telefoni cyangwa imeri imwe, nka konti nshya.",
+  "@deleteAccountBody": {"description": "TODO(rw): please check"},
+  "deleteAccountConfirm": "Siba konti yanjye",
+  "@deleteAccountConfirm": {"description": "TODO(rw): please check"},
+  "accountDeleted": "Konti yawe yasibwe.",
+  "@accountDeleted": {"description": "TODO(rw): please check"},
+  "deleteAccountDuringTrip": "Banza urangize urugendo, hanyuma usibe konti yawe.",
+  "@deleteAccountDuringTrip": {"description": "TODO(rw): please check"}
 }
