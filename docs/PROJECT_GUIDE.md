@@ -8,8 +8,8 @@ This guide describes what we are building, the decisions already made, and the r
 
 KAB is **cost-sharing carpooling**, starting with commuters in Kigali. Car owners who would otherwise drive alone offer their empty seats on trips they are already making. Riders whose trip lies along the driver's route join, and **everyone in the car splits the fuel cost**. Drivers save money but **never make a profit** — this is what makes KAB carpooling, not a taxi service.
 
-- **Riders use KAB for free.** They pay their fuel share **directly to the driver** (MoMo transfer or cash). The app shows the amount; the driver confirms it was paid.
-- **KAB earns from driver subscriptions**, paid with MTN MoMo after a free trial that starts when a driver is approved.
+- **Riders use KAB for free.** They pay their share of the trip cost (the app calls it their **travel cost**) **directly to the driver**, by MoMo, bank transfer or cash, using the payment accounts the driver added. The app shows the amount; the driver confirms it was paid.
+- **KAB earns a commission**: the driver owes KAB 10% of what each rider who boarded pays him. KAB collects it once a driver owes 25,000 RWF (decided by Mugabe, 17 Dec 2026; replaces the earlier plan of driver subscriptions).
 
 The original requirements are in `docs/SRS.pdf` (Software Requirements Specification v1.0). Where the SRS and this guide disagree (pricing, payments, income, design), **this guide wins**. We are building a **smaller first version**, listed below. Features outside this list are not built until the project owner agrees.
 
@@ -30,7 +30,7 @@ The original requirements are in `docs/SRS.pdf` (Software Requirements Specifica
 | Database changes | SQL migration files in `supabase/migrations/`, applied with the Supabase CLI |
 | Maps | Google Maps (`google_maps_flutter`) |
 | Push | Firebase Cloud Messaging |
-| Payments | MTN MoMo Collection API for **driver subscriptions only**, called only from Supabase Edge Functions (`momo-subscribe`, `momo-status`). Riders pay drivers directly; the app never holds riders' money. |
+| Payments | MTN MoMo Collection API for **collecting drivers' commission only** ("request to pay" from the driver), called only from Supabase Edge Functions. Riders pay drivers directly; the app never holds riders' money. |
 | Code hosting | Public GitHub repository (github.com/mugabee/kab) — never commit secrets or real user data |
 
 State management: `flutter_riverpod`. Navigation: `go_router`. Supabase client: `supabase_flutter`. No other large packages without the project owner's agreement.
@@ -41,14 +41,14 @@ Phase 1 – Accounts and rides
 - Phone sign-up with SMS code; profile with first name and photo
 - Kinyarwanda and English
 - Driver mode: upload ID, licence, car details; admin approves
-- Driver posts a ride (pickup, destination, time, seats); the app shows the trip's fuel cost and each person's share; repeating rides (weekdays)
+- Driver posts a ride (pickup, destination, time, seats); the app shows the trip cost and each person's share; repeating rides (weekdays)
 - Each car records its fuel type (petrol or diesel) and fuel use (litres per 100 km)
 - Driver sees, edits and cancels their rides
 
 Phase 2 – Join and live price
 - Search by pickup, destination and time: rides whose route passes within ~1 km of the rider's pickup and drop-off, in the right direction, within ±30 min; map and list
 - Join a ride; seats left update; each rider gets a 4-digit boarding PIN
-- Live fuel share: drops when someone joins; a rider never pays more than the share they were quoted when joining
+- Live travel cost: drops when someone joins; a rider never pays more than the share they were quoted when joining
 - Group chat per ride (first names only); report a user
 - Push notifications: joined, price changed, cancelled
 
@@ -60,7 +60,7 @@ Phase 3 – The trip
 
 Phase 4 – Free beta (no payments; rides are free)
 
-Phase 5 – Driver subscriptions: free trial from approval, then MoMo "request to pay" for each subscription period (sandbox first); only drivers in a trial or paid period can post rides
+Phase 5 – Commission: drivers add how riders pay them (MoMo numbers, bank accounts, cash); KAB counts 10% of each boarded rider's share; drivers who owe the collect amount can't post new rides until they pay; admins record payments; then MoMo "request to pay" from the driver (sandbox first)
 
 Not in the first version: passenger routines and voting, polls, wallet, collecting riders' payments in the app, Airtel Money, French.
 
@@ -78,8 +78,11 @@ All amounts are whole Rwandan francs (RWF), stored as integers. Never use floati
 - Rounding down guarantees **riders together never pay more than the fuel cost**: the driver never profits. Tests must check this; never change it.
 - When a rider joins, everyone's share drops. A rider **never pays more than the share they were quoted when joining**, even if others cancel or don't show up.
 - At the end of a trip, riders who boarded owe their final share; riders who never boarded are no-shows and owe nothing.
-- **Subscription:** approved drivers get a free trial (`free_trial_days`), then pay `subscription_price_rwf` every `subscription_period_days` by MoMo. Only drivers inside a trial or a paid period can post rides.
-- Starting values (placeholders until tested with drivers): petrol 2,938 and diesel 2,927 RWF per litre (update when RURA revises prices), 8 L/100 km default, road factor 1.3, 90-day trial, then 5,000 RWF per 30 days.
+- **Commission:** when a trip ends, the driver owes KAB `commission_pct` percent of each boarded rider's final share, **rounded down** to a whole franc, whether or not he marks the payment. Riders who never boarded count for nothing. Calculated by the database, never by the app.
+- Once a driver owes `commission_collect_at_rwf` or more, he **can't post new rides** (one-off or repeating) until he pays; rides already posted still go ahead. Payments to KAB are recorded by admins (later collected by MoMo).
+- **Payment accounts:** riders see a driver's MoMo numbers and bank accounts only after a trip they boarded and still have to pay. Nobody else sees them.
+- Starting values (placeholders until tested with drivers): petrol 2,938 and diesel 2,927 RWF per litre (update when RURA revises prices), 8 L/100 km default, road factor 1.3, 10% commission, collected at 25,000 RWF.
+- The commission is income from rides: describe this model to RURA when applying for approval.
 - Phone numbers are never shown to other users. Other users see first name, photo and rating only (use the `public_profiles` view).
 - Times are stored as `timestamptz`; display in Africa/Kigali time.
 - No paid rides before RURA approval: the Phase 4 beta is free.
@@ -120,8 +123,8 @@ KAB looks premium and calm: Apple-style typography, the midnight-and-gold palett
 - One large title per screen ("Where to?", "Your rides"), with a small grey label above it when useful.
 - Generous spacing (multiples of 8; screen margins 16–20). Separate with space and soft cards (radius 14–16), not lines and borders.
 - One full-width main button per screen, at the bottom, within thumb reach (radius 14, height about 52).
-- The fuel share is the biggest number on ride screens. Always show the car model and the driver's rating.
-- Calm wording: "Reserve seat", "Your fuel share", "Pay Jean directly after the ride". No exclamation marks, ads, banners or flashing promotions.
+- The travel cost is the biggest number on ride screens. Always show the car model and the driver's rating.
+- Calm wording: "Reserve seat", "Your travel cost", "Pay Jean directly after the ride". Say "travel cost" or "trip cost" to people, not "fuel" (only the car form talks about fuel). No exclamation marks, ads, banners or flashing promotions.
 - One outline icon style, never mixed with filled icons.
 - Take principles from Apple and premium ride apps, never their exact screens, logos or brand assets.
 
