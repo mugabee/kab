@@ -55,14 +55,17 @@ final routerProvider = Provider<GoRouter>((ref) {
 
       if (!ref.read(signedInProvider)) return onSignIn ? null : '/sign-in';
 
-      final profile = ref.read(myProfileProvider);
-      if (!profile.hasValue) return here == '/loading' ? null : '/loading';
+      // Right after sign-in the profile is still loading over the network, and
+      // Riverpod keeps the signed-out value (no profile) until it arrives:
+      // treat that as loading too, not as a profile.
+      final me = ref.read(myProfileProvider).value;
+      if (me == null) return here == '/loading' ? null : '/loading';
 
-      if (!profile.value!.hasName) return here == '/welcome' ? null : '/welcome';
+      if (!me.hasName) return here == '/welcome' ? null : '/welcome';
 
       if (onSignIn || here == '/welcome' || here == '/loading') return '/';
       // Admin screens are for admins only (the database checks again).
-      if (here.startsWith('/admin') && !profile.value!.isAdmin) return '/';
+      if (here.startsWith('/admin') && !me.isAdmin) return '/';
       return null; // stay where you are
     },
     routes: [

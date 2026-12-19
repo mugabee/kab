@@ -77,4 +77,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Enter your phone number'), findsOneWidget);
   });
+
+  // Found on the online iPhone build: the code was accepted, but the app stayed
+  // on the code screen until it was restarted, because the profile loads over
+  // the network after sign-in.
+  testWidgets('a right code opens Home even when the profile loads slowly', (tester) async {
+    profile.loadDelay = const Duration(milliseconds: 800);
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byKey(const Key('phone-field')), '0780000001');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('send-code-button')));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byKey(const Key('code-field')), '123456');
+    await tester.pumpAndSettle();
+    expect(find.text('Hello, Alice'), findsOneWidget);
+    expect(find.text('Enter the code'), findsNothing);
+  });
 }
