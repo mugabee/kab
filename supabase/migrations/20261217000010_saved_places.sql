@@ -11,7 +11,7 @@ create table public.saved_places (
   kind        text not null check (kind in ('home', 'work', 'other')),
   label       text not null check (char_length(label) between 1 and 40),
   place_name  text not null check (char_length(place_name) between 1 and 120),
-  point       geography(Point, 4326) not null,
+  point       extensions.geography(Point, 4326) not null,
   created_at  timestamptz not null default now()
 );
 create index saved_places_user_idx on public.saved_places (user_id);
@@ -22,9 +22,9 @@ create table public.recent_searches (
   id             uuid primary key default gen_random_uuid(),
   user_id        uuid not null references public.profiles (id) on delete cascade,
   pickup_name    text not null check (char_length(pickup_name) between 1 and 120),
-  pickup         geography(Point, 4326) not null,
+  pickup         extensions.geography(Point, 4326) not null,
   dropoff_name   text not null check (char_length(dropoff_name) between 1 and 120),
-  dropoff        geography(Point, 4326) not null,
+  dropoff        extensions.geography(Point, 4326) not null,
   searched_at    timestamptz not null default now()
 );
 create index recent_searches_user_idx on public.recent_searches (user_id, searched_at desc);

@@ -16,9 +16,9 @@ create table public.ride_alerts (
   id            uuid primary key default gen_random_uuid(),
   user_id       uuid not null references public.profiles (id) on delete cascade,
   pickup_name   text not null check (char_length(pickup_name) between 1 and 120),
-  pickup        geography(Point, 4326) not null,
+  pickup        extensions.geography(Point, 4326) not null,
   dropoff_name  text not null check (char_length(dropoff_name) between 1 and 120),
-  dropoff       geography(Point, 4326) not null,
+  dropoff       extensions.geography(Point, 4326) not null,
   leave_minute  smallint not null check (leave_minute between 0 and 1439), -- Kigali time of day
   created_at    timestamptz not null default now(),
   expires_at    timestamptz not null default now() + interval '30 days'

@@ -5,9 +5,15 @@
 //   API_URL          -> supabaseUrl
 //   PUBLISHABLE_KEY  -> supabasePublishableKey
 //
+// For the online project (builds with --dart-define=KAB_ONLINE=true), fill in
+// onlineSupabaseUrl and onlinePublishableKey from the Supabase dashboard
+// (Project Settings > API Keys > Publishable key).
+//
 // Only the publishable (anon) key belongs here. Never put the secret or
 // service-role key in the app.
 class Env {
   static const supabaseUrl = 'http://127.0.0.1:54321';
   static const supabasePublishableKey = 'PASTE_PUBLISHABLE_KEY_HERE';
+  static const onlineSupabaseUrl = 'https://your-project-ref.supabase.co';
+  static const onlinePublishableKey = 'sb_publishable_...';
 }
