@@ -333,7 +333,9 @@
       // LOCAL PLACEHOLDER: Supabase needs some SMS provider switched on before phone
       // sign-in works, but only the test numbers above are used locally, so nothing
       // is ever sent. These values are fake. The real SMS provider is configured in
-      // the online Supabase project, never in this file.
+      // the online Supabase project, never in this file: online, the "Send SMS hook"
+      // (Authentication > Hooks) points to the send-sms Edge Function, which sends the
+      // codes through Africa's Talking.
       "twilio": {
         "enabled": true,
         "account_sid": "AC_local_placeholder",
@@ -483,8 +485,13 @@
   // Edge Functions that anyone may open without signing in.
   // trip-share: the page behind a rider's "Share trip" link (the random link token is the secret).
   // Online, deploy it with: supabase functions deploy trip-share --no-verify-jwt
+  // send-sms: called only by Supabase Auth (the Send SMS hook) before anyone is signed in;
+  // it checks the hook's signature instead. Deploy with --no-verify-jwt too.
   "functions": {
     "trip-share": {
+      "verify_jwt": false
+    },
+    "send-sms": {
       "verify_jwt": false
     }
   },
