@@ -89,6 +89,13 @@ class FirebasePushService implements PushService {
     try {
       final settings = await _fcm.requestPermission();
       if (settings.authorizationStatus == AuthorizationStatus.denied) return;
+      // On iPhone, Firebase can only make a token once Apple has given the phone
+      // its own push token, which can take a few seconds after permission.
+      if (Platform.isIOS) {
+        for (var i = 0; i < 20 && await _fcm.getAPNSToken() == null; i++) {
+          await Future<void>.delayed(const Duration(milliseconds: 500));
+        }
+      }
       // Registration tokens (getToken) are what the server's FCM v1 "token" field takes.
       // The newer register()/onRegistered uses installation IDs, which are off by default.
       // ignore: deprecated_member_use
