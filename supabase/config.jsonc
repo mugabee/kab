@@ -335,7 +335,7 @@
       // is ever sent. These values are fake. The real SMS provider is configured in
       // the online Supabase project, never in this file: online, the "Send SMS hook"
       // (Authentication > Hooks) points to the send-sms Edge Function, which sends the
-      // codes through Africa's Talking.
+      // codes through Africa's Talking, or Pindo if Africa's Talking fails.
       "twilio": {
         "enabled": true,
         "account_sid": "AC_local_placeholder",
