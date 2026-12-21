@@ -119,11 +119,16 @@ void main() {
   });
 
   late FakeDriverRepository driver;
+  // False for someone who signed up by email and has no phone on their account.
+  var hasAccountPhone = true;
+  setUp(() => hasAccountPhone = true);
 
   Widget app() => ProviderScope(
     overrides: [
       ...fakeServer(
-        FakeAuthRepository(signedIn: true),
+        hasAccountPhone
+            ? FakeAuthRepository(signedIn: true)
+            : FakeAuthRepository(signedIn: true, phone: null, email: 'eve@example.com'),
         FakeProfileRepository(firstName: 'Eve'),
         driver: driver,
       ),
@@ -317,5 +322,65 @@ void main() {
     expect(find.text('You are a KAB driver'), findsOneWidget);
     // Approved drivers get the "Post a ride" button.
     expect(find.widgetWithText(FilledButton, 'Post a ride'), findsOneWidget);
+  });
+
+  group('while an admin calls drivers to check their phone (no SMS)', () {
+    test('typed numbers become +2507xxxxxxxx', () {
+      expect(rwandanMobile('0788 123 456'), '+250788123456');
+      expect(rwandanMobile('788123456'), '+250788123456');
+      expect(rwandanMobile('+250 788 123 456'), '+250788123456');
+      expect(rwandanMobile('0255 123 456'), isNull, reason: 'not a mobile');
+      expect(rwandanMobile('078812345'), isNull, reason: 'too short');
+    });
+
+    testWidgets('a driver without a phone types a number for KAB to call', (tester) async {
+      hasAccountPhone = false;
+      driver = FakeDriverRepository()..phoneByCall = true;
+      await openForm(tester);
+      expect(find.byKey(const Key('driver-needs-phone')), findsNothing);
+      expect(find.byKey(const Key('driver-phone-field')), findsOneWidget);
+      expect(find.textContaining('KAB will call you on this number'), findsOneWidget);
+
+      await tester.enterText(find.byKey(const Key('driver-phone-field')), '0255 123');
+      await tapSend(tester);
+      await scrollTo(tester, 'driver-phone-field');
+      expect(find.text('Enter a Rwandan mobile number, for example 078 123 4567'), findsOneWidget);
+      expect(driver.lastSubmit, isNull);
+
+      await tester.enterText(find.byKey(const Key('driver-phone-field')), '0788 123 456');
+      await tester.enterText(find.byKey(const Key('licence-field')), 'RW-123456');
+      for (final doc in ['doc-nationalId', 'doc-licence']) {
+        await scrollTo(tester, doc);
+        await tester.tap(find.byKey(Key(doc)));
+        await tester.pumpAndSettle();
+      }
+      await scrollTo(tester, 'plate-field');
+      await tester.enterText(find.byKey(const Key('plate-field')), 'rab 123 c');
+      await scrollTo(tester, 'colour-field');
+      await tester.enterText(find.byKey(const Key('make-model-field')), 'Toyota Corolla');
+      await tester.enterText(find.byKey(const Key('colour-field')), 'White');
+      await scrollTo(tester, 'doc-registration');
+      await tester.tap(find.byKey(const Key('doc-registration')));
+      await tester.pumpAndSettle();
+      await tapSend(tester);
+
+      expect(driver.lastSubmit!.contactPhone, '+250788123456');
+      expect(find.byKey(const Key('driver-card-pending')), findsOneWidget);
+    });
+
+    testWidgets('with SMS codes on, a driver without a phone must add one first', (tester) async {
+      hasAccountPhone = false;
+      driver = FakeDriverRepository(); // phoneByCall false: SMS
+      await openForm(tester);
+      expect(find.byKey(const Key('driver-needs-phone')), findsOneWidget);
+      expect(find.byKey(const Key('driver-phone-field')), findsNothing);
+    });
+
+    testWidgets('a driver whose phone was confirmed by SMS is not asked for a number', (tester) async {
+      driver = FakeDriverRepository()..phoneByCall = true;
+      await openForm(tester);
+      expect(find.byKey(const Key('driver-phone-field')), findsNothing);
+      expect(find.byKey(const Key('apply-form')), findsOneWidget);
+    });
   });
 }

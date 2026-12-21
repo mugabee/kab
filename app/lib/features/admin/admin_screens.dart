@@ -8,6 +8,7 @@ import '../driver/my_driver.dart';
 import '../driver/plate.dart';
 import '../profile/avatar.dart';
 import '../profile/my_profile.dart';
+import '../safety/phone_actions.dart';
 import '../../theme/kab_colors.dart';
 import '../../theme/kab_screen.dart';
 import 'admin_repository.dart';
@@ -153,6 +154,21 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
     }
   }
 
+  Future<void> _markPhoneChecked(PendingApplication app) async {
+    setState(() => _busy = true);
+    try {
+      await ref.read(adminRepositoryProvider).markPhoneChecked(app.userId);
+      ref.invalidate(pendingApplicationsProvider);
+      await ref.read(pendingApplicationsProvider.future);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.errorGeneric)));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -194,10 +210,15 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
           ? null
           : FilledButton(
               key: const Key('approve-button'),
-              onPressed: _busy ? null : () => _decide(app, approve: true),
+              // The phone must be checked first (by SMS, or by calling it below).
+              onPressed: _busy || !app.phoneOk ? null : () => _decide(app, approve: true),
               child: Text(l10n.adminApprove),
             ),
       children: [
+        if (!isMine) ...[
+          _PhoneCheck(app: app, busy: _busy, onChecked: () => _markPhoneChecked(app)),
+          const SizedBox(height: 24),
+        ],
         Text(l10n.adminDocuments, style: theme.textTheme.titleMedium),
         const SizedBox(height: 8),
         row(l10n.licenceNumber, app.licenceNumber),
@@ -230,6 +251,68 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
               child: Text(l10n.adminReject),
             ),
           ),
+      ],
+    );
+  }
+}
+
+/// The driver's phone: confirmed by SMS, or a number to call (Call), then
+/// "I called and this number is correct". Approve waits for one of the two.
+class _PhoneCheck extends ConsumerWidget {
+  const _PhoneCheck({required this.app, required this.busy, required this.onChecked});
+
+  final PendingApplication app;
+  final bool busy;
+  final VoidCallback onChecked;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final phone = app.contactPhone;
+    // "+250788123456" as people read it: "0788 123 456".
+    final shown = phone == null ? null : '0${phone.substring(4, 7)} ${phone.substring(7, 10)} ${phone.substring(10)}';
+
+    if (app.phoneConfirmedBySms) {
+      return Row(children: [
+        const Icon(Icons.verified_outlined, size: 20),
+        const SizedBox(width: 8),
+        Expanded(child: Text(l10n.adminPhoneBySms, key: const Key('phone-by-sms'))),
+      ]);
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.adminPhoneToCall, style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        if (shown != null)
+          Row(children: [
+            Expanded(child: Text(shown, key: const Key('phone-to-call'), style: theme.textTheme.bodyLarge)),
+            OutlinedButton.icon(
+              key: const Key('call-driver'),
+              icon: const Icon(Icons.call_outlined, size: 18),
+              label: Text(l10n.adminCall),
+              onPressed: () => ref.read(phoneActionsProvider).open(Uri(scheme: 'tel', path: phone)),
+            ),
+          ]),
+        const SizedBox(height: 8),
+        if (app.phoneCheckedAt != null)
+          Row(children: [
+            const Icon(Icons.check_circle_outline, size: 20),
+            const SizedBox(width: 8),
+            Expanded(child: Text(l10n.adminPhoneChecked, key: const Key('phone-checked'))),
+          ])
+        else ...[
+          Text(l10n.adminCallFirst, style: theme.textTheme.bodySmall),
+          if (shown != null) ...[
+            const SizedBox(height: 8),
+            OutlinedButton(
+              key: const Key('mark-phone-checked'),
+              onPressed: busy ? null : onChecked,
+              child: Text(l10n.adminPhoneCheckButton),
+            ),
+          ],
+        ],
       ],
     );
   }

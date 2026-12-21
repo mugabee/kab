@@ -3289,6 +3289,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This document is in English for now. A Kinyarwanda version is coming.'**
   String get legalEnglishOnly;
+
+  /// No description provided for @driverPhoneSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number'**
+  String get driverPhoneSection;
+
+  /// No description provided for @driverPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get driverPhoneLabel;
+
+  /// No description provided for @driverPhoneCallNote.
+  ///
+  /// In en, this message translates to:
+  /// **'KAB will call you on this number to check it before approving you. Riders never see it.'**
+  String get driverPhoneCallNote;
+
+  /// No description provided for @phoneMobileInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a Rwandan mobile number, for example 078 123 4567'**
+  String get phoneMobileInvalid;
+
+  /// No description provided for @adminPhoneToCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone to check'**
+  String get adminPhoneToCall;
+
+  /// No description provided for @adminCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get adminCall;
+
+  /// No description provided for @adminPhoneCheckButton.
+  ///
+  /// In en, this message translates to:
+  /// **'I called and this number is correct'**
+  String get adminPhoneCheckButton;
+
+  /// No description provided for @adminPhoneChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone checked by a call'**
+  String get adminPhoneChecked;
+
+  /// No description provided for @adminPhoneBySms.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone confirmed by SMS'**
+  String get adminPhoneBySms;
+
+  /// No description provided for @adminCallFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Call the driver to check their phone number before approving.'**
+  String get adminCallFirst;
 }
 
 class _AppLocalizationsDelegate

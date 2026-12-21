@@ -45,6 +45,7 @@ class DriverApplication {
     this.idDocumentPath,
     this.licenceDocPath,
     this.vehicle,
+    this.contactPhone,
   });
 
   final DriverStatus status;
@@ -53,6 +54,9 @@ class DriverApplication {
   final String? idDocumentPath;
   final String? licenceDocPath;
   final Vehicle? vehicle;
+
+  /// The number KAB calls to check it (+2507xxxxxxxx), when given in the form.
+  final String? contactPhone;
 
   String? pathOf(DriverDocument doc) => switch (doc) {
     DriverDocument.nationalId => idDocumentPath,
@@ -71,6 +75,7 @@ class DriverApplicationForm {
     required this.passengerSeats,
     this.fuel = const FuelDetails(),
     required this.documentPaths,
+    this.contactPhone,
   });
 
   final String licenceNumber;
@@ -80,6 +85,9 @@ class DriverApplicationForm {
   final int passengerSeats;
   final FuelDetails fuel;
   final Map<DriverDocument, String> documentPaths;
+
+  /// A number for an admin to call (+2507xxxxxxxx), when phones are checked by a call.
+  final String? contactPhone;
 }
 
 /// Loads and sends driver applications. Screens use this instead of calling
@@ -98,7 +106,7 @@ class DriverRepository {
     final driver = await _client
         .from('drivers')
         .select(
-          'licence_number, id_document_path, licence_doc_path, status, rejection_reason',
+          'licence_number, id_document_path, licence_doc_path, status, rejection_reason, contact_phone',
         )
         .eq('user_id', _userId)
         .maybeSingle();
@@ -121,6 +129,7 @@ class DriverRepository {
       rejectionReason: driver['rejection_reason'] as String?,
       idDocumentPath: driver['id_document_path'] as String?,
       licenceDocPath: driver['licence_doc_path'] as String?,
+      contactPhone: driver['contact_phone'] as String?,
       vehicle: car == null
           ? null
           : Vehicle(
@@ -165,8 +174,16 @@ class DriverRepository {
       'passenger_seats': form.passengerSeats,
       'registration_doc_path': form.documentPaths[DriverDocument.registration],
       ...form.fuel.toRow(),
+      if (form.contactPhone != null) 'contact_phone': form.contactPhone,
     },
   );
+
+  /// How drivers' phones are checked: true while an admin calls each driver
+  /// (settings.driver_phone_check = 'admin_call'), false when SMS codes are used.
+  Future<bool> phoneCheckedByCall() async {
+    final row = await _client.from('settings').select('driver_phone_check').single();
+    return row['driver_phone_check'] == 'admin_call';
+  }
 
   /// A temporary link (valid 1 hour) to show one of your document photos.
   Future<String> documentUrl(String path) =>
@@ -176,6 +193,20 @@ class DriverRepository {
 final driverRepositoryProvider = Provider<DriverRepository>(
   (ref) => DriverRepository(Supabase.instance.client),
 );
+
+/// True while drivers give a number for an admin to call instead of an SMS code.
+final phoneCheckedByCallProvider = FutureProvider.autoDispose<bool>(
+  (ref) => ref.watch(driverRepositoryProvider).phoneCheckedByCall(),
+);
+
+/// "+2507xxxxxxxx" from what a person typed ("0788 123 456", "788123456", "+250 788…"),
+/// or null if it isn't a Rwandan mobile number.
+String? rwandanMobile(String typed) {
+  var digits = typed.replaceAll(RegExp(r'[^0-9]'), '');
+  if (digits.startsWith('250')) digits = digits.substring(3);
+  if (digits.startsWith('0')) digits = digits.substring(1);
+  return RegExp(r'^7[0-9]{8}$').hasMatch(digits) ? '+250$digits' : null;
+}
 
 /// True if [error] means "this plate is already registered".
 bool isPlateTakenError(Object error) =>

@@ -42,6 +42,10 @@ class _BecomeDriverScreenState extends ConsumerState<BecomeDriverScreen> {
     text: _sent?.vehicle?.makeModel,
   );
   late final _colour = TextEditingController(text: _sent?.vehicle?.colour);
+  // The number KAB calls, shown as people write it ("0788123456").
+  late final _phone = TextEditingController(
+    text: _sent?.contactPhone == null ? null : '0${_sent!.contactPhone!.substring(4)}',
+  );
   late int _seats = _sent?.vehicle?.passengerSeats ?? 4;
   late final FuelDetails _savedFuel =
       _sent?.vehicle?.fuel ?? const FuelDetails();
@@ -64,7 +68,7 @@ class _BecomeDriverScreenState extends ConsumerState<BecomeDriverScreen> {
   @override
   void initState() {
     super.initState();
-    _openedTexts = [_licence.text, _plate.text, _makeModel.text, _colour.text];
+    _openedTexts = [_licence.text, _plate.text, _makeModel.text, _colour.text, _phone.text];
   }
 
   /// True when leaving now would lose something the driver typed or picked.
@@ -78,6 +82,7 @@ class _BecomeDriverScreenState extends ConsumerState<BecomeDriverScreen> {
             _plate.text,
             _makeModel.text,
             _colour.text,
+            _phone.text,
           ].join('\u0000') !=
           _openedTexts.join('\u0000');
 
@@ -111,7 +116,7 @@ class _BecomeDriverScreenState extends ConsumerState<BecomeDriverScreen> {
 
   @override
   void dispose() {
-    for (final c in [_licence, _plate, _makeModel, _colour]) {
+    for (final c in [_licence, _plate, _makeModel, _colour, _phone]) {
       c.dispose();
     }
     super.dispose();
@@ -135,7 +140,20 @@ class _BecomeDriverScreenState extends ConsumerState<BecomeDriverScreen> {
   String? _requiredError(TextEditingController c, AppLocalizations l10n) =>
       c.text.trim().isEmpty ? l10n.fieldRequired : null;
 
+  /// True when this driver gives a number for an admin to call: phones are checked
+  /// by a call, and the account has no phone confirmed by SMS.
+  bool get _asksForPhone =>
+      ref.read(contactsProvider).phone == null &&
+      (ref.read(phoneCheckedByCallProvider).value ?? false);
+
+  String? _phoneError(AppLocalizations l10n) {
+    if (!_asksForPhone) return null;
+    if (_phone.text.trim().isEmpty) return l10n.fieldRequired;
+    return rwandanMobile(_phone.text) == null ? l10n.phoneMobileInvalid : null;
+  }
+
   bool _formIsValid(AppLocalizations l10n) =>
+      _phoneError(l10n) == null &&
       _licenceError(l10n) == null &&
       _plateError(l10n) == null &&
       _requiredError(_makeModel, l10n) == null &&
@@ -171,6 +189,7 @@ class _BecomeDriverScreenState extends ConsumerState<BecomeDriverScreen> {
             passengerSeats: _seats,
             fuel: _fuel!,
             newPhotos: _newPhotos,
+            contactPhone: _asksForPhone ? rwandanMobile(_phone.text) : null,
           );
       if (mounted) {
         setState(() => _done = true);
@@ -221,9 +240,18 @@ class _BecomeDriverScreenState extends ConsumerState<BecomeDriverScreen> {
       ),
     );
 
-    // Drivers need a phone number on their account (admins and MoMo use it).
+    // Drivers need a phone number: confirmed on their account by SMS, or (while SMS
+    // codes can't reach real phones) typed in the form for an admin to call.
     // The database checks too; this says so before the form is filled in.
-    if (ref.watch(contactsProvider).phone == null) {
+    final byCall = ref.watch(phoneCheckedByCallProvider);
+    final hasAccountPhone = ref.watch(contactsProvider).phone != null;
+    if (!hasAccountPhone && byCall.isLoading) {
+      return KabScreen(
+        title: l10n.becomeDriver,
+        children: const [Center(child: CircularProgressIndicator())],
+      );
+    }
+    if (!hasAccountPhone && !(byCall.value ?? false)) {
       return KabScreen(
         title: l10n.becomeDriver,
         mainButton: FilledButton(
@@ -269,6 +297,34 @@ class _BecomeDriverScreenState extends ConsumerState<BecomeDriverScreen> {
           ],
         ),
         children: [
+          if (_asksForPhone) ...[
+            Text(l10n.driverPhoneSection, style: theme.textTheme.titleLarge),
+            const SizedBox(height: 4),
+            Text(l10n.driverPhoneCallNote, style: theme.textTheme.bodySmall),
+            const SizedBox(height: 16),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: TextField(
+                key: const Key('driver-phone-field'),
+                controller: _phone,
+                enabled: !_sending,
+                keyboardType: TextInputType.phone,
+                autocorrect: false,
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp(r'[0-9 +]')),
+                  LengthLimitingTextInputFormatter(16),
+                ],
+                decoration: InputDecoration(
+                  labelText: l10n.driverPhoneLabel,
+                  hintText: '078 123 4567',
+                  border: const OutlineInputBorder(),
+                  errorText: show(_phoneError(l10n)),
+                ),
+                onChanged: (_) => setState(() {}),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
           Text(l10n.documentsSection, style: theme.textTheme.titleLarge),
           const SizedBox(height: 4),
           Text(l10n.documentsPrivate, style: theme.textTheme.bodySmall),

@@ -168,6 +168,12 @@ class FakeDriverRepository implements DriverRepository {
 
   DriverApplication? application;
   bool plateTaken = false;
+
+  /// True to act as if drivers give a number for an admin to call (no SMS code).
+  bool phoneByCall = false;
+
+  @override
+  Future<bool> phoneCheckedByCall() async => phoneByCall;
   final uploaded = <DriverDocument>[];
   DriverApplicationForm? lastSubmit;
 
@@ -191,6 +197,7 @@ class FakeDriverRepository implements DriverRepository {
       licenceNumber: form.licenceNumber,
       idDocumentPath: form.documentPaths[DriverDocument.nationalId],
       licenceDocPath: form.documentPaths[DriverDocument.licence],
+      contactPhone: form.contactPhone,
       vehicle: Vehicle(
         plate: form.plate,
         makeModel: form.makeModel,
@@ -213,6 +220,27 @@ class FakeAdminRepository implements AdminRepository {
 
   final List<PendingApplication> pending;
   final decisions = <({String userId, bool approve, String? reason})>[];
+  final phonesChecked = <String>[];
+
+  @override
+  Future<void> markPhoneChecked(String userId) async {
+    phonesChecked.add(userId);
+    final i = pending.indexWhere((a) => a.userId == userId);
+    final a = pending[i];
+    pending[i] = PendingApplication(
+      userId: a.userId,
+      firstName: a.firstName,
+      licenceNumber: a.licenceNumber,
+      submittedAt: a.submittedAt,
+      photoPath: a.photoPath,
+      idDocumentPath: a.idDocumentPath,
+      licenceDocPath: a.licenceDocPath,
+      vehicle: a.vehicle,
+      contactPhone: a.contactPhone,
+      phoneCheckedAt: DateTime.now(),
+      phoneConfirmedBySms: a.phoneConfirmedBySms,
+    );
+  }
 
   @override
   Future<List<PendingApplication>> listPending() async => List.of(pending);

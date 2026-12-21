@@ -14,6 +14,9 @@ class PendingApplication {
     this.idDocumentPath,
     this.licenceDocPath,
     this.vehicle,
+    this.contactPhone,
+    this.phoneCheckedAt,
+    this.phoneConfirmedBySms = false,
   });
 
   final String userId;
@@ -24,6 +27,18 @@ class PendingApplication {
   final String? idDocumentPath;
   final String? licenceDocPath;
   final Vehicle? vehicle;
+
+  /// The number the driver gave for KAB to call (+2507xxxxxxxx), if any.
+  final String? contactPhone;
+
+  /// When an admin called that number and marked it correct.
+  final DateTime? phoneCheckedAt;
+
+  /// True when the account's phone was confirmed by an SMS code: no call needed.
+  final bool phoneConfirmedBySms;
+
+  /// Approving needs the phone checked, by SMS or by an admin's call (the database checks too).
+  bool get phoneOk => phoneConfirmedBySms || phoneCheckedAt != null;
 }
 
 /// Admin-only actions. The database refuses all of this for non-admins
@@ -40,10 +55,13 @@ class AdminRepository {
         .from('drivers')
         // drivers links to profiles twice (applicant and reviewer), so name the link.
         .select('user_id, licence_number, id_document_path, licence_doc_path, submitted_at, '
+            'contact_phone, phone_checked_at, '
             'profile:profiles!drivers_user_id_fkey(first_name, photo_path), '
             'vehicles(plate, make_model, colour, passenger_seats, registration_doc_path, is_active, created_at)')
         .eq('status', 'pending')
         .order('submitted_at', ascending: true);
+    // Who already confirmed a phone by SMS (only yes/no; the number stays private).
+    final bySms = ((await _client.rpc('drivers_with_sms_phone')) as List).map((id) => id as String).toSet();
 
     return [
       for (final row in rows)
@@ -56,6 +74,9 @@ class AdminRepository {
           idDocumentPath: row['id_document_path'] as String?,
           licenceDocPath: row['licence_doc_path'] as String?,
           vehicle: _activeVehicle(row['vehicles'] as List),
+          contactPhone: row['contact_phone'] as String?,
+          phoneCheckedAt: row['phone_checked_at'] == null ? null : DateTime.parse(row['phone_checked_at'] as String),
+          phoneConfirmedBySms: bySms.contains(row['user_id']),
         ),
     ];
   }
@@ -74,6 +95,10 @@ class AdminRepository {
       registrationDocPath: car['registration_doc_path'] as String?,
     );
   }
+
+  /// After calling the driver: their number is correct.
+  Future<void> markPhoneChecked(String userId) =>
+      _client.rpc('mark_driver_phone_checked', params: {'driver': userId});
 
   /// Approves, or rejects with a reason the driver will see.
   Future<void> decide(String userId, {required bool approve, String? reason}) => _client.rpc(

@@ -6,6 +6,8 @@ create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
 select plan(7);
+-- These tests are about the SMS rule (driver_phone_check = 'sms'); driver_phone_check_test.sql covers 'admin_call'.
+update public.settings set driver_phone_check = 'sms';
 
 -- Mia signed up by email only; Noah by phone; Ola is an admin.
 insert into auth.users (id, email) values

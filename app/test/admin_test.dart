@@ -11,8 +11,12 @@ import 'package:kab/router.dart';
 
 import 'fakes.dart';
 
-PendingApplication _application(String id, String name) => PendingApplication(
+/// By default the driver's phone was confirmed by SMS; [phoneToCall] makes it a number
+/// the admin must call (no SMS, driver_phone_check = 'admin_call').
+PendingApplication _application(String id, String name, {String? phoneToCall}) => PendingApplication(
       userId: id,
+      phoneConfirmedBySms: phoneToCall == null,
+      contactPhone: phoneToCall,
       firstName: name,
       licenceNumber: 'RW-$id',
       submittedAt: DateTime.utc(2026, 12, 12, 16, 43),
@@ -34,6 +38,7 @@ void main() {
   });
 
   late FakeAdminRepository admin;
+  late FakePhoneActions phone;
   ProviderContainer? container;
 
   Future<void> start(WidgetTester tester, {required bool isAdmin}) async {
@@ -42,6 +47,7 @@ void main() {
         FakeAuthRepository(signedIn: true),
         FakeProfileRepository(firstName: 'Aline', isAdmin: isAdmin),
         admin: admin,
+        phone: phone,
       ),
     );
     await tester.pumpWidget(UncontrolledProviderScope(container: c, child: const KabApp()));
@@ -50,7 +56,10 @@ void main() {
 
   GoRouter router() => container!.read(routerProvider);
 
-  setUp(() => admin = FakeAdminRepository([_application('u1', 'Jean'), _application('u2', 'Eric')]));
+  setUp(() {
+    admin = FakeAdminRepository([_application('u1', 'Jean'), _application('u2', 'Eric')]);
+    phone = FakePhoneActions();
+  });
   tearDown(() {
     container?.dispose();
     container = null;
@@ -139,5 +148,40 @@ void main() {
     await tester.pumpAndSettle();
     expect(admin.decisions, isEmpty);
     expect(find.byKey(const Key('approve-button')), findsOneWidget);
+  });
+
+  testWidgets('a phone confirmed by SMS needs no call', (tester) async {
+    await openJean(tester);
+    expect(find.byKey(const Key('phone-by-sms')), findsOneWidget);
+    expect(find.byKey(const Key('call-driver')), findsNothing);
+    expect(tester.widget<FilledButton>(find.byKey(const Key('approve-button'))).onPressed, isNotNull);
+  });
+
+  testWidgets('without SMS the admin calls the driver, marks the number correct, then approves',
+      (tester) async {
+    admin.pending.add(_application('u3', 'Eva', phoneToCall: '+250788123456'));
+    await start(tester, isAdmin: true);
+    await tester.tap(find.byKey(const Key('admin-card')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('application-u3')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('0788 123 456'), findsOneWidget);
+    expect(tester.widget<FilledButton>(find.byKey(const Key('approve-button'))).onPressed, isNull,
+        reason: 'approving waits for the phone check');
+
+    await tester.tap(find.byKey(const Key('call-driver')));
+    await tester.pumpAndSettle();
+    expect(phone.opened.single, Uri(scheme: 'tel', path: '+250788123456'));
+
+    await tester.tap(find.byKey(const Key('mark-phone-checked')));
+    await tester.pumpAndSettle();
+    expect(admin.phonesChecked, ['u3']);
+    expect(find.byKey(const Key('phone-checked')), findsOneWidget);
+
+    await tapButton(tester, 'approve-button');
+    await tester.tap(find.byKey(const Key('confirm-approve')));
+    await tester.pumpAndSettle();
+    expect(admin.decisions.single, (userId: 'u3', approve: true, reason: null));
   });
 }

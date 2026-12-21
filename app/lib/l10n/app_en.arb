@@ -661,5 +661,15 @@
   "privacyPolicy": "Privacy policy",
   "termsOfUse": "Terms of use",
   "agreeToTerms": "By continuing, you agree to KAB's terms of use and privacy policy.",
-  "legalEnglishOnly": "This document is in English for now. A Kinyarwanda version is coming."
+  "legalEnglishOnly": "This document is in English for now. A Kinyarwanda version is coming.",
+  "driverPhoneSection": "Your phone number",
+  "driverPhoneLabel": "Phone number",
+  "driverPhoneCallNote": "KAB will call you on this number to check it before approving you. Riders never see it.",
+  "phoneMobileInvalid": "Enter a Rwandan mobile number, for example 078 123 4567",
+  "adminPhoneToCall": "Phone to check",
+  "adminCall": "Call",
+  "adminPhoneCheckButton": "I called and this number is correct",
+  "adminPhoneChecked": "Phone checked by a call",
+  "adminPhoneBySms": "Phone confirmed by SMS",
+  "adminCallFirst": "Call the driver to check their phone number before approving."
 }

@@ -1972,4 +1972,37 @@ class AppLocalizationsRw extends AppLocalizations {
   @override
   String get legalEnglishOnly =>
       'Iyi nyandiko iri mu Cyongereza ubu. Iy\'Ikinyarwanda iri hafi.';
+
+  @override
+  String get driverPhoneSection => 'Nimero yawe ya telefoni';
+
+  @override
+  String get driverPhoneLabel => 'Nimero ya telefoni';
+
+  @override
+  String get driverPhoneCallNote =>
+      'KAB izaguhamagara kuri iyi nimero kugira ngo iyigenzure mbere yo kukwemeza. Abagenzi ntibayibona.';
+
+  @override
+  String get phoneMobileInvalid =>
+      'Andika nimero ya telefoni yo mu Rwanda, urugero 078 123 4567';
+
+  @override
+  String get adminPhoneToCall => 'Telefoni yo kugenzura';
+
+  @override
+  String get adminCall => 'Hamagara';
+
+  @override
+  String get adminPhoneCheckButton => 'Nahamagaye kandi iyi nimero ni yo';
+
+  @override
+  String get adminPhoneChecked => 'Telefoni yagenzuwe hamagawe';
+
+  @override
+  String get adminPhoneBySms => 'Telefoni yemejwe na SMS';
+
+  @override
+  String get adminCallFirst =>
+      'Hamagara umushoferi ugenzure nimero ye mbere yo kumwemeza.';
 }

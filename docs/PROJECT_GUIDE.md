@@ -38,7 +38,7 @@ State management: `flutter_riverpod`. Navigation: `go_router`. Supabase client: 
 ## First version scope
 
 Phase 1 – Accounts and rides
-- Sign-up with a phone (SMS code) or an email (email code); either can be added to the account later, and both open the same account. Drivers must have a phone number on their account before applying. Profile with first name and photo
+- Sign-up with a phone (SMS code) or an email (email code); either can be added to the account later, and both open the same account. Drivers must have a checked phone number before applying: confirmed by SMS, or (setting `driver_phone_check` = `admin_call`, while SMS codes can't reach real phones) typed in the application and checked by an admin's call before approval. Profile with first name and photo
 - Kinyarwanda and English
 - Driver mode: upload ID, licence, car details; admin approves
 - Driver posts a ride (pickup, destination, time, seats); the app shows the trip cost and each person's share; repeating rides (weekdays)

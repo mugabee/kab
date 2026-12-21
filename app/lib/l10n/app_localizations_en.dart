@@ -1981,4 +1981,37 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get legalEnglishOnly =>
       'This document is in English for now. A Kinyarwanda version is coming.';
+
+  @override
+  String get driverPhoneSection => 'Your phone number';
+
+  @override
+  String get driverPhoneLabel => 'Phone number';
+
+  @override
+  String get driverPhoneCallNote =>
+      'KAB will call you on this number to check it before approving you. Riders never see it.';
+
+  @override
+  String get phoneMobileInvalid =>
+      'Enter a Rwandan mobile number, for example 078 123 4567';
+
+  @override
+  String get adminPhoneToCall => 'Phone to check';
+
+  @override
+  String get adminCall => 'Call';
+
+  @override
+  String get adminPhoneCheckButton => 'I called and this number is correct';
+
+  @override
+  String get adminPhoneChecked => 'Phone checked by a call';
+
+  @override
+  String get adminPhoneBySms => 'Phone confirmed by SMS';
+
+  @override
+  String get adminCallFirst =>
+      'Call the driver to check their phone number before approving.';
 }

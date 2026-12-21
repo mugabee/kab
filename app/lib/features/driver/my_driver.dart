@@ -32,6 +32,7 @@ class MyDriver extends AsyncNotifier<DriverApplication?> {
     required int passengerSeats,
     FuelDetails fuel = const FuelDetails(),
     required Map<DriverDocument, Uint8List> newPhotos,
+    String? contactPhone,
   }) async {
     final current = state.value;
     final paths = <DriverDocument, String>{};
@@ -54,6 +55,7 @@ class MyDriver extends AsyncNotifier<DriverApplication?> {
         passengerSeats: passengerSeats,
         fuel: fuel,
         documentPaths: paths,
+        contactPhone: contactPhone,
       ),
     );
     state = AsyncData(await _repo.loadMine());
