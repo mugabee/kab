@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app.dart';
 import 'features/about/about_screen.dart';
 import 'config/supabase_config.dart';
+import 'features/notifications/push_service.dart';
 
 Future<void> main() async {
   // Needed before using plugins (Supabase stores the sign-in session on the phone).
@@ -14,6 +15,9 @@ Future<void> main() async {
     url: supabaseUrl,
     publishableKey: supabasePublishableKey,
   );
+
+  // Phone notifications (only in builds with the Firebase settings).
+  await initFirebase();
 
   registerKabLicenses();
 

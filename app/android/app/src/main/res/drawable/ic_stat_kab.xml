@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Small white "K" for the status bar (Android shows notification icons in one colour). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M5,3h3v7.6L14.6,3h3.8l-7.1,8.1L18.8,21h-3.9l-5.6,-7.6L8,14.9V21H5z" />
+</vector>

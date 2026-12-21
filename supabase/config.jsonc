@@ -487,11 +487,16 @@
   // Online, deploy it with: supabase functions deploy trip-share --no-verify-jwt
   // send-sms: called only by Supabase Auth (the Send SMS hook) before anyone is signed in;
   // it checks the hook's signature instead. Deploy with --no-verify-jwt too.
+  // send-push: called only by KAB's database (trigger notifications_push), which sends a
+  // shared secret instead of a user token. Deploy with --no-verify-jwt too.
   "functions": {
     "trip-share": {
       "verify_jwt": false
     },
     "send-sms": {
+      "verify_jwt": false
+    },
+    "send-push": {
       "verify_jwt": false
     }
   },

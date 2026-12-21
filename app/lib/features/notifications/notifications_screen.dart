@@ -183,35 +183,49 @@ class _NotificationCard extends ConsumerWidget {
                   child: const SizedBox(width: 10, height: 10),
                 ),
               ),
-        onTap: () => n.kind == NotificationKind.rideAlert
-            ? _openAlert(context, ref, n.rideId)
-            : n.kind == NotificationKind.commissionDue
-            ? context.go('/') // the driver card on Home shows what he owes
-            : context.push(
-                n.kind == NotificationKind.sos
-                    ? '/admin/reports' // admins: the SOS alert is at the top
-                    : n.forDriver
-                    ? '/rides'
-                    : '/trips',
-              ),
+        onTap: () => openNotificationTarget(
+          router: GoRouter.of(context),
+          places: ref.read(placesRepositoryProvider),
+          kind: n.kind,
+          rideId: n.rideId,
+        ),
       ),
     );
   }
 }
 
+/// Opens the screen a notification is about. Used by the bell's list and when a
+/// phone notification is tapped.
+Future<void> openNotificationTarget({
+  required GoRouter router,
+  required PlacesRepository places,
+  required NotificationKind kind,
+  required String rideId,
+}) async {
+  switch (kind) {
+    case NotificationKind.rideAlert:
+      await _openAlert(router, places, rideId);
+    case NotificationKind.commissionDue:
+      router.go('/'); // the driver card on Home shows what he owes
+    case NotificationKind.sos:
+      router.push('/admin/reports'); // admins: the SOS alert is at the top
+    default:
+      router.push(isDriverNotification(kind) ? '/rides' : '/trips');
+  }
+}
+
 /// A ride alert opens the search for the alert's route at the ride's time, so the new
 /// ride shows among the results. If the alert was removed since, "Where to?" opens.
-Future<void> _openAlert(BuildContext context, WidgetRef ref, String rideId) async {
+Future<void> _openAlert(GoRouter router, PlacesRepository places, String rideId) async {
   RideSearch? search;
   try {
-    search = await ref.read(placesRepositoryProvider).alertSearchFor(rideId);
+    search = await places.alertSearchFor(rideId);
   } catch (_) {
     search = null;
   }
-  if (!context.mounted) return;
   if (search == null) {
-    context.push('/find');
+    router.push('/find');
   } else {
-    context.push('/find/results', extra: search);
+    router.push('/find/results', extra: search);
   }
 }

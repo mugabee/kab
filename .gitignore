@@ -33,3 +33,7 @@ docs/HANDOFF.md
 
 # Made-up settings for the send-sms tests (written by test_send_sms.py --write-env)
 supabase/functions/send-sms/test*.env
+supabase/functions/send-push/test.env
+
+# Firebase server key (send-push). Secret: never commit.
+supabase/functions/firebase-service-account.json

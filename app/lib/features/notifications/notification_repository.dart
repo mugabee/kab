@@ -20,7 +20,8 @@ enum NotificationKind {
   rideAlert,
 }
 
-NotificationKind _kind(String k) => switch (k) {
+/// The app's kind for the database's notification_kind name (also used by phone notifications).
+NotificationKind notificationKindFrom(String k) => switch (k) {
   'rider_joined' => NotificationKind.riderJoined,
   'rider_left' => NotificationKind.riderLeft,
   'share_dropped' => NotificationKind.shareDropped,
@@ -54,7 +55,7 @@ class KabNotification {
 
   factory KabNotification.fromJson(Map<String, dynamic> r) => KabNotification(
     id: r['notification_id'] as String,
-    kind: _kind(r['kind'] as String),
+    kind: notificationKindFrom(r['kind'] as String),
     rideId: r['ride_id'] as String,
     pickupLabel: r['pickup_label'] as String,
     dropoffLabel: r['dropoff_label'] as String,
@@ -77,12 +78,15 @@ class KabNotification {
   final bool isRead;
 
   /// Riders' notifications lead to "Your trips"; drivers' to "Your rides".
-  bool get forDriver =>
-      kind == NotificationKind.riderJoined ||
-      kind == NotificationKind.riderLeft ||
-      kind == NotificationKind.rideRequested ||
-      kind == NotificationKind.riderPaid;
+  bool get forDriver => isDriverNotification(kind);
 }
+
+/// Notifications about the driver's own ride (they lead to "Your rides").
+bool isDriverNotification(NotificationKind kind) =>
+    kind == NotificationKind.riderJoined ||
+    kind == NotificationKind.riderLeft ||
+    kind == NotificationKind.rideRequested ||
+    kind == NotificationKind.riderPaid;
 
 /// The signed-in user's notifications. The database makes them (when someone joins,
 /// leaves or a ride is cancelled); the app only reads them and marks them read.

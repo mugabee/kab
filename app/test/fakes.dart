@@ -48,6 +48,9 @@ class FakeAuthRepository implements AuthRepository {
   bool isSignedIn;
 
   @override
+  Future<void> Function()? get beforeSignOut => null;
+
+  @override
   Stream<bool> get signedInChanges => _changes.stream;
 
   @override

@@ -4,14 +4,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../notifications/push_service.dart';
 
 /// Everything the app needs from sign-in, in one place.
 /// Screens use this instead of calling Supabase directly, so tests can
 /// replace it with a fake.
 class AuthRepository {
-  AuthRepository(this._auth);
+  AuthRepository(this._auth, {this.beforeSignOut});
 
   final GoTrueClient _auth;
+
+  /// Runs before signing out (removes this phone from phone notifications).
+  final Future<void> Function()? beforeSignOut;
 
   bool get isSignedIn => _auth.currentSession != null;
 
@@ -45,11 +49,17 @@ class AuthRepository {
       ? _auth.verifyOTP(email: to, token: code, type: OtpType.emailChange)
       : _auth.verifyOTP(phone: to, token: code, type: OtpType.phoneChange);
 
-  Future<void> signOut() => _auth.signOut();
+  Future<void> signOut() async {
+    await beforeSignOut?.call();
+    await _auth.signOut();
+  }
 }
 
 final authRepositoryProvider = Provider<AuthRepository>(
-  (ref) => AuthRepository(Supabase.instance.client.auth),
+  (ref) => AuthRepository(
+    Supabase.instance.client.auth,
+    beforeSignOut: () => ref.read(pushServiceProvider).unregisterThisPhone(),
+  ),
 );
 
 /// The signed-in user's phone and email (reload after adding one).

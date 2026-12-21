@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'features/notifications/push_service.dart';
 import 'l10n/language.dart';
 import 'router.dart';
 import 'theme/kab_theme.dart';
@@ -10,6 +11,7 @@ class KabApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(pushStarterProvider); // phone notifications (does nothing without Firebase)
     return MaterialApp.router(
       title: 'KAB',
       debugShowCheckedModeBanner: false,

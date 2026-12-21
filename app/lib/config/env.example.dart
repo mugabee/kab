@@ -16,4 +16,13 @@ class Env {
   static const supabasePublishableKey = 'PASTE_PUBLISHABLE_KEY_HERE';
   static const onlineSupabaseUrl = 'https://your-project-ref.supabase.co';
   static const onlinePublishableKey = 'sb_publishable_...';
+
+  // Firebase (phone notifications). From the Firebase console: Project settings >
+  // General > Your apps. Leave them empty to turn phone notifications off.
+  static const firebaseProjectId = '';
+  static const firebaseSenderId = ''; // "Project number"
+  static const firebaseAndroidApiKey = '';
+  static const firebaseAndroidAppId = ''; // 1:...:android:...
+  static const firebaseIosApiKey = '';
+  static const firebaseIosAppId = ''; // 1:...:ios:...
 }

@@ -2,4 +2,6 @@
 <resources>
     <!-- Midnight, as in app/lib/theme/kab_colors.dart: icon background and launch screen. -->
     <color name="kab_midnight">#0E1621</color>
+    <!-- Gold #C9A45C: the notification icon colour. -->
+    <color name="kab_gold">#C9A45C</color>
 </resources>
