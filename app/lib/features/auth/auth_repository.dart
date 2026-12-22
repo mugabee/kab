@@ -10,9 +10,11 @@ import '../notifications/push_service.dart';
 /// Screens use this instead of calling Supabase directly, so tests can
 /// replace it with a fake.
 class AuthRepository {
-  AuthRepository(this._auth, {this.beforeSignOut});
+  AuthRepository(this._client, {this.beforeSignOut});
 
-  final GoTrueClient _auth;
+  final SupabaseClient _client;
+
+  GoTrueClient get _auth => _client.auth;
 
   /// Runs before signing out (removes this phone from phone notifications).
   final Future<void> Function()? beforeSignOut;
@@ -27,6 +29,10 @@ class AuthRepository {
   /// or by email to an address (anything with an "@").
   Future<void> sendCode(String to) =>
       isEmail(to) ? _auth.signInWithOtp(email: to) : _auth.signInWithOtp(phone: to);
+
+  /// False while SMS codes can't reach real phones (setting `driver_phone_check`):
+  /// signing in is then by email only. Works before signing in.
+  Future<bool> smsCodesOn() async => await _client.rpc<bool>('sms_codes_on');
 
   /// Checks the code. On success the user is signed in.
   Future<void> verifyCode(String to, String code) => isEmail(to)
@@ -57,9 +63,14 @@ class AuthRepository {
 
 final authRepositoryProvider = Provider<AuthRepository>(
   (ref) => AuthRepository(
-    Supabase.instance.client.auth,
+    Supabase.instance.client,
     beforeSignOut: () => ref.read(pushServiceProvider).unregisterThisPhone(),
   ),
+);
+
+/// Whether SMS codes work. No value yet (or offline) means "not known".
+final smsCodesOnProvider = FutureProvider<bool>(
+  (ref) => ref.watch(authRepositoryProvider).smsCodesOn(),
 );
 
 /// The signed-in user's phone and email (reload after adding one).

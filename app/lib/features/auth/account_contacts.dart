@@ -18,6 +18,8 @@ class SignInMethods extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final contacts = ref.watch(contactsProvider);
+    // While SMS codes can't reach real phones, only the email signs in.
+    final smsOn = ref.watch(smsCodesOnProvider).value ?? false;
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
 
     Widget row({required bool email, required String? value}) => Padding(
@@ -50,9 +52,9 @@ class SignInMethods extends ConsumerWidget {
       children: [
         Text(l10n.signInMethods, style: theme.textTheme.titleMedium),
         const SizedBox(height: 4),
-        Text(l10n.signInMethodsNote, style: muted),
+        Text(smsOn ? l10n.signInMethodsNote : l10n.signInEmailNote, style: muted),
         const SizedBox(height: 8),
-        row(email: false, value: contacts.phone),
+        if (smsOn) row(email: false, value: contacts.phone),
         row(email: true, value: contacts.email),
       ],
     );

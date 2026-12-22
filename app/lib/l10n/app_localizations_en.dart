@@ -1444,7 +1444,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqPrivacyA =>
-      'Nobody. Others see your first name, photo and rating. A driver\'s payment accounts are shown only to riders of a trip they still have to pay.';
+      'The KAB team, to reach you about your trips or safety. Other riders and drivers never see it: they see your first name, photo and rating. A driver\'s payment accounts are shown only to riders of a trip they still have to pay.';
 
   @override
   String get helpTitle => 'Something went wrong?';
@@ -2014,4 +2014,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get adminCallFirst =>
       'Call the driver to check their phone number before approving.';
+
+  @override
+  String get welcomePhoneSubtitle =>
+      'One more thing: KAB now needs a phone number for every account.';
+
+  @override
+  String get contactPhoneNote =>
+      'Only the KAB team sees it, to reach you about your trips or safety. Other riders and drivers never do.';
+
+  @override
+  String get signInEmailNote =>
+      'Your email opens this account. Other people never see it.';
+
+  @override
+  String callPerson(String name, String phone) {
+    return 'Call $name: $phone';
+  }
+
+  @override
+  String get change => 'Change';
 }

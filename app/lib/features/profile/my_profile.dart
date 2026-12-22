@@ -60,6 +60,11 @@ class MyProfile extends AsyncNotifier<Profile?> {
     state = AsyncData(state.value!.copyWith(firstName: name.trim()));
   }
 
+  Future<void> saveContactPhone(String phone) async {
+    await _repo.saveContactPhone(phone);
+    state = AsyncData(state.value!.copyWith(contactPhone: phone));
+  }
+
   Future<void> setGender(String? gender) async {
     await _repo.saveGender(gender);
     state = AsyncData(state.value!.copyWith(gender: gender, clearGender: gender == null));

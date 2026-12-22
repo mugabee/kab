@@ -10,7 +10,8 @@ KAB is run by Mugabe Richard, Kigali, Rwanda. For any question about your data, 
 
 ## What we collect
 
-- **Your account:** your phone number and/or email address, used only to send you a sign-in code. KAB has no passwords.
+- **Your account:** your email address or phone number, used to send you a sign-in code. KAB has no passwords.
+- **Your phone number:** required for every account, so the KAB team can reach you about your trips, payments or safety. Only you and the KAB team can see it.
 - **Your profile:** first name, photo (optional), a short "About" (optional), ride preferences (optional) and gender (optional, never shown to others; used only for women-only rides). Your language choice.
 - **Your trips:** the places and times you search for, rides you post or join, seats, boarding, the travel cost of each trip, and whether it was paid.
 - **Your location:** when you tap "Use my location", the phone's position is used to show the map; it is not stored. During a trip, the driver's phone shares the car's position so the riders can see it, only while KAB is open. Only the latest position is kept, and it is deleted when the trip ends.

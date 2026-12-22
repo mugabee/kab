@@ -123,6 +123,7 @@ void main() {
     expect(find.text('Aline reported Jean'), findsOneWidget);
     expect(find.text('Harassment or threats'), findsOneWidget);
 
+    await tester.ensureVisible(find.byKey(const Key('suspend-rep-1')));
     await tester.tap(find.byKey(const Key('suspend-rep-1')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('confirm-suspend')));

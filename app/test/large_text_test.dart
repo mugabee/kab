@@ -55,7 +55,7 @@ void main() {
       testWidgets('welcome screen for a new user', (tester) async {
         smallPhoneBigText(tester);
         await tester.pumpWidget(ProviderScope(
-          overrides: fakeServer(FakeAuthRepository(signedIn: true), FakeProfileRepository(language: language)),
+          overrides: fakeServer(FakeAuthRepository(signedIn: true), FakeProfileRepository(language: language, contactPhone: null)),
           child: const KabApp(),
         ));
         await tester.pumpAndSettle();

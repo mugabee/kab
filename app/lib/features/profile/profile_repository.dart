@@ -21,6 +21,7 @@ class Profile {
     this.gender,
     this.about,
     this.preferences = const [],
+    this.contactPhone,
   });
 
   final String id;
@@ -46,9 +47,15 @@ class Profile {
   /// Ride preferences from a fixed list (see preferences.dart); the database checks the values.
   final List<String> preferences;
 
+  /// "+2507xxxxxxxx": how the KAB team reaches this person. Typed by them, not checked
+  /// by SMS. Only they and admins can read it.
+  final String? contactPhone;
+
   bool get isFemale => gender == 'female';
 
   bool get hasName => (firstName ?? '').trim().isNotEmpty;
+
+  bool get hasPhone => (contactPhone ?? '').isNotEmpty;
 
   Profile copyWith({
     String? firstName,
@@ -60,6 +67,7 @@ class Profile {
     String? about,
     bool clearAbout = false,
     List<String>? preferences,
+    String? contactPhone,
   }) =>
       Profile(
         id: id,
@@ -70,6 +78,7 @@ class Profile {
         gender: clearGender ? null : (gender ?? this.gender),
         about: clearAbout ? null : (about ?? this.about),
         preferences: preferences ?? this.preferences,
+        contactPhone: contactPhone ?? this.contactPhone,
       );
 }
 
@@ -89,7 +98,7 @@ class ProfileRepository {
   Future<Profile> loadMine() async {
     final row = await _client
         .from('profiles')
-        .select('id, first_name, photo_path, language, is_admin, gender, about, preferences, deleted_at')
+        .select('id, first_name, photo_path, language, is_admin, gender, about, preferences, contact_phone, deleted_at')
         .eq('id', _userId)
         .maybeSingle();
     if (row == null || row['deleted_at'] != null) throw const AccountGoneException();
@@ -102,6 +111,7 @@ class ProfileRepository {
       gender: row['gender'] as String?,
       about: row['about'] as String?,
       preferences: List<String>.from(row['preferences'] as List? ?? const []),
+      contactPhone: row['contact_phone'] as String?,
     );
   }
 
@@ -124,6 +134,10 @@ class ProfileRepository {
   Future<void> saveFirstName(String firstName) => _client
       .from('profiles')
       .update({'first_name': firstName.trim()}).eq('id', _userId);
+
+  /// [phone] is a full Rwandan mobile number ("+2507xxxxxxxx"); the database checks it too.
+  Future<void> saveContactPhone(String phone) =>
+      _client.from('profiles').update({'contact_phone': phone}).eq('id', _userId);
 
   /// Uploads a new photo (replacing any old one) and returns its path.
   Future<String> uploadPhoto(Uint8List jpegBytes) async {

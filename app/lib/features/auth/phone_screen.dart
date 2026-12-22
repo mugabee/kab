@@ -9,8 +9,8 @@ import 'auth_repository.dart';
 import '../../theme/kab_theme.dart';
 import 'phone_number.dart';
 
-/// Step 1 of sign-in: the user types their phone number (or, after "Use email
-/// instead", their email) and we send a code.
+/// Step 1 of sign-in: the user types their phone number or email and we send a code.
+/// While SMS codes can't reach real phones, only email is offered.
 class PhoneScreen extends ConsumerStatefulWidget {
   const PhoneScreen({super.key});
 
@@ -21,7 +21,16 @@ class PhoneScreen extends ConsumerStatefulWidget {
 class _PhoneScreenState extends ConsumerState<PhoneScreen> {
   final _controller = TextEditingController();
   final _emailController = TextEditingController();
-  bool _useEmail = false;
+
+  /// What the user picked with "Use email/phone instead", or null.
+  bool? _picked;
+
+  /// null while we don't know (still asking the server, or offline).
+  bool? get _smsOn => ref.read(smsCodesOnProvider).value;
+
+  /// Phone first when SMS codes work; otherwise email, which always does.
+  bool get _useEmail => _smsOn == false || (_picked ?? _smsOn != true);
+
   bool _sending = false;
   String? _error;
 
@@ -60,6 +69,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(smsCodesOnProvider); // redraw once the answer arrives
     final theme = Theme.of(context);
     final l10n = context.l10n;
     final otherLanguage = ref.watch(appLanguageProvider) == 'rw' ? 'en' : 'rw';
@@ -136,6 +146,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
           const SizedBox(height: 16),
           Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
         ],
+        if (_smsOn != false) ...[
         const SizedBox(height: 16),
         Align(
           alignment: AlignmentDirectional.centerStart,
@@ -144,11 +155,12 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
             icon: Icon(_useEmail ? Icons.phone_android_outlined : Icons.mail_outline),
             label: Text(_useEmail ? l10n.usePhoneInstead : l10n.useEmailInstead),
             onPressed: _sending ? null : () => setState(() {
-              _useEmail = !_useEmail;
+              _picked = !_useEmail;
               _error = null;
             }),
           ),
         ),
+        ],
         const SizedBox(height: 16),
         // Signing up means agreeing to the terms; both documents open without an account.
         Text(l10n.agreeToTerms, style: theme.textTheme.bodySmall),

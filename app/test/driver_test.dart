@@ -368,6 +368,14 @@ void main() {
       expect(find.byKey(const Key('driver-card-pending')), findsOneWidget);
     });
 
+    testWidgets('the number from the profile is already filled in', (tester) async {
+      hasAccountPhone = false;
+      driver = FakeDriverRepository()..phoneByCall = true;
+      await openForm(tester);
+      final field = tester.widget<TextField>(find.byKey(const Key('driver-phone-field')));
+      expect(field.controller!.text, '0780000002');
+    });
+
     testWidgets('with SMS codes on, a driver without a phone must add one first', (tester) async {
       hasAccountPhone = false;
       driver = FakeDriverRepository(); // phoneByCall false: SMS

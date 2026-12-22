@@ -34,6 +34,8 @@ class OpenReport {
     required this.reportedSuspended,
     this.rideLabel,
     this.rideDepartureAt,
+    this.reporterPhone,
+    this.reportedPhone,
   });
 
   factory OpenReport.fromJson(Map<String, dynamic> r) => OpenReport(
@@ -51,6 +53,8 @@ class OpenReport {
     rideDepartureAt: r['ride_departure_at'] == null
         ? null
         : DateTime.parse(r['ride_departure_at'] as String).toUtc(),
+    reporterPhone: r['reporter_phone'] as String?,
+    reportedPhone: r['reported_phone'] as String?,
   );
 
   final String id;
@@ -63,6 +67,10 @@ class OpenReport {
   final bool reportedSuspended;
   final String? rideLabel;
   final DateTime? rideDepartureAt;
+
+  /// For the admin to call them ("+2507xxxxxxxx"), if they gave a number.
+  final String? reporterPhone;
+  final String? reportedPhone;
 }
 
 /// Reporting people, and the admins' review of reports. All checks are in the database.

@@ -32,6 +32,12 @@ import 'package:kab/l10n/language.dart';
 
 /// Sign-in: the code 123456 always works, nothing else does.
 class FakeAuthRepository implements AuthRepository {
+  /// Whether SMS codes work; false means email sign-in only.
+  bool smsOn = true;
+
+  @override
+  Future<bool> smsCodesOn() async => smsOn;
+
   FakeAuthRepository({bool signedIn = false, this.phone = '250780000002', this.email}) : isSignedIn = signedIn;
 
   /// The account's phone and email (a phone by default, like most KAB accounts).
@@ -100,7 +106,11 @@ class FakeProfileRepository implements ProfileRepository {
     this.gender,
     this.about,
     List<String>? preferences,
+    this.contactPhone = '+250780000002',
   }) : preferences = preferences ?? [];
+
+  /// null: this person never gave a phone number.
+  String? contactPhone;
 
   String? firstName;
   String? photoPath;
@@ -133,7 +143,11 @@ class FakeProfileRepository implements ProfileRepository {
         gender: gender,
         about: about,
         preferences: List.of(preferences),
+        contactPhone: contactPhone,
       );
+
+  @override
+  Future<void> saveContactPhone(String phone) async => contactPhone = phone;
 
   @override
   Future<void> saveAbout(String value) async => about = value.trim().isEmpty ? null : value.trim();

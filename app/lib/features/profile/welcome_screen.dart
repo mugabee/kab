@@ -5,13 +5,18 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../theme/kab_screen.dart';
 import '../../l10n/language.dart';
+import '../auth/auth_repository.dart';
+import '../auth/phone_number.dart';
 import 'avatar.dart';
 import 'my_profile.dart';
+import 'phone_field.dart';
 import 'pick_photo.dart';
 import 'profile_repository.dart';
 
-/// Shown once, after the first sign-in: first name (required) and photo (optional).
-/// When the name is saved, the router moves on to Home by itself.
+/// Shown once, after the first sign-in: first name and phone number (required) and
+/// photo (optional). People who joined before phone numbers were required see it once
+/// too, with only the phone number to fill in.
+/// When both are saved, the router moves on to Home by itself.
 class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key});
 
@@ -21,14 +26,33 @@ class WelcomeScreen extends ConsumerStatefulWidget {
 
 class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   final _nameController = TextEditingController();
+  final _phoneController = TextEditingController();
+
+  /// What this person still has to give. Decided once, so that a field doesn't
+  /// disappear while saving.
+  late final bool _asksName;
+  late final bool _asksPhone;
   Uint8List? _photo;
   bool _saving = false;
   String? _nameError;
+  String? _phoneError;
   String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    final me = ref.read(myProfileProvider).value;
+    _asksName = !(me?.hasName ?? false);
+    _asksPhone = !(me?.hasPhone ?? false);
+    // Someone who signed in with their phone only has to confirm the number.
+    final accountPhone = normalizeRwandanPhone(ref.read(contactsProvider).phone ?? '');
+    if (accountPhone != null) _phoneController.text = localPhone(accountPhone);
+  }
 
   @override
   void dispose() {
     _nameController.dispose();
+    _phoneController.dispose();
     super.dispose();
   }
 
@@ -38,20 +62,29 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   }
 
   Future<void> _continue() async {
-    final nameError = validateFirstName(_nameController.text, context.l10n);
+    // Close the keyboard, so an error under either field can be seen.
+    FocusScope.of(context).unfocus();
+    final l10n = context.l10n;
+    final nameError = _asksName ? validateFirstName(_nameController.text, l10n) : null;
+    final phone = normalizeRwandanPhone(_phoneController.text);
+    final phoneError = !_asksPhone || phone != null
+        ? null
+        : (_phoneController.text.trim().isEmpty ? l10n.fieldRequired : l10n.phoneMobileInvalid);
     setState(() {
       _nameError = nameError;
+      _phoneError = phoneError;
       _error = null;
     });
-    if (nameError != null) return;
+    if (nameError != null || phoneError != null) return;
 
     setState(() => _saving = true);
     final profile = ref.read(myProfileProvider.notifier);
-    final couldNotSave = context.l10n.errorCouldNotSave;
+    final couldNotSave = l10n.errorCouldNotSave;
     try {
-      // Photo first: saving the name is what moves the user on to Home.
+      // Photo first: the user moves on to Home once the phone and name are saved.
       if (_photo != null) await profile.setPhoto(_photo!);
-      await profile.saveFirstName(_nameController.text);
+      if (_asksPhone) await profile.saveContactPhone(phone!);
+      if (_asksName) await profile.saveFirstName(_nameController.text);
     } catch (_) {
       if (mounted) {
         setState(() => _error = couldNotSave);
@@ -75,8 +108,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
             : Text(l10n.continueButton),
       ),
       children: [
-        Text(l10n.welcomeSubtitle),
+        Text(_asksName ? l10n.welcomeSubtitle : l10n.welcomePhoneSubtitle),
         const SizedBox(height: 32),
+        if (_asksName) ...[
         Center(
           child: GestureDetector(
             onTap: _saving ? null : _choosePhoto,
@@ -96,7 +130,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
           key: const Key('first-name-field'),
           controller: _nameController,
           textCapitalization: TextCapitalization.words,
-          textInputAction: TextInputAction.done,
+          textInputAction: _asksPhone ? TextInputAction.next : TextInputAction.done,
           maxLength: 50,
           decoration: InputDecoration(
             labelText: l10n.firstName,
@@ -104,8 +138,22 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
             errorText: _nameError,
           ),
           onChanged: (_) => setState(() => _nameError = null),
-          onSubmitted: (_) => _continue(),
+          onSubmitted: _asksPhone ? null : (_) => _continue(),
         ),
+        ],
+        if (_asksPhone) ...[
+          const SizedBox(height: 16),
+          PhoneField(
+            key: const Key('welcome-phone-field'),
+            controller: _phoneController,
+            errorText: _phoneError,
+            enabled: !_saving,
+            onChanged: (_) => setState(() => _phoneError = null),
+            onSubmitted: (_) => _continue(),
+          ),
+          const SizedBox(height: 8),
+          Text(l10n.contactPhoneNote, style: theme.textTheme.bodySmall),
+        ],
         if (_error != null) ...[
           const SizedBox(height: 8),
           Text(_error!, style: TextStyle(color: theme.colorScheme.error)),

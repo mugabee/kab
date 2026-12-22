@@ -1450,7 +1450,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get faqPrivacyA =>
-      'Nta we. Abandi babona izina ryawe, ifoto n\'amanota. Konti z\'umushoferi zerekwa gusa abagenzi bagomba kwishyura urugendo.';
+      'Itsinda rya KAB gusa, kugira ngo rikugereho ku bijyanye n\'ingendo cyangwa umutekano. Abandi bagenzi n\'abashoferi ntibayibona: babona izina ryawe, ifoto n\'amanota. Konti z\'umushoferi zerekwa gusa abagenzi bagomba kwishyura urugendo.';
 
   @override
   String get helpTitle => 'Hari ikibazo?';
@@ -2005,4 +2005,24 @@ class AppLocalizationsRw extends AppLocalizations {
   @override
   String get adminCallFirst =>
       'Hamagara umushoferi ugenzure nimero ye mbere yo kumwemeza.';
+
+  @override
+  String get welcomePhoneSubtitle =>
+      'Hasigaye ikintu kimwe: buri konti ya KAB ikeneye nimero ya telefoni.';
+
+  @override
+  String get contactPhoneNote =>
+      'Ibonwa n\'itsinda rya KAB gusa, kugira ngo rikugereho ku bijyanye n\'ingendo cyangwa umutekano. Abandi bagenzi n\'abashoferi ntibayibona.';
+
+  @override
+  String get signInEmailNote =>
+      'Email yawe ni yo ifungura iyi konti. Abandi ntibayibona.';
+
+  @override
+  String callPerson(String name, String phone) {
+    return 'Hamagara $name: $phone';
+  }
+
+  @override
+  String get change => 'Hindura';
 }

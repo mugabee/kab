@@ -9,6 +9,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/kab_screen.dart';
 import '../../l10n/language.dart';
+import '../profile/phone_field.dart';
+import '../profile/my_profile.dart';
 import '../profile/pick_photo.dart';
 import 'driver_repository.dart';
 import 'fuel.dart';
@@ -44,8 +46,11 @@ class _BecomeDriverScreenState extends ConsumerState<BecomeDriverScreen> {
   late final _colour = TextEditingController(text: _sent?.vehicle?.colour);
   // The number KAB calls, shown as people write it ("0788123456").
   late final _phone = TextEditingController(
-    text: _sent?.contactPhone == null ? null : '0${_sent!.contactPhone!.substring(4)}',
+    text: _firstPhone == null ? null : localPhone(_firstPhone),
   );
+  // From the last application, else the number on the profile, so nobody types it twice.
+  late final String? _firstPhone =
+      _sent?.contactPhone ?? ref.read(myProfileProvider).value?.contactPhone;
   late int _seats = _sent?.vehicle?.passengerSeats ?? 4;
   late final FuelDetails _savedFuel =
       _sent?.vehicle?.fuel ?? const FuelDetails();

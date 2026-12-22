@@ -9,6 +9,7 @@ import '../auth/auth_repository.dart';
 import 'avatar.dart';
 import 'delete_account.dart';
 import 'my_profile.dart';
+import 'phone_field.dart';
 import 'pick_photo.dart';
 import 'profile_repository.dart';
 import 'preferences.dart';
@@ -235,6 +236,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               ),
           ],
         ),
+        const SizedBox(height: 32),
+        const ContactPhoneSection(),
         const SizedBox(height: 32),
         const SignInMethods(),
         const SizedBox(height: 32),

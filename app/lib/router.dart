@@ -35,8 +35,9 @@ import 'features/trips/trip_repository.dart';
 /// Where a user may go depends on two things:
 ///   signed out                    -> sign-in screens only
 ///   signed in, profile loading    -> loading screen
-///   signed in, no first name yet  -> welcome screen
-///   signed in, has a first name   -> everything except sign-in and welcome
+///   signed in, no first name or
+///   phone number yet              -> welcome screen
+///   signed in, has both           -> everything except sign-in and welcome
 /// The router re-checks this whenever sign-in or the profile changes.
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
@@ -61,7 +62,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       final me = ref.read(myProfileProvider).value;
       if (me == null) return here == '/loading' ? null : '/loading';
 
-      if (!me.hasName) return here == '/welcome' ? null : '/welcome';
+      if (!me.hasName || !me.hasPhone) return here == '/welcome' ? null : '/welcome';
 
       if (onSignIn || here == '/welcome' || here == '/loading') return '/';
       // Admin screens are for admins only (the database checks again).

@@ -6,6 +6,7 @@ import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_colors.dart';
 import '../../theme/kab_screen.dart';
+import '../auth/phone_number.dart';
 import '../rides/ride_time.dart';
 import 'report_sheet.dart';
 import 'phone_actions.dart';
@@ -284,6 +285,20 @@ class _ReportCardState extends ConsumerState<_ReportCard> {
               ),
             ],
             const SizedBox(height: 8),
+            // Both people's numbers, so the admin can hear each side.
+            for (final (who, name, phone) in [
+              ('reporter', _r.reporterFirstName, _r.reporterPhone),
+              ('reported', _r.reportedFirstName, _r.reportedPhone),
+            ])
+              if (phone != null)
+                TextButton.icon(
+                  key: Key('call-$who-${_r.id}'),
+                  icon: const Icon(Icons.call_outlined, size: 18),
+                  label: Text(l10n.callPerson(name, formatRwandanPhone(phone))),
+                  onPressed: () => ref
+                      .read(phoneActionsProvider)
+                      .open(Uri(scheme: 'tel', path: phone)),
+                ),
             Wrap(
               spacing: 8,
               runSpacing: 4,

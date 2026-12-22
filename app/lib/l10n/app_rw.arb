@@ -753,7 +753,7 @@
   "@faqEarnAGeneric": {"description": "TODO(rw): please check"},
   "faqPrivacyQ": "Ni nde ubona nimero yanjye ya telefoni?",
   "@faqPrivacyQ": {"description": "TODO(rw): please check"},
-  "faqPrivacyA": "Nta we. Abandi babona izina ryawe, ifoto n'amanota. Konti z'umushoferi zerekwa gusa abagenzi bagomba kwishyura urugendo.",
+  "faqPrivacyA": "Itsinda rya KAB gusa, kugira ngo rikugereho ku bijyanye n'ingendo cyangwa umutekano. Abandi bagenzi n'abashoferi ntibayibona: babona izina ryawe, ifoto n'amanota. Konti z'umushoferi zerekwa gusa abagenzi bagomba kwishyura urugendo.",
   "@faqPrivacyA": {"description": "TODO(rw): please check"},
   "helpTitle": "Hari ikibazo?",
   "@helpTitle": {"description": "TODO(rw): please check"},
@@ -1064,5 +1064,15 @@
   "adminPhoneBySms": "Telefoni yemejwe na SMS",
   "@adminPhoneBySms": {"description": "TODO(rw): please check"},
   "adminCallFirst": "Hamagara umushoferi ugenzure nimero ye mbere yo kumwemeza.",
-  "@adminCallFirst": {"description": "TODO(rw): please check"}
+  "@adminCallFirst": {"description": "TODO(rw): please check"},
+  "welcomePhoneSubtitle": "Hasigaye ikintu kimwe: buri konti ya KAB ikeneye nimero ya telefoni.",
+  "@welcomePhoneSubtitle": {"description": "TODO(rw): please check"},
+  "contactPhoneNote": "Ibonwa n'itsinda rya KAB gusa, kugira ngo rikugereho ku bijyanye n'ingendo cyangwa umutekano. Abandi bagenzi n'abashoferi ntibayibona.",
+  "@contactPhoneNote": {"description": "TODO(rw): please check"},
+  "signInEmailNote": "Email yawe ni yo ifungura iyi konti. Abandi ntibayibona.",
+  "@signInEmailNote": {"description": "TODO(rw): please check"},
+  "callPerson": "Hamagara {name}: {phone}",
+  "@callPerson": {"description": "TODO(rw): please check"},
+  "change": "Hindura",
+  "@change": {"description": "TODO(rw): please check"}
 }

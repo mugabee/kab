@@ -2417,7 +2417,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqPrivacyA.
   ///
   /// In en, this message translates to:
-  /// **'Nobody. Others see your first name, photo and rating. A driver\'s payment accounts are shown only to riders of a trip they still have to pay.'**
+  /// **'The KAB team, to reach you about your trips or safety. Other riders and drivers never see it: they see your first name, photo and rating. A driver\'s payment accounts are shown only to riders of a trip they still have to pay.'**
   String get faqPrivacyA;
 
   /// No description provided for @helpTitle.
@@ -3349,6 +3349,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Call the driver to check their phone number before approving.'**
   String get adminCallFirst;
+
+  /// No description provided for @welcomePhoneSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One more thing: KAB now needs a phone number for every account.'**
+  String get welcomePhoneSubtitle;
+
+  /// No description provided for @contactPhoneNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the KAB team sees it, to reach you about your trips or safety. Other riders and drivers never do.'**
+  String get contactPhoneNote;
+
+  /// No description provided for @signInEmailNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email opens this account. Other people never see it.'**
+  String get signInEmailNote;
+
+  /// No description provided for @callPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}: {phone}'**
+  String callPerson(String name, String phone);
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
 }
 
 class _AppLocalizationsDelegate

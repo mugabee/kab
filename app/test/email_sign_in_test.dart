@@ -70,7 +70,7 @@ void main() {
 
     await tester.scrollUntilVisible(find.byKey(const Key('account-email')), 300, scrollable: find.byType(Scrollable).first);
     await tester.pumpAndSettle();
-    expect(find.text('+250 780 000 002'), findsOneWidget);
+    expect(tester.widget<Text>(find.byKey(const Key('account-phone'))).data, '+250 780 000 002');
     expect(find.text('No email'), findsOneWidget);
 
     await tap(tester, 'add-email');
