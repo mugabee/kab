@@ -60,7 +60,8 @@ class AppLocalizationsRw extends AppLocalizations {
       'Wagerageje inshuro nyinshi. Tegereza iminota mike hanyuma wongere ugerageze.';
 
   @override
-  String get errorSmsFailed => 'Ntitwashoboye kohereza SMS. Ongera ugerageze.';
+  String get errorSmsFailed =>
+      'Ntitwashoboye kohereza SMS. Ongera ugerageze mu minota mike. Ushobora no kwinjira ukoresheje email.';
 
   @override
   String get errorGeneric => 'Habaye ikibazo. Ongera ugerageze.';

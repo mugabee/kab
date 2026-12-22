@@ -60,7 +60,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Too many tries. Please wait a few minutes and try again.';
 
   @override
-  String get errorSmsFailed => 'We could not send the SMS. Please try again.';
+  String get errorSmsFailed =>
+      'We could not send the SMS. Try again in a few minutes. You can also sign in by email.';
 
   @override
   String get errorGeneric => 'Something went wrong. Please try again.';

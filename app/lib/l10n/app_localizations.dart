@@ -185,7 +185,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorSmsFailed.
   ///
   /// In en, this message translates to:
-  /// **'We could not send the SMS. Please try again.'**
+  /// **'We could not send the SMS. Try again in a few minutes. You can also sign in by email.'**
   String get errorSmsFailed;
 
   /// No description provided for @errorGeneric.

@@ -92,8 +92,15 @@ bool isConnectionError(Object error) =>
     RegExp('SocketException|ClientException').hasMatch('$error');
 
 /// Turns a sign-in error into a short message in the user's language.
-String authErrorMessage(Object error, AppLocalizations l10n) {
-  if (error is AuthRetryableFetchException) return l10n.errorNoConnection;
+/// [sendingTo] is the phone or email a code was being sent to, if that is what failed.
+String authErrorMessage(Object error, AppLocalizations l10n, {String? sendingTo}) {
+  if (error is AuthRetryableFetchException) {
+    // With a status code, the server did answer, so the internet is fine: something on
+    // the server failed. When asking for a phone code, that is the SMS (for example, no
+    // SMS credit left).
+    if (error.statusCode == null) return l10n.errorNoConnection;
+    return sendingTo != null && !isEmail(sendingTo) ? l10n.errorSmsFailed : l10n.errorGeneric;
+  }
   if (error is AuthException) {
     switch (error.code) {
       case 'otp_expired':

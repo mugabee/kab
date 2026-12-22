@@ -112,7 +112,7 @@ class _AddContactDialogState extends ConsumerState<_AddContactDialog> {
       if (mounted) {
         setState(() {
           _sending = false;
-          _error = authErrorMessage(e, context.l10n);
+          _error = authErrorMessage(e, context.l10n, sendingTo: to);
         });
       }
     }
@@ -139,6 +139,7 @@ class _AddContactDialogState extends ConsumerState<_AddContactDialog> {
               prefixText: widget.email ? null : '$rwandaPrefix ',
               hintText: widget.email ? 'name@example.com' : '78 123 4567',
               errorText: _error,
+              errorMaxLines: 4, // the whole message, also with big text
             ),
             onChanged: (_) => setState(() => _error = null),
             onSubmitted: (_) => _send(),

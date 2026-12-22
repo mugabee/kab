@@ -23,7 +23,7 @@
   "errorNoConnection": "Cannot reach the server. Check your internet connection and try again.",
   "errorWrongCode": "That code is wrong or has expired. Check it or ask for a new one.",
   "errorTooManyTries": "Too many tries. Please wait a few minutes and try again.",
-  "errorSmsFailed": "We could not send the SMS. Please try again.",
+  "errorSmsFailed": "We could not send the SMS. Try again in a few minutes. You can also sign in by email.",
   "errorGeneric": "Something went wrong. Please try again.",
   "errorCouldNotSave": "Could not save. Check your connection and try again.",
 

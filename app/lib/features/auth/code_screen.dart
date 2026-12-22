@@ -99,7 +99,7 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
         _startCountdown();
       }
     } catch (e) {
-      if (mounted) setState(() => _error = authErrorMessage(e, context.l10n));
+      if (mounted) setState(() => _error = authErrorMessage(e, context.l10n, sendingTo: widget.to));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

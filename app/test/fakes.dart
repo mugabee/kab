@@ -60,7 +60,13 @@ class FakeAuthRepository implements AuthRepository {
   Stream<bool> get signedInChanges => _changes.stream;
 
   @override
-  Future<void> sendCode(String phone) async => sentTo.add(phone);
+  Future<void> sendCode(String phone) async {
+    if (sendError != null) throw sendError!;
+    sentTo.add(phone);
+  }
+
+  /// Asking for a code fails with this.
+  Object? sendError;
 
   @override
   Future<void> verifyCode(String phone, String code) async {
@@ -81,7 +87,10 @@ class FakeAuthRepository implements AuthRepository {
   ({String? phone, String? email}) get contacts => (phone: phone, email: email);
 
   @override
-  Future<void> addContact(String to) async => addRequests.add(to);
+  Future<void> addContact(String to) async {
+    if (sendError != null) throw sendError!;
+    addRequests.add(to);
+  }
 
   @override
   Future<void> confirmContact(String to, String code) async {

@@ -61,7 +61,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
       await ref.read(authRepositoryProvider).sendCode(phone);
       if (mounted) context.push('/sign-in/code', extra: phone);
     } catch (e) {
-      if (mounted) setState(() => _error = authErrorMessage(e, context.l10n));
+      if (mounted) setState(() => _error = authErrorMessage(e, context.l10n, sendingTo: phone));
     } finally {
       if (mounted) setState(() => _sending = false);
     }
