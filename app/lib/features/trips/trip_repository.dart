@@ -303,11 +303,15 @@ class MyBooking {
   /// Still going ahead, and the rider is on it.
   bool get active => status == BookingStatus.booked && rideStatus != RideStatus.cancelled;
 
-  /// Shown under "Coming up": not left or cancelled, and not over yet.
+  /// Shown under "Coming up", with the PIN: not left or cancelled, and not over yet.
+  /// A trip whose driver is late stays here: the rider still needs the PIN to get in.
+  /// (The database cancels rides that are never started, so they don't stay for good.)
   bool get upcoming =>
-      active &&
-      (rideStatus == RideStatus.inProgress ||
-          (rideStatus == RideStatus.scheduled && departureAt.isAfter(DateTime.now())));
+      active && (rideStatus == RideStatus.inProgress || rideStatus == RideStatus.scheduled);
+
+  /// The departure time has passed and the driver hasn't started the trip yet.
+  bool get waitingForDriver =>
+      active && rideStatus == RideStatus.scheduled && !departureAt.isAfter(DateTime.now());
 
   bool get started => rideStatus == RideStatus.inProgress;
 

@@ -1370,6 +1370,12 @@ abstract class AppLocalizations {
   /// **'You left the ride'**
   String get rideLeft;
 
+  /// No description provided for @tripWaitingForDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name} to start the trip'**
+  String tripWaitingForDriver(String name);
+
   /// No description provided for @tripCancelledByDriver.
   ///
   /// In en, this message translates to:

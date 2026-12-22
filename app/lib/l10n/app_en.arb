@@ -275,6 +275,8 @@
   "leaveRideBody": "Your seat goes back to other riders.",
   "keepSeat": "Keep my seat",
   "rideLeft": "You left the ride",
+  "tripWaitingForDriver": "Waiting for {name} to start the trip",
+  "@tripWaitingForDriver": { "placeholders": { "name": { "type": "String" } } },
   "tripCancelledByDriver": "The driver cancelled this ride.",
   "tripYouLeft": "You left this ride.",
   "changeSearch": "Change",

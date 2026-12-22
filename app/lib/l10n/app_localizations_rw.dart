@@ -801,6 +801,11 @@ class AppLocalizationsRw extends AppLocalizations {
   String get rideLeft => 'Wavuye ku rugendo';
 
   @override
+  String tripWaitingForDriver(String name) {
+    return 'Dutegereje ko $name atangira urugendo';
+  }
+
+  @override
   String get tripCancelledByDriver => 'Umushoferi yahagaritse uru rugendo.';
 
   @override

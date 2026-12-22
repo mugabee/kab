@@ -406,6 +406,8 @@
   "@keepSeat": {"description": "TODO(rw): please check"},
   "rideLeft": "Wavuye ku rugendo",
   "@rideLeft": {"description": "TODO(rw): please check"},
+  "tripWaitingForDriver": "Dutegereje ko {name} atangira urugendo",
+  "@tripWaitingForDriver": {"description": "TODO(rw): please check"},
   "tripCancelledByDriver": "Umushoferi yahagaritse uru rugendo.",
   "@tripCancelledByDriver": {"description": "TODO(rw): please check"},
   "tripYouLeft": "Wavuye kuri uru rugendo.",

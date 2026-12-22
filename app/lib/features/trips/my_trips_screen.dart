@@ -364,8 +364,15 @@ class _TripCardState extends ConsumerState<_TripCard> {
                   key: Key('trip-stage-${_b.bookingId}'),
                   style: theme.textTheme.titleMedium,
                 )
-              else
+              else ...[
+                if (_b.waitingForDriver)
+                  Text(
+                    l10n.tripWaitingForDriver(_b.driverFirstName),
+                    key: Key('trip-late-${_b.bookingId}'),
+                    style: theme.textTheme.titleMedium,
+                  ),
                 Text(l10n.pinNote, style: muted),
+              ],
               Text(
                 _b.collectShares ? l10n.payDriverDirectly(_b.driverFirstName) : l10n.freeDuringBeta,
                 style: muted,
@@ -393,8 +400,8 @@ class _TripCardState extends ConsumerState<_TripCard> {
                     icon: ChatIcon(rideId: _b.rideId),
                     label: Text(l10n.groupChat),
                   ),
-                  // Once the trip has started, nobody can leave (the database refuses too).
-                  if (!_b.started)
+                  // Once the trip has left, nobody can leave (the database refuses too).
+                  if (!_b.started && !_b.waitingForDriver)
                   TextButton(
                     key: Key('leave-${_b.bookingId}'),
                     onPressed: _leaving ? null : _leave,

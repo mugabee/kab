@@ -798,6 +798,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rideLeft => 'You left the ride';
 
   @override
+  String tripWaitingForDriver(String name) {
+    return 'Waiting for $name to start the trip';
+  }
+
+  @override
   String get tripCancelledByDriver => 'The driver cancelled this ride.';
 
   @override
