@@ -113,8 +113,10 @@ def signed_headers(body, secret=HOOK_SECRET, timestamp=None):
             "webhook-signature": f"v1,{sig.decode()}", "Content-Type": "application/json"}
 
 
-def call(phone, otp="123456", headers=None):
-    body = json.dumps({"user": {"id": str(uuid.uuid4()), "phone": phone}, "sms": {"otp": otp}})
+def call(phone, otp="123456", headers=None, user=None, sms_phone=None):
+    """[user] replaces the user's phone fields; [sms_phone] is where Auth says to send."""
+    sms = {"otp": otp} | ({"phone": sms_phone} if sms_phone else {})
+    body = json.dumps({"user": {"id": str(uuid.uuid4()), **(user or {"phone": phone})}, "sms": sms})
     req = urllib.request.Request(FUNCTION_URL, data=body.encode(),
                                  headers=headers or signed_headers(body), method="POST")
     try:
@@ -202,7 +204,25 @@ def test_both():
     check("US number: refused (400)", status == 400)
     check("foreign numbers send no SMS", len(received) == 0)
 
-    # 7. A bad code from Auth is refused.
+    # 7. Adding or changing a phone: the code goes to the new number, never the old one.
+    received.clear()
+    status, _, _ = call(None, user={"phone": "", "new_phone": "250788000222"}, sms_phone="250788000222")
+    check("adding a first phone: sent to the new number",
+          status == 200 and [r["form"]["to"] for r in received] == ["+250788000222"])
+    received.clear()
+    status, _, _ = call(None, user={"phone": "250788123456", "new_phone": "250788000222"},
+                        sms_phone="250788000222")
+    check("changing the phone: sent to the new number",
+          status == 200 and [r["form"]["to"] for r in received] == ["+250788000222"])
+    received.clear()
+    status, _, _ = call(None, user={"phone": "", "new_phone": "250788000222"})
+    check("adding a phone, older Auth without sms.phone: still sent",
+          status == 200 and [r["form"]["to"] for r in received] == ["+250788000222"])
+    received.clear()
+    status, _, _ = call(None, user={"phone": "250788123456"}, sms_phone="254712345678")
+    check("changing to a foreign number: refused, nothing sent", status == 400 and not received)
+
+    # 8. A bad code from Auth is refused.
     status, _, _ = call("250788123456", otp="abc")
     check("code that isn't digits: refused (400)", status == 400)
 

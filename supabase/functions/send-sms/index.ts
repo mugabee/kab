@@ -36,7 +36,10 @@ const PER_PROVIDER_MS = 3000;
 // 100 Processed, 101 Sent, 102 Queued.
 const AT_OK = new Set([100, 101, 102]);
 
-type HookEvent = { user?: { phone?: string }; sms?: { otp?: string } };
+type HookEvent = {
+  user?: { phone?: string; new_phone?: string };
+  sms?: { otp?: string; phone?: string };
+};
 type AtRecipient = { statusCode?: number; status?: string; number?: string };
 
 /** One SMS provider: its name, whether its keys are saved, and how it sends. */
@@ -65,6 +68,14 @@ export function toE164(phone: string | undefined): string | null {
   if (digits.length < 11 || digits.length > 15) return null;
   if (!ALLOWED_PREFIXES.some((p) => digits.startsWith(p))) return null;
   return `+${digits}`;
+}
+
+/**
+ * The number this code must go to. Auth names it in `sms.phone`. That matters when someone
+ * adds or changes a phone: `user.phone` is then still empty, or the old number.
+ */
+export function targetPhone(event: HookEvent): string | undefined {
+  return event.sms?.phone || event.user?.phone || event.user?.new_phone;
 }
 
 /** The SMS text, in Kinyarwanda and English (we don't know the person's language yet). */
@@ -175,7 +186,7 @@ Deno.serve(async (req) => {
 
   const otp = event.sms?.otp ?? "";
   if (!/^[0-9]{4,10}$/.test(otp)) return fail(400, "bad_code");
-  const to = toE164(event.user?.phone);
+  const to = toE164(targetPhone(event));
   if (!to) return fail(400, "Only Rwandan phone numbers (+250) can receive KAB codes for now.");
 
   // 2. Try each provider in turn until one accepts the SMS.
