@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../driver/driver_repository.dart';
+import '../notifications/notification_repository.dart';
 
 /// A driver application waiting for an admin's decision.
 class PendingApplication {
@@ -112,6 +113,7 @@ final adminRepositoryProvider = Provider<AdminRepository>(
 );
 
 /// The waiting applications. Reloads each time an admin screen opens.
-final pendingApplicationsProvider = FutureProvider.autoDispose<List<PendingApplication>>(
-  (ref) => ref.watch(adminRepositoryProvider).listPending(),
-);
+final pendingApplicationsProvider = FutureProvider.autoDispose<List<PendingApplication>>((ref) {
+  reloadOnNotification(ref, {NotificationKind.newApplication}, ref.invalidateSelf);
+  return ref.watch(adminRepositoryProvider).listPending();
+});

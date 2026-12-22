@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../trips/places_repository.dart';
 import '../trips/trip_repository.dart' show RideSearch;
+import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
 import '../rides/money.dart';
@@ -150,6 +151,34 @@ class _NotificationCard extends ConsumerWidget {
         Icons.payments_outlined,
         l10n.notifRiderPaid(name, formatRwf(n.amountRwf ?? 0)),
       ),
+      NotificationKind.driverApproved => (
+        Icons.verified_outlined,
+        l10n.notifDriverApproved,
+      ),
+      NotificationKind.driverRejected => (
+        Icons.edit_note_outlined,
+        l10n.notifDriverRejected,
+      ),
+      NotificationKind.newApplication => (
+        Icons.badge_outlined,
+        l10n.notifNewApplication(name),
+      ),
+      NotificationKind.newReport => (
+        Icons.flag_outlined,
+        l10n.notifNewReport,
+      ),
+      NotificationKind.chatMessage => (
+        Icons.chat_bubble_outline,
+        l10n.notifChatMessage(name),
+      ),
+      NotificationKind.driverReminder || NotificationKind.riderReminder => (
+        Icons.schedule_outlined,
+        l10n.notifReminder(n.departureAt == null ? '' : formatKigaliTime(n.departureAt!)),
+      ),
+      NotificationKind.other => (
+        Icons.notifications_none_outlined,
+        l10n.notifOther,
+      ),
       NotificationKind.tripEnded => (
         Icons.flag_outlined,
         (n.amountRwf ?? 0) > 0
@@ -167,10 +196,12 @@ class _NotificationCard extends ConsumerWidget {
           style: n.isRead ? null : const TextStyle(fontWeight: FontWeight.w600),
         ),
         subtitle: Text(
-          '${n.pickupLabel} → ${n.dropoffLabel}\n${rideWhen(context, n.departureAt)}',
+          n.departureAt == null
+              ? formatKigali(n.createdAt) // not about a ride
+              : '${n.pickupLabel} → ${n.dropoffLabel}\n${rideWhen(context, n.departureAt!)}',
           style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
         ),
-        isThreeLine: true,
+        isThreeLine: n.departureAt != null,
         trailing: n.isRead
             ? null
             : Semantics(
@@ -188,6 +219,7 @@ class _NotificationCard extends ConsumerWidget {
           places: ref.read(placesRepositoryProvider),
           kind: n.kind,
           rideId: n.rideId,
+          title: n.pickupLabel == null ? null : '${n.pickupLabel} → ${n.dropoffLabel}',
         ),
       ),
     );
@@ -200,15 +232,24 @@ Future<void> openNotificationTarget({
   required GoRouter router,
   required PlacesRepository places,
   required NotificationKind kind,
-  required String rideId,
+  String? rideId,
+  String? title, // the ride's route, when known (the chat shows it)
 }) async {
   switch (kind) {
-    case NotificationKind.rideAlert:
+    case NotificationKind.rideAlert when rideId != null:
       await _openAlert(router, places, rideId);
+    case NotificationKind.chatMessage when rideId != null:
+      router.push('/chat/$rideId', extra: title);
+    case NotificationKind.newApplication:
+      router.push('/admin/drivers');
+    case NotificationKind.driverRejected:
+      router.push('/driver/apply'); // shows the reason, and the form to send again
+    case NotificationKind.driverApproved || NotificationKind.other:
+      router.go('/');
     case NotificationKind.commissionDue:
       router.go('/'); // the driver card on Home shows what he owes
-    case NotificationKind.sos:
-      router.push('/admin/reports'); // admins: the SOS alert is at the top
+    case NotificationKind.sos || NotificationKind.newReport:
+      router.push('/admin/reports'); // admins: SOS alerts are at the top
     default:
       router.push(isDriverNotification(kind) ? '/rides' : '/trips');
   }

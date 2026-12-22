@@ -601,14 +601,15 @@ class FakeNotificationRepository implements NotificationRepository {
   int markedRead = 0;
 
   /// A new notification arrives (as Realtime would announce it).
-  void arrive(NotificationKind kind, {String? actorName, int? amountRwf}) {
+  /// [aboutRide] false: not about a ride (an application, for example).
+  void arrive(NotificationKind kind, {String? actorName, int? amountRwf, bool aboutRide = true}) {
     list.insert(0, KabNotification(
       id: 'n${list.length + 1}',
       kind: kind,
-      rideId: 'r',
-      pickupLabel: 'Kicukiro',
-      dropoffLabel: 'Kacyiru',
-      departureAt: DateTime.utc(2026, 12, 15, 5),
+      rideId: aboutRide ? 'r' : null,
+      pickupLabel: aboutRide ? 'Kicukiro' : null,
+      dropoffLabel: aboutRide ? 'Kacyiru' : null,
+      departureAt: aboutRide ? DateTime.utc(2026, 12, 15, 5) : null,
       actorName: actorName,
       amountRwf: amountRwf,
       createdAt: DateTime.now().toUtc(),

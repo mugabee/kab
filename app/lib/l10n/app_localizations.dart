@@ -1586,6 +1586,48 @@ abstract class AppLocalizations {
   /// **'Your travel cost dropped to {amount}'**
   String notifShareDropped(String amount);
 
+  /// No description provided for @notifDriverApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'You are approved as a driver. You can now post rides.'**
+  String get notifDriverApproved;
+
+  /// No description provided for @notifDriverRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver application needs changes. See the reason in KAB.'**
+  String get notifDriverRejected;
+
+  /// No description provided for @notifNewApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} applied to be a driver'**
+  String notifNewApplication(String name);
+
+  /// No description provided for @notifNewReport.
+  ///
+  /// In en, this message translates to:
+  /// **'There is a new report to review'**
+  String get notifNewReport;
+
+  /// No description provided for @notifChatMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wrote in your ride\'s chat'**
+  String notifChatMessage(String name);
+
+  /// No description provided for @notifReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ride leaves at {time}'**
+  String notifReminder(String time);
+
+  /// No description provided for @notifOther.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a new notification on KAB'**
+  String get notifOther;
+
   /// No description provided for @notifRideCancelled.
   ///
   /// In en, this message translates to:

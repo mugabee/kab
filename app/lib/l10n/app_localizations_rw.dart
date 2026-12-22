@@ -943,6 +943,35 @@ class AppLocalizationsRw extends AppLocalizations {
   }
 
   @override
+  String get notifDriverApproved =>
+      'Wemejwe nk\'umushoferi. Ubu ushobora gutanga ingendo.';
+
+  @override
+  String get notifDriverRejected =>
+      'Ubusabe bwawe bwo kuba umushoferi bukeneye gukosorwa. Reba impamvu muri KAB.';
+
+  @override
+  String notifNewApplication(String name) {
+    return '$name arasaba kuba umushoferi';
+  }
+
+  @override
+  String get notifNewReport => 'Hari raporo nshya yo gusuzuma';
+
+  @override
+  String notifChatMessage(String name) {
+    return '$name yanditse mu kiganiro cy\'urugendo';
+  }
+
+  @override
+  String notifReminder(String time) {
+    return 'Urugendo rwawe ruhaguruka saa $time';
+  }
+
+  @override
+  String get notifOther => 'Ufite amakuru mashya kuri KAB';
+
+  @override
   String get notifRideCancelled => 'Umushoferi yahagaritse uru rugendo';
 
   @override

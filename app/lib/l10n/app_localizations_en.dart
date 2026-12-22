@@ -939,6 +939,35 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get notifDriverApproved =>
+      'You are approved as a driver. You can now post rides.';
+
+  @override
+  String get notifDriverRejected =>
+      'Your driver application needs changes. See the reason in KAB.';
+
+  @override
+  String notifNewApplication(String name) {
+    return '$name applied to be a driver';
+  }
+
+  @override
+  String get notifNewReport => 'There is a new report to review';
+
+  @override
+  String notifChatMessage(String name) {
+    return '$name wrote in your ride\'s chat';
+  }
+
+  @override
+  String notifReminder(String time) {
+    return 'Your ride leaves at $time';
+  }
+
+  @override
+  String get notifOther => 'You have a new notification on KAB';
+
+  @override
   String get notifRideCancelled => 'The driver cancelled this ride';
 
   @override

@@ -23,9 +23,10 @@ type Notification = {
   id: string;
   user_id: string;
   kind: string;
-  ride_id: string;
+  ride_id: string | null; // some alerts are not about a ride
   actor_name: string | null;
   amount_rwf: number | null;
+  rides?: { departure_at: string } | null;
 };
 type Device = { token: string; platform: string };
 type ServiceAccount = { project_id: string; client_email: string; private_key: string };
@@ -44,6 +45,15 @@ function env(name: string): string {
 /** "3,100 RWF", like the app (money.dart). */
 export function formatRwf(amount: number): string {
   return `${Math.trunc(amount).toLocaleString("en-US")} RWF`;
+}
+
+/** "07:30", the ride's departure time in Kigali. */
+export function kigaliTime(iso: string): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Kigali",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(iso));
 }
 
 /** The sentence for a notification, the same as the bell's (app_en.arb / app_rw.arb). */
@@ -67,7 +77,7 @@ export function sentence(n: Notification, lang: Lang): string {
         ? "Urugendo rwawe rwatangiye. Erekana PIN yawe ugeze mu modoka."
         : "Your trip has started. Show your PIN when you get in.";
     case "trip_ended":
-      if (n.amount_rwf != null) {
+      if ((n.amount_rwf ?? 0) > 0) {
         return rw
           ? `Wageze. Igiciro cy'urugendo rwawe ni ${amount}.`
           : `You have arrived. Your travel cost is ${amount}.`;
@@ -97,6 +107,26 @@ export function sentence(n: Notification, lang: Lang): string {
       return rw
         ? `${name} yashyizeho urugendo ku nzira yawe (${amount} buri wese)`
         : `${name} posted a ride on your route (${amount} each)`;
+    case "driver_approved":
+      return rw
+        ? "Wemejwe nk'umushoferi. Ubu ushobora gutanga ingendo."
+        : "You are approved as a driver. You can now post rides.";
+    case "driver_rejected":
+      return rw
+        ? "Ubusabe bwawe bwo kuba umushoferi bukeneye gukosorwa. Reba impamvu muri KAB."
+        : "Your driver application needs changes. See the reason in KAB.";
+    case "new_application":
+      return rw ? `${name} arasaba kuba umushoferi` : `${name} applied to be a driver`;
+    case "new_report":
+      return rw ? "Hari raporo nshya yo gusuzuma" : "There is a new report to review";
+    case "chat_message":
+      return rw ? `${name} yanditse mu kiganiro cy'urugendo` : `${name} wrote in your ride's chat`;
+    case "driver_reminder":
+    case "rider_reminder": {
+      const at = n.rides ? kigaliTime(n.rides.departure_at) : null;
+      if (at == null) return rw ? "Urugendo rwawe ruri hafi" : "Your ride leaves soon";
+      return rw ? `Urugendo rwawe ruhaguruka saa ${at}` : `Your ride leaves at ${at}`;
+    }
     default:
       return rw ? "Ufite amakuru mashya kuri KAB" : "You have a new notification on KAB";
   }
@@ -197,7 +227,7 @@ Deno.serve(async (req) => {
   try {
     // 1. The notification, the person's language and phones.
     const [n] = await dbRows<Notification>(
-      `notifications?id=eq.${notificationId}&select=id,user_id,kind,ride_id,actor_name,amount_rwf`,
+      `notifications?id=eq.${notificationId}&select=id,user_id,kind,ride_id,actor_name,amount_rwf,rides(departure_at)`,
     );
     if (!n) return json({ sent: 0, reason: "no_notification" });
     const [person] = await dbRows<{ language: string; deleted_at: string | null }>(
@@ -227,7 +257,7 @@ Deno.serve(async (req) => {
             token: d.token,
             notification: { title: "KAB", body },
             // The app uses these to open the right screen when the notification is tapped.
-            data: { notification_id: n.id, kind: n.kind, ride_id: n.ride_id },
+            data: { notification_id: n.id, kind: n.kind, ride_id: n.ride_id ?? "" },
             android: { priority: "HIGH", notification: { sound: "default" } },
             apns: { payload: { aps: { sound: "default" } } },
           },

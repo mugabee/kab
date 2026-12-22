@@ -7,6 +7,7 @@ import '../rides/money.dart';
 import 'commission_repository.dart';
 import 'driver_repository.dart';
 import 'my_driver.dart';
+import '../notifications/notification_repository.dart';
 
 /// The "Drive with KAB" card on Home. Shows the driver application's status.
 class DriverCard extends ConsumerWidget {
@@ -16,6 +17,12 @@ class DriverCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    // An admin answered the application while KAB is open: show the new status.
+    ref.listen(notificationsProvider, (previous, next) {
+      if (hasNew(previous, next, {NotificationKind.driverApproved, NotificationKind.driverRejected})) {
+        ref.invalidate(myDriverProvider);
+      }
+    });
     final application = ref.watch(myDriverProvider);
 
     // Nothing while loading or if loading failed (Home still works).

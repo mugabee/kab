@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../notifications/notification_repository.dart';
+
 /// Why someone is reported. The names match the database's report_reason.
 enum ReportReason {
   unsafeDriving,
@@ -114,6 +116,7 @@ final safetyRepositoryProvider = Provider<SafetyRepository>(
   (ref) => SafetyRepository(Supabase.instance.client),
 );
 
-final openReportsProvider = FutureProvider.autoDispose<List<OpenReport>>(
-  (ref) => ref.watch(safetyRepositoryProvider).openReports(),
-);
+final openReportsProvider = FutureProvider.autoDispose<List<OpenReport>>((ref) {
+  reloadOnNotification(ref, {NotificationKind.newReport}, ref.invalidateSelf);
+  return ref.watch(safetyRepositoryProvider).openReports();
+});

@@ -198,7 +198,38 @@ def main():
         check("Dee deleted her account: nothing sent", status == 200 and body.get("sent") == 0)
         check("... no message reached Firebase", received["fcm"] == [])
 
-        # 5. A phone Firebase no longer knows (KAB uninstalled) is forgotten.
+        # 5. The other alerts: the right sentence, with and without a ride.
+        def said(kind, person, ride=None, name=None, amount=None):
+            q = lambda v: "null" if v is None else f"'{v}'"
+            n_id = sql(f"""insert into public.notifications (user_id, kind, ride_id, actor_name, amount_rwf)
+                           values ('{person}', '{kind}', {q(ride)}, {q(name)}, {amount if amount is not None else 'null'})
+                           returning id""")
+            received["fcm"].clear()
+            call({"notification_id": n_id})
+            return received["fcm"][0]["message"] if received["fcm"] else {"notification": {}, "data": {}}
+
+        for kind, args, en, rw in [
+            ("driver_approved", {}, "You are approved as a driver. You can now post rides.",
+             "Wemejwe nk'umushoferi. Ubu ushobora gutanga ingendo."),
+            ("driver_rejected", {}, "Your driver application needs changes. See the reason in KAB.",
+             "Ubusabe bwawe bwo kuba umushoferi bukeneye gukosorwa. Reba impamvu muri KAB."),
+            ("new_application", {"name": "Tom"}, "Tom applied to be a driver", "Tom arasaba kuba umushoferi"),
+            ("new_report", {}, "There is a new report to review", "Hari raporo nshya yo gusuzuma"),
+            ("chat_message", {"ride": RIDE, "name": "Tom"}, "Tom wrote in your ride's chat",
+             "Tom yanditse mu kiganiro cy'urugendo"),
+            ("trip_ended", {"ride": RIDE, "amount": 0}, "You have arrived. Nothing to pay during the beta.",
+             "Wageze. Nta kwishyura mu gihe cy'igerageza."),
+        ]:
+            check(f"{kind}: English", said(kind, ANN, **args)["notification"].get("body") == en)
+            check(f"{kind}: Kinyarwanda", said(kind, BOB, **args)["notification"].get("body") == rw)
+        check("no ride: the phone still gets text data", said("driver_approved", BOB)["data"].get("ride_id") == "")
+        at = sql(f"select to_char(departure_at at time zone 'Africa/Kigali', 'HH24:MI') from public.rides where id = '{RIDE}'")
+        check("reminder: the departure time in Kigali",
+              said("rider_reminder", ANN, ride=RIDE)["notification"].get("body") == f"Your ride leaves at {at}")
+        check("reminder: Kinyarwanda",
+              said("driver_reminder", BOB, ride=RIDE)["notification"].get("body") == f"Urugendo rwawe ruhaguruka saa {at}")
+
+        # 6. A phone Firebase no longer knows (KAB uninstalled) is forgotten.
         sql(f"""insert into public.device_tokens (token, user_id, platform)
                   values ('dead-phone-token-android-01', '{ANN}', 'android');
                 insert into public.notifications (id, user_id, kind, ride_id)

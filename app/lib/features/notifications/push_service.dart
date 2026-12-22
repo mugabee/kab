@@ -144,12 +144,12 @@ class FirebasePushService implements PushService {
     void open(RemoteMessage m) {
       final kind = m.data['kind'];
       final rideId = m.data['ride_id'];
-      if (kind is! String || rideId is! String) return;
+      if (kind is! String) return;
       openNotificationTarget(
         router: router,
         places: places,
         kind: notificationKindFrom(kind),
-        rideId: rideId,
+        rideId: rideId is String && rideId.isNotEmpty ? rideId : null,
       );
     }
 

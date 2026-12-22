@@ -18,6 +18,16 @@ enum NotificationKind {
   requestDeclined,
   riderPaid,
   rideAlert,
+  driverApproved,
+  driverRejected,
+  newApplication,
+  newReport,
+  chatMessage,
+  driverReminder,
+  riderReminder,
+
+  /// A kind this version of the app doesn't know yet (the server can be newer).
+  other,
 }
 
 /// The app's kind for the database's notification_kind name (also used by phone notifications).
@@ -34,19 +44,27 @@ NotificationKind notificationKindFrom(String k) => switch (k) {
   'request_declined' => NotificationKind.requestDeclined,
   'rider_paid' => NotificationKind.riderPaid,
   'ride_alert' => NotificationKind.rideAlert,
-  _ => NotificationKind.rideCancelled,
+  'ride_cancelled' => NotificationKind.rideCancelled,
+  'driver_approved' => NotificationKind.driverApproved,
+  'driver_rejected' => NotificationKind.driverRejected,
+  'new_application' => NotificationKind.newApplication,
+  'new_report' => NotificationKind.newReport,
+  'chat_message' => NotificationKind.chatMessage,
+  'driver_reminder' => NotificationKind.driverReminder,
+  'rider_reminder' => NotificationKind.riderReminder,
+  _ => NotificationKind.other,
 };
 
-/// One notification, with the ride it is about. The app writes the sentence in the
+/// One notification, with the ride it is about (if any). The app writes the sentence in the
 /// user's language from these fields.
 class KabNotification {
   const KabNotification({
     required this.id,
     required this.kind,
-    required this.rideId,
-    required this.pickupLabel,
-    required this.dropoffLabel,
-    required this.departureAt,
+    this.rideId,
+    this.pickupLabel,
+    this.dropoffLabel,
+    this.departureAt,
     this.actorName,
     this.amountRwf,
     required this.createdAt,
@@ -56,10 +74,10 @@ class KabNotification {
   factory KabNotification.fromJson(Map<String, dynamic> r) => KabNotification(
     id: r['notification_id'] as String,
     kind: notificationKindFrom(r['kind'] as String),
-    rideId: r['ride_id'] as String,
-    pickupLabel: r['pickup_label'] as String,
-    dropoffLabel: r['dropoff_label'] as String,
-    departureAt: DateTime.parse(r['departure_at'] as String).toUtc(),
+    rideId: r['ride_id'] as String?,
+    pickupLabel: r['pickup_label'] as String?,
+    dropoffLabel: r['dropoff_label'] as String?,
+    departureAt: r['departure_at'] == null ? null : DateTime.parse(r['departure_at'] as String).toUtc(),
     actorName: r['actor_name'] as String?,
     amountRwf: r['amount_rwf'] as int?,
     createdAt: DateTime.parse(r['created_at'] as String).toUtc(),
@@ -68,10 +86,10 @@ class KabNotification {
 
   final String id;
   final NotificationKind kind;
-  final String rideId;
-  final String pickupLabel;
-  final String dropoffLabel;
-  final DateTime departureAt; // UTC
+  final String? rideId; // null when it isn't about a ride (an application, for example)
+  final String? pickupLabel;
+  final String? dropoffLabel;
+  final DateTime? departureAt; // UTC
   final String? actorName;
   final int? amountRwf;
   final DateTime createdAt; // UTC
@@ -86,6 +104,7 @@ bool isDriverNotification(NotificationKind kind) =>
     kind == NotificationKind.riderJoined ||
     kind == NotificationKind.riderLeft ||
     kind == NotificationKind.rideRequested ||
+    kind == NotificationKind.driverReminder ||
     kind == NotificationKind.riderPaid;
 
 /// The signed-in user's notifications. The database makes them (when someone joins,
@@ -145,3 +164,20 @@ final notificationsProvider = StreamProvider.autoDispose<List<KabNotification>>(
     }
   },
 );
+
+/// Calls [reload] when a new notification of one of these [kinds] arrives.
+void reloadOnNotification(Ref ref, Set<NotificationKind> kinds, void Function() reload) =>
+    ref.listen(notificationsProvider, (previous, next) {
+      if (hasNew(previous, next, kinds)) reload();
+    });
+
+/// Whether [next] has a notification of one of these [kinds] that [previous] didn't have.
+bool hasNew(
+  AsyncValue<List<KabNotification>>? previous,
+  AsyncValue<List<KabNotification>> next,
+  Set<NotificationKind> kinds,
+) {
+  if (previous is! AsyncData<List<KabNotification>> || next is! AsyncData<List<KabNotification>>) return false;
+  final seen = {for (final n in previous.value) n.id};
+  return next.value.any((n) => kinds.contains(n.kind) && !seen.contains(n.id));
+}
