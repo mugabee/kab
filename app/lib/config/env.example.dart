@@ -5,7 +5,7 @@
 //   API_URL          -> supabaseUrl
 //   PUBLISHABLE_KEY  -> supabasePublishableKey
 //
-// For the online project (builds with --dart-define=KAB_ONLINE=true), fill in
+// For the online project (release builds, and --dart-define=KAB_ONLINE=true), fill in
 // onlineSupabaseUrl and onlinePublishableKey from the Supabase dashboard
 // (Project Settings > API Keys > Publishable key).
 //

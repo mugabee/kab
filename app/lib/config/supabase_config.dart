@@ -1,12 +1,13 @@
 import 'dart:io' show Platform;
 
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb, kReleaseMode;
 
 import 'env.dart';
 
-/// True for builds made with `--dart-define=KAB_ONLINE=true`: they use the online
-/// KAB project. Other builds use the local database on this Mac (development).
-const kabOnline = bool.fromEnvironment('KAB_ONLINE');
+/// Whether the app uses the online KAB project. Release builds (the stores) always do unless
+/// told otherwise, so a forgotten setting can't ship an app that looks for this Mac.
+/// Debug builds use the local database; `--dart-define=KAB_ONLINE=true` switches them.
+const kabOnline = bool.fromEnvironment('KAB_ONLINE', defaultValue: kReleaseMode);
 
 /// The Supabase address the app should use on this device.
 ///

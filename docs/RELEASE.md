@@ -31,6 +31,8 @@ Never put the key or its passwords in Git, a chat or an email.
    ```
 
    The result is `app/build/app/outputs/bundle/release/app-release.aab`.
+   Release builds use the **online** KAB project by themselves (`lib/config/supabase_config.dart`),
+   so `lib/config/env.dart` must have the online values.
 
 In Play Console, choose **Play App Signing** (Google keeps the final signing key; this
 upload key can then be replaced if it is ever lost).
@@ -43,8 +45,20 @@ but Google Play refuses them.
 Signing on iPhone is done by Xcode with the Apple Developer account (99 USD a year),
 needed for TestFlight and the App Store.
 
+1. Sign in to the Apple ID in Xcode: Settings > Accounts (team Kstorez Limited).
+2. Build:
+
+   ```bash
+   cd app && flutter build ipa --release
+   ```
+
+3. Upload `app/build/ios/ipa/*.ipa` with Apple's **Transporter** app.
+
 ## Before each release
 
 - Raise `version:` in `app/pubspec.yaml` (for example `1.0.1+2`: the number after `+`
   must go up every time).
 - `flutter analyze`, `flutter test` and `supabase test db` all pass.
+- The online database has every migration (`supabase db push --remote --dry-run` says it is up to date).
+- Install the release build on a real phone, sign in, and open a ride.
+- The answers for the stores' forms are in `docs/STORE_FORMS.md`.
