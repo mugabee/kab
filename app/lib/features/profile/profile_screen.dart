@@ -13,6 +13,7 @@ import 'phone_field.dart';
 import 'pick_photo.dart';
 import 'profile_repository.dart';
 import 'preferences.dart';
+import '../safety/blocked_people_section.dart';
 
 /// Change your first name or photo, and sign out.
 class ProfileScreen extends ConsumerStatefulWidget {
@@ -238,6 +239,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         ),
         const SizedBox(height: 32),
         const ContactPhoneSection(),
+        const BlockedPeopleSection(),
         const SizedBox(height: 32),
         const SignInMethods(),
         const SizedBox(height: 32),

@@ -828,6 +828,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatDriverTag => 'Driver';
 
   @override
+  String get block => 'Block';
+
+  @override
+  String get unblock => 'Unblock';
+
+  @override
+  String blockPerson(String name) {
+    return 'Block $name';
+  }
+
+  @override
+  String reportOrBlock(String name) {
+    return 'Report or block $name';
+  }
+
+  @override
+  String blockQuestion(String name) {
+    return 'Block $name?';
+  }
+
+  @override
+  String blockBody(String name) {
+    return 'You won\'t see each other\'s rides or join the same ones, and you won\'t see $name\'s chat messages. $name is not told. You can unblock in Profile.';
+  }
+
+  @override
+  String personBlocked(String name) {
+    return '$name is blocked';
+  }
+
+  @override
+  String blockSharedTitle(String name) {
+    return 'You share a ride with $name';
+  }
+
+  @override
+  String get blockSharedRider =>
+      'This ride still goes ahead. Do you want to leave it?';
+
+  @override
+  String get blockSharedDriver =>
+      'This ride still goes ahead. You can cancel it in Your rides.';
+
+  @override
+  String get blockedPeople => 'People you blocked';
+
+  @override
+  String get chatBadWord =>
+      'Message not sent: it has a word that isn\'t allowed. Please change it.';
+
+  @override
   String get chatNotSent =>
       'Message not sent. Check your connection and try again.';
 

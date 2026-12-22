@@ -1,10 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
 import '../profile/avatar.dart';
 import '../profile/my_profile.dart';
+import '../safety/block_dialog.dart';
 import '../safety/report_sheet.dart';
 import 'chat_repository.dart';
 
@@ -23,6 +25,7 @@ class ChatScreen extends ConsumerStatefulWidget {
 class _ChatScreenState extends ConsumerState<ChatScreen> {
   final _text = TextEditingController();
   bool _sending = false;
+  String? _error;
 
   @override
   void initState() {
@@ -52,14 +55,19 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final body = _text.text.trim();
     if (body.isEmpty || _sending) return;
     final l10n = context.l10n;
-    setState(() => _sending = true);
+    setState(() {
+      _sending = true;
+      _error = null;
+    });
     try {
       await ref.read(chatRepositoryProvider).send(widget.rideId, body);
       _text.clear();
-    } catch (_) {
+    } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(l10n.chatNotSent)));
+        // KB005: a word that is not allowed. The text stays, to be changed. The reason shows
+        // under the box, not in a pop-up message, which would cover the box.
+        final badWord = e is PostgrestException && e.code == 'KB005';
+        setState(() => _error = badWord ? l10n.chatBadWord : l10n.chatNotSent);
       }
     } finally {
       if (mounted) setState(() => _sending = false);
@@ -159,8 +167,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       maxLines: 4,
                       maxLength: 500,
                       textCapitalization: TextCapitalization.sentences,
+                      onChanged: (_) {
+                        if (_error != null) setState(() => _error = null);
+                      },
                       decoration: InputDecoration(
                         hintText: l10n.chatHint,
+                        errorText: _error,
+                        errorMaxLines: 3,
                         counterText: '',
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
@@ -265,7 +278,7 @@ class _Bubble extends StatelessWidget {
   }
 }
 
-/// The people in the ride, with "Report" next to everyone but you.
+/// The people in the ride, with a menu (report, block) next to everyone but you.
 class _PeopleSheet extends ConsumerWidget {
   const _PeopleSheet({required this.rideId});
 
@@ -299,9 +312,16 @@ class _PeopleSheet extends ConsumerWidget {
                 subtitle: p.isDriver ? Text(l10n.chatDriverTag) : null,
                 trailing: p.userId == me
                     ? null
-                    : TextButton(
-                        key: Key('report-${p.userId}'),
-                        onPressed: () {
+                    : PopupMenuButton<bool>(
+                        key: Key('member-menu-${p.userId}'),
+                        tooltip: l10n.reportOrBlock(p.firstName),
+                        icon: const Icon(Icons.more_vert_outlined),
+                        // true: report, false: block.
+                        onSelected: (report) {
+                          if (!report) {
+                            confirmBlock(context, ref, userId: p.userId, firstName: p.firstName);
+                            return;
+                          }
                           Navigator.of(context).pop();
                           showReportSheet(
                             context,
@@ -310,7 +330,18 @@ class _PeopleSheet extends ConsumerWidget {
                             rideId: rideId,
                           );
                         },
-                        child: Text(l10n.reportPerson(p.firstName)),
+                        itemBuilder: (_) => [
+                          PopupMenuItem(
+                            key: Key('report-${p.userId}'),
+                            value: true,
+                            child: Text(l10n.reportPerson(p.firstName)),
+                          ),
+                          PopupMenuItem(
+                            key: Key('block-${p.userId}'),
+                            value: false,
+                            child: Text(l10n.blockPerson(p.firstName)),
+                          ),
+                        ],
                       ),
               ),
           ],

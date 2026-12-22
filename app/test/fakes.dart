@@ -645,6 +645,7 @@ class FakeChatRepository implements ChatRepository {
   final List<RideMember> membersList;
   final _changes = StreamController<void>.broadcast();
   bool failSend = false;
+  bool badWord = false;
 
   void incoming(String senderId, String firstName, String body, {bool isDriver = false}) {
     messagesList.add(ChatMessage(
@@ -665,6 +666,7 @@ class FakeChatRepository implements ChatRepository {
   @override
   Future<void> send(String rideId, String body) async {
     if (failSend) throw Exception('offline');
+    if (badWord) throw const PostgrestException(message: 'not allowed', code: 'KB005');
     messagesList.add(ChatMessage(
       id: 'm${messagesList.length + 1}',
       senderId: 'user-1',
@@ -729,6 +731,22 @@ class FakeSafetyRepository implements SafetyRepository {
     people.removeWhere((p) => p.id == userId);
     if (suspended) people.add(SuspendedPerson(id: userId, firstName: 'Jean'));
   }
+
+  /// People blocked, and the coming rides [block] says are shared.
+  final blocked = <BlockedPerson>[];
+  List<SharedRide> sharedRides = [];
+
+  @override
+  Future<List<SharedRide>> block(String userId) async {
+    blocked.add(BlockedPerson(id: userId, firstName: 'Jean'));
+    return sharedRides;
+  }
+
+  @override
+  Future<void> unblock(String userId) async => blocked.removeWhere((p) => p.id == userId);
+
+  @override
+  Future<List<BlockedPerson>> blockedPeople() async => List.of(blocked);
 
   /// Everyone suspended now, and whose suspension was lifted.
   final people = <SuspendedPerson>[];

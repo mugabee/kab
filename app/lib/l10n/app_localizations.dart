@@ -1424,6 +1424,78 @@ abstract class AppLocalizations {
   /// **'Driver'**
   String get chatDriverTag;
 
+  /// No description provided for @block.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get block;
+
+  /// No description provided for @unblock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get unblock;
+
+  /// No description provided for @blockPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {name}'**
+  String blockPerson(String name);
+
+  /// No description provided for @reportOrBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Report or block {name}'**
+  String reportOrBlock(String name);
+
+  /// No description provided for @blockQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {name}?'**
+  String blockQuestion(String name);
+
+  /// No description provided for @blockBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t see each other\'s rides or join the same ones, and you won\'t see {name}\'s chat messages. {name} is not told. You can unblock in Profile.'**
+  String blockBody(String name);
+
+  /// No description provided for @personBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is blocked'**
+  String personBlocked(String name);
+
+  /// No description provided for @blockSharedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You share a ride with {name}'**
+  String blockSharedTitle(String name);
+
+  /// No description provided for @blockSharedRider.
+  ///
+  /// In en, this message translates to:
+  /// **'This ride still goes ahead. Do you want to leave it?'**
+  String get blockSharedRider;
+
+  /// No description provided for @blockSharedDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'This ride still goes ahead. You can cancel it in Your rides.'**
+  String get blockSharedDriver;
+
+  /// No description provided for @blockedPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People you blocked'**
+  String get blockedPeople;
+
+  /// No description provided for @chatBadWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Message not sent: it has a word that isn\'t allowed. Please change it.'**
+  String get chatBadWord;
+
   /// No description provided for @chatNotSent.
   ///
   /// In en, this message translates to:

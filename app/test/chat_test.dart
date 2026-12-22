@@ -85,7 +85,9 @@ void main() {
     await tester.tap(find.byKey(const Key('chat-people')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('member-driver-1')), findsOneWidget);
-    expect(find.byKey(const Key('report-user-1')), findsNothing, reason: 'you cannot report yourself');
+    expect(find.byKey(const Key('member-menu-user-1')), findsNothing, reason: 'you cannot report yourself');
+    await tester.tap(find.byKey(const Key('member-menu-driver-1')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('report-driver-1')));
     await tester.pumpAndSettle();
     expect(find.text('Report Jean'), findsOneWidget);

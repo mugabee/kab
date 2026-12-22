@@ -831,6 +831,56 @@ class AppLocalizationsRw extends AppLocalizations {
   String get chatDriverTag => 'Umushoferi';
 
   @override
+  String get block => 'Hagarika';
+
+  @override
+  String get unblock => 'Kuraho guhagarika';
+
+  @override
+  String blockPerson(String name) {
+    return 'Hagarika $name';
+  }
+
+  @override
+  String reportOrBlock(String name) {
+    return 'Tanga raporo cyangwa uhagarike $name';
+  }
+
+  @override
+  String blockQuestion(String name) {
+    return 'Guhagarika $name?';
+  }
+
+  @override
+  String blockBody(String name) {
+    return 'Ntimuzongera kubona ingendo z\'undi cyangwa kujya mu rugendo rumwe, kandi ntuzabona ubutumwa bwa $name. $name ntabimenyeshwa. Ushobora kubikuraho muri Umwirondoro.';
+  }
+
+  @override
+  String personBlocked(String name) {
+    return '$name yahagaritswe';
+  }
+
+  @override
+  String blockSharedTitle(String name) {
+    return 'Musangiye urugendo na $name';
+  }
+
+  @override
+  String get blockSharedRider => 'Uru rugendo ruracyahari. Urashaka kuruvamo?';
+
+  @override
+  String get blockSharedDriver =>
+      'Uru rugendo ruracyahari. Ushobora kuruhagarika mu ngendo zawe.';
+
+  @override
+  String get blockedPeople => 'Abo wahagaritse';
+
+  @override
+  String get chatBadWord =>
+      'Ubutumwa ntibwoherejwe: burimo ijambo ritemewe. Hindura ubutumwa.';
+
+  @override
   String get chatNotSent =>
       'Ubutumwa ntibwoherejwe. Reba murandasi wongere ugerageze.';
 

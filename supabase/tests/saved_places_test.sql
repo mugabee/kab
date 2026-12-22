@@ -38,6 +38,11 @@ select throws_ok($$ insert into public.saved_places (user_id, kind, label, place
 -- Recent searches
 select public.record_search('Kimironko', -1.95, 30.12, 'Town', -1.944, 30.06);
 select public.record_search('Remera', -1.958, 30.11, 'Kacyiru', -1.94, 30.09);
+-- Within one transaction every search gets the same time: make the first two older.
+reset role;
+update public.recent_searches set searched_at = searched_at
+  - case trim(pickup_name) when 'Kimironko' then interval '2 minutes' else interval '1 minute' end;
+set local role authenticated;
 select public.record_search('Kimironko ', -1.9501, 30.1201, 'Town', -1.944, 30.06); -- same route again
 select is((select count(*)::int from public.my_recent_searches()), 2, 'the same route is kept once');
 select is((select pickup_name from public.my_recent_searches() limit 1), 'Kimironko', '...and moves to the top');

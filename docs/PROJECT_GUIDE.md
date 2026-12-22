@@ -49,7 +49,7 @@ Phase 2 – Join and live price
 - Search by pickup, destination and time: rides whose route passes within ~1 km of the rider's pickup and drop-off, in the right direction, within ±30 min; map and list
 - Join a ride; seats left update; each rider gets a 4-digit boarding PIN
 - Live travel cost: drops when someone joins; a rider never pays more than the share they were quoted when joining
-- Group chat per ride (first names only); report a user
+- Group chat per ride (first names only), with a word filter; report or block a user
 - Push notifications: joined, price changed, cancelled
 
 Phase 3 – The trip

@@ -5,7 +5,10 @@ import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
 import '../ratings/rating_widgets.dart';
+import '../safety/block_dialog.dart';
+import '../safety/safety_repository.dart';
 import 'avatar.dart';
+import 'my_profile.dart';
 import 'person_repository.dart';
 import 'preferences.dart';
 
@@ -23,6 +26,7 @@ class PersonScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     final muted = theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final person = ref.watch(personProfileProvider(personId));
+    final blocked = (ref.watch(blockedPeopleProvider).value ?? const []).any((b) => b.id == personId);
 
     return person.when(
       loading: () => KabScreen(title: '', children: const [Center(child: CircularProgressIndicator())]),
@@ -65,6 +69,31 @@ class PersonScreen extends ConsumerWidget {
               Text(l10n.ridePreferencesTitle, style: theme.textTheme.titleMedium),
               const SizedBox(height: 8),
               PreferenceChips(preferences: p.preferences),
+            ],
+            if (p.id != ref.watch(myProfileProvider).value?.id) ...[
+              const SizedBox(height: 32),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  key: const Key('person-block'),
+                  // Already blocked: unblock.
+                  onPressed: () async {
+                    if (blocked) {
+                      final messenger = ScaffoldMessenger.of(context);
+                      try {
+                        await ref.read(safetyRepositoryProvider).unblock(p.id);
+                        ref.invalidate(blockedPeopleProvider);
+                      } catch (_) {
+                        messenger.showSnackBar(SnackBar(content: Text(l10n.errorCouldNotSave)));
+                      }
+                    } else {
+                      await confirmBlock(context, ref, userId: p.id, firstName: p.firstName);
+                    }
+                  },
+                  icon: const Icon(Icons.block_outlined),
+                  label: Text(blocked ? l10n.unblock : l10n.blockPerson(p.firstName)),
+                ),
+              ),
             ],
           ],
         );

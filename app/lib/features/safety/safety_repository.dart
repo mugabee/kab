@@ -75,6 +75,30 @@ class OpenReport {
   final String? reportedPhone;
 }
 
+/// Someone you blocked.
+class BlockedPerson {
+  const BlockedPerson({required this.id, required this.firstName});
+
+  final String id;
+  final String firstName;
+}
+
+/// A coming ride that you and the person you just blocked are both on.
+class SharedRide {
+  const SharedRide({
+    this.bookingId,
+    required this.pickupLabel,
+    required this.dropoffLabel,
+    required this.departureAt,
+  });
+
+  /// Your booking, to leave the ride; null when you are its driver.
+  final String? bookingId;
+  final String pickupLabel;
+  final String dropoffLabel;
+  final DateTime departureAt; // UTC
+}
+
 /// Someone who can't use KAB until an admin lifts the suspension.
 class SuspendedPerson {
   const SuspendedPerson({required this.id, required this.firstName});
@@ -114,6 +138,30 @@ class SafetyRepository {
   Future<void> resolve(String reportId, {String? note}) =>
       _client.rpc('resolve_report', params: {'report': reportId, 'note': note});
 
+  /// Blocks someone (they are not told). Returns the coming rides you share with them.
+  Future<List<SharedRide>> block(String userId) async {
+    final rows = await _client.rpc('block_person', params: {'person': userId}) as List;
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        SharedRide(
+          bookingId: r['booking_id'] as String?,
+          pickupLabel: r['pickup_label'] as String,
+          dropoffLabel: r['dropoff_label'] as String,
+          departureAt: DateTime.parse(r['departure_at'] as String).toUtc(),
+        ),
+    ];
+  }
+
+  Future<void> unblock(String userId) => _client.rpc('unblock_person', params: {'person': userId});
+
+  Future<List<BlockedPerson>> blockedPeople() async {
+    final rows = await _client.rpc('my_blocked_people') as List;
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        BlockedPerson(id: r['user_id'] as String, firstName: r['first_name'] as String? ?? ''),
+    ];
+  }
+
   /// Everyone suspended now, for admins (deleted accounts are not listed).
   Future<List<SuspendedPerson>> suspendedPeople() async {
     final rows = await _client.rpc('suspended_people') as List;
@@ -140,4 +188,8 @@ final openReportsProvider = FutureProvider.autoDispose<List<OpenReport>>((ref) {
 
 final suspendedPeopleProvider = FutureProvider.autoDispose<List<SuspendedPerson>>(
   (ref) => ref.watch(safetyRepositoryProvider).suspendedPeople(),
+);
+
+final blockedPeopleProvider = FutureProvider.autoDispose<List<BlockedPerson>>(
+  (ref) => ref.watch(safetyRepositoryProvider).blockedPeople(),
 );
