@@ -40,3 +40,6 @@ supabase/functions/firebase-service-account.json
 
 # Apple push keys (never commit)
 *.p8
+
+# Built website
+website/_site/

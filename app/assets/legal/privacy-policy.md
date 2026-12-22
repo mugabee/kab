@@ -1,12 +1,12 @@
 # KAB privacy policy
 
-Last updated: 17 December 2026. Draft, to be reviewed before KAB opens to the public.
+Last updated: 22 December 2026. Draft, to be reviewed before KAB opens to the public.
 
 KAB is a cost-sharing carpooling app in Rwanda. Car owners offer the empty seats on trips they already make, and the people in the car share the cost. This policy explains what KAB collects, why, who sees it, how long it is kept, and your rights.
 
 ## Who we are
 
-KAB is run by Mugabe Richard, Kigali, Rwanda. For any question about your data, write to [KAB contact email].
+KAB is run by Mugabe Richard, Kigali, Rwanda. For any question about your data, write to support@kabshare.com.
 
 ## What we collect
 
@@ -17,7 +17,7 @@ KAB is run by Mugabe Richard, Kigali, Rwanda. For any question about your data, 
 - **Your location:** when you tap "Use my location", the phone's position is used to show the map; it is not stored. During a trip, the driver's phone shares the car's position so the riders can see it, only while KAB is open. Only the latest position is kept, and it is deleted when the trip ends.
 - **Drivers:** national ID and driving licence photos, licence number, car details and papers, and the payment accounts (MoMo numbers, bank accounts) riders can pay you with.
 - **Messages and safety:** group chat messages for each ride, ratings (stars and an optional private comment), reports you make about someone, and SOS alerts with your position at that moment.
-- **Convenience:** saved places (Home, Work), your last searches, ride alerts, and which notifications and chat messages you have read.
+- **Convenience:** saved places (Home, Work), your last searches, ride alerts, which notifications and chat messages you have read, and the people you blocked (they are not told).
 
 KAB does not show ads, does not sell your data, and does not collect your contacts, photos (other than the one you choose) or location in the background.
 
@@ -42,7 +42,7 @@ KAB does not show ads, does not sell your data, and does not collect your contac
 ## How long we keep it
 
 - Your data is kept while you have an account.
-- **Delete my account** (in Profile) erases your name, photo, About, preferences, gender, phone number, email, payment accounts, driver documents, saved places, alerts, chat messages and rating comments, and cancels your upcoming rides. Nobody can sign in to the account afterwards.
+- **Delete my account** (in Profile, or by writing to support@kabshare.com) erases your name, photo, About, preferences, gender, phone number, email, payment accounts, driver documents, saved places, alerts, blocked people, chat messages and rating comments, and cancels your upcoming rides. Nobody can sign in to the account afterwards.
 - Some records are kept without your name, because other people's records depend on them: past trips and their amounts, what a driver owes or paid KAB, star ratings, and safety reports and SOS alerts.
 - The car's live position is deleted at the end of each trip; trip-sharing links stop working when the trip ends.
 
@@ -52,7 +52,7 @@ Data is sent over encrypted connections. The database checks, for every request,
 
 ## Your rights
 
-Under Rwanda's law on the protection of personal data and privacy (Law No 058/2021), you can ask to see the data KAB holds about you, to correct it, to delete it, or object to how it is used. Most of it you can see and change in the app (Profile), and you can delete your account at any time. For anything else, write to [KAB contact email].
+Under Rwanda's law on the protection of personal data and privacy (Law No 058/2021), you can ask to see the data KAB holds about you, to correct it, to delete it, or object to how it is used. Most of it you can see and change in the app (Profile), and you can delete your account at any time. For anything else, write to support@kabshare.com.
 
 ## Children
 

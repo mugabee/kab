@@ -5,8 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
 
-/// The two legal documents, kept as Markdown in assets/legal/ (the same files are
-/// the public web version on GitHub).
+/// The two legal documents, kept as Markdown in assets/legal/ (the same files
+/// are the web version on kabshare.com, see website/build.py).
 enum LegalDoc {
   privacy('assets/legal/privacy-policy.md'),
   terms('assets/legal/terms-of-use.md');

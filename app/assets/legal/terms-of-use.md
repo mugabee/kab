@@ -1,6 +1,6 @@
 # KAB terms of use
 
-Last updated: 17 December 2026. Draft, to be reviewed before KAB opens to the public.
+Last updated: 22 December 2026. Draft, to be reviewed before KAB opens to the public.
 
 By using KAB you agree to these terms. Please also read the privacy policy.
 
@@ -41,8 +41,9 @@ Drivers owe KAB 10% of what each boarded rider pays them, counted when the trip 
 ## Behaviour and safety
 
 - Be respectful. No harassment, discrimination, violence, or illegal items.
+- In the chat and on your profile, these are not allowed: insults, threats, hate or discrimination, sexual content, scams, advertising, and other people's private information. KAB does not send messages with certain offensive words.
 - Women-only rides are for women.
-- Report anyone who breaks these rules (Report in the trip). KAB may suspend accounts that break them.
+- You can report or block anyone who breaks these rules (in the trip's chat, under People in this ride). KAB reviews reports and may suspend accounts that break the rules.
 - In danger, use SOS: it calls 112 and alerts KAB. KAB is not an emergency service.
 
 ## Limits of KAB's responsibility
@@ -51,4 +52,4 @@ KAB provides the app to help people share trips. As far as the law allows, KAB i
 
 ## Changes and law
 
-KAB may update these terms; the new version will be in the app with its date. These terms are governed by the laws of Rwanda. For questions, write to [KAB contact email].
+KAB may update these terms; the new version will be in the app with its date. These terms are governed by the laws of Rwanda. For questions, write to support@kabshare.com.
