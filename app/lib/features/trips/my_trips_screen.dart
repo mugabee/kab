@@ -400,8 +400,9 @@ class _TripCardState extends ConsumerState<_TripCard> {
                     icon: ChatIcon(rideId: _b.rideId),
                     label: Text(l10n.groupChat),
                   ),
-                  // Once the trip has left, nobody can leave (the database refuses too).
-                  if (!_b.started && !_b.waitingForDriver)
+                  // Once the trip has started, nobody can leave (the database refuses too).
+                  // A rider whose driver is late can still leave.
+                  if (!_b.started)
                   TextButton(
                     key: Key('leave-${_b.bookingId}'),
                     onPressed: _leaving ? null : _leave,

@@ -175,6 +175,22 @@ class _NotificationCard extends ConsumerWidget {
         Icons.schedule_outlined,
         l10n.notifReminder(n.departureAt == null ? '' : formatKigaliTime(n.departureAt!)),
       ),
+      NotificationKind.rideNotStarted => (
+        Icons.event_busy_outlined,
+        l10n.notifRideNotStarted,
+      ),
+      NotificationKind.myRideNotStarted => (
+        Icons.event_busy_outlined,
+        l10n.notifMyRideNotStarted,
+      ),
+      NotificationKind.tripNotEnded => (
+        Icons.flag_outlined,
+        l10n.notifTripNotEnded,
+      ),
+      NotificationKind.tripAutoEnded => (
+        Icons.flag_outlined,
+        l10n.notifTripAutoEnded,
+      ),
       NotificationKind.other => (
         Icons.notifications_none_outlined,
         l10n.notifOther,

@@ -127,6 +127,22 @@ export function sentence(n: Notification, lang: Lang): string {
       if (at == null) return rw ? "Urugendo rwawe ruri hafi" : "Your ride leaves soon";
       return rw ? `Urugendo rwawe ruhaguruka saa ${at}` : `Your ride leaves at ${at}`;
     }
+    case "ride_not_started":
+      return rw
+        ? "Urugendo rwawe rwahagaritswe kuko umushoferi atarutangiye"
+        : "Your ride was cancelled because the driver didn't start it";
+    case "my_ride_not_started":
+      return rw
+        ? "Urugendo rwawe rwahagaritswe kuko rutatangiye. Abagenzi bawe babimenyeshejwe."
+        : "Your ride was cancelled because it wasn't started. Your riders were told.";
+    case "trip_not_ended":
+      return rw
+        ? "Urugendo rwawe rwarangiye? Rufungure ukande Soza urugendo."
+        : "Is your trip over? Open it and tap End trip.";
+    case "trip_auto_ended":
+      return rw
+        ? "KAB yasoje urugendo rwawe kuko rwari rugifunguye"
+        : "KAB ended your trip because it was still open";
     default:
       return rw ? "Ufite amakuru mashya kuri KAB" : "You have a new notification on KAB";
   }

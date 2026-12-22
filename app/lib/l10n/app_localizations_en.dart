@@ -803,7 +803,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tripCancelledByDriver => 'The driver cancelled this ride.';
+  String get tripCancelledByDriver => 'This ride was cancelled.';
 
   @override
   String get tripYouLeft => 'You left this ride.';
@@ -904,6 +904,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get suspendedPeople => 'Suspended people';
+
+  @override
+  String get liftSuspension => 'Lift suspension';
+
+  @override
+  String liftSuspensionQuestion(String name) {
+    return 'Lift $name\'s suspension?';
+  }
+
+  @override
+  String liftSuspensionBody(String name) {
+    return '$name will be able to use KAB again. Rides that were cancelled stay cancelled.';
+  }
+
+  @override
   String get userSuspended => 'Suspended';
 
   @override
@@ -913,7 +929,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String suspendBody(String name) {
-    return '$name will not be able to post, join or write in chats until an admin lifts the suspension.';
+    return '$name will not be able to post, join or write in chats until an admin lifts the suspension. If $name drives, their coming rides are cancelled and the riders are told.';
   }
 
   @override
@@ -966,6 +982,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifOther => 'You have a new notification on KAB';
+
+  @override
+  String get notifRideNotStarted =>
+      'Your ride was cancelled because the driver didn\'t start it';
+
+  @override
+  String get notifMyRideNotStarted =>
+      'Your ride was cancelled because it wasn\'t started. Your riders were told.';
+
+  @override
+  String get notifTripNotEnded =>
+      'Is your trip over? Open it and tap End trip.';
+
+  @override
+  String get notifTripAutoEnded =>
+      'KAB ended your trip because it was still open';
 
   @override
   String get notifRideCancelled => 'The driver cancelled this ride';

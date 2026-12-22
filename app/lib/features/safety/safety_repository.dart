@@ -75,6 +75,14 @@ class OpenReport {
   final String? reportedPhone;
 }
 
+/// Someone who can't use KAB until an admin lifts the suspension.
+class SuspendedPerson {
+  const SuspendedPerson({required this.id, required this.firstName});
+
+  final String id;
+  final String firstName;
+}
+
 /// Reporting people, and the admins' review of reports. All checks are in the database.
 class SafetyRepository {
   SafetyRepository(this._client);
@@ -106,6 +114,15 @@ class SafetyRepository {
   Future<void> resolve(String reportId, {String? note}) =>
       _client.rpc('resolve_report', params: {'report': reportId, 'note': note});
 
+  /// Everyone suspended now, for admins (deleted accounts are not listed).
+  Future<List<SuspendedPerson>> suspendedPeople() async {
+    final rows = await _client.rpc('suspended_people') as List;
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        SuspendedPerson(id: r['user_id'] as String, firstName: r['first_name'] as String? ?? ''),
+    ];
+  }
+
   Future<void> setSuspended(String userId, bool suspended) => _client.rpc(
     'set_user_suspended',
     params: {'target': userId, 'suspended': suspended},
@@ -120,3 +137,7 @@ final openReportsProvider = FutureProvider.autoDispose<List<OpenReport>>((ref) {
   reloadOnNotification(ref, {NotificationKind.newReport}, ref.invalidateSelf);
   return ref.watch(safetyRepositoryProvider).openReports();
 });
+
+final suspendedPeopleProvider = FutureProvider.autoDispose<List<SuspendedPerson>>(
+  (ref) => ref.watch(safetyRepositoryProvider).suspendedPeople(),
+);

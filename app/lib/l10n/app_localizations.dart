@@ -1379,7 +1379,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripCancelledByDriver.
   ///
   /// In en, this message translates to:
-  /// **'The driver cancelled this ride.'**
+  /// **'This ride was cancelled.'**
   String get tripCancelledByDriver;
 
   /// No description provided for @tripYouLeft.
@@ -1538,6 +1538,30 @@ abstract class AppLocalizations {
   /// **'Suspend {name}'**
   String suspendUser(String name);
 
+  /// No description provided for @suspendedPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended people'**
+  String get suspendedPeople;
+
+  /// No description provided for @liftSuspension.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift suspension'**
+  String get liftSuspension;
+
+  /// No description provided for @liftSuspensionQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift {name}\'s suspension?'**
+  String liftSuspensionQuestion(String name);
+
+  /// No description provided for @liftSuspensionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will be able to use KAB again. Rides that were cancelled stay cancelled.'**
+  String liftSuspensionBody(String name);
+
   /// No description provided for @userSuspended.
   ///
   /// In en, this message translates to:
@@ -1553,7 +1577,7 @@ abstract class AppLocalizations {
   /// No description provided for @suspendBody.
   ///
   /// In en, this message translates to:
-  /// **'{name} will not be able to post, join or write in chats until an admin lifts the suspension.'**
+  /// **'{name} will not be able to post, join or write in chats until an admin lifts the suspension. If {name} drives, their coming rides are cancelled and the riders are told.'**
   String suspendBody(String name);
 
   /// No description provided for @notificationsTitle.
@@ -1627,6 +1651,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have a new notification on KAB'**
   String get notifOther;
+
+  /// No description provided for @notifRideNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ride was cancelled because the driver didn\'t start it'**
+  String get notifRideNotStarted;
+
+  /// No description provided for @notifMyRideNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ride was cancelled because it wasn\'t started. Your riders were told.'**
+  String get notifMyRideNotStarted;
+
+  /// No description provided for @notifTripNotEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Is your trip over? Open it and tap End trip.'**
+  String get notifTripNotEnded;
+
+  /// No description provided for @notifTripAutoEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'KAB ended your trip because it was still open'**
+  String get notifTripAutoEnded;
 
   /// No description provided for @notifRideCancelled.
   ///

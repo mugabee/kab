@@ -806,7 +806,7 @@ class AppLocalizationsRw extends AppLocalizations {
   }
 
   @override
-  String get tripCancelledByDriver => 'Umushoferi yahagaritse uru rugendo.';
+  String get tripCancelledByDriver => 'Uru rugendo rwahagaritswe.';
 
   @override
   String get tripYouLeft => 'Wavuye kuri uru rugendo.';
@@ -908,6 +908,22 @@ class AppLocalizationsRw extends AppLocalizations {
   }
 
   @override
+  String get suspendedPeople => 'Abahagaritswe';
+
+  @override
+  String get liftSuspension => 'Kuraho ihagarikwa';
+
+  @override
+  String liftSuspensionQuestion(String name) {
+    return 'Gukuraho ihagarikwa rya $name?';
+  }
+
+  @override
+  String liftSuspensionBody(String name) {
+    return '$name azongera gukoresha KAB. Ingendo zahagaritswe ntizigaruka.';
+  }
+
+  @override
   String get userSuspended => 'Yahagaritswe';
 
   @override
@@ -917,7 +933,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String suspendBody(String name) {
-    return '$name ntazashobora gutanga, kwifatanya cyangwa kwandika mu biganiro kugeza umuyobozi akuyeho ihagarikwa.';
+    return '$name ntazashobora gutanga, kwifatanya cyangwa kwandika mu biganiro kugeza umuyobozi akuyeho ihagarikwa. Niba $name ari umushoferi, ingendo ze zizaza zirahagarikwa kandi abagenzi barabimenyeshwa.';
   }
 
   @override
@@ -970,6 +986,22 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get notifOther => 'Ufite amakuru mashya kuri KAB';
+
+  @override
+  String get notifRideNotStarted =>
+      'Urugendo rwawe rwahagaritswe kuko umushoferi atarutangiye';
+
+  @override
+  String get notifMyRideNotStarted =>
+      'Urugendo rwawe rwahagaritswe kuko rutatangiye. Abagenzi bawe babimenyeshejwe.';
+
+  @override
+  String get notifTripNotEnded =>
+      'Urugendo rwawe rwarangiye? Rufungure ukande Soza urugendo.';
+
+  @override
+  String get notifTripAutoEnded =>
+      'KAB yasoje urugendo rwawe kuko rwari rugifunguye';
 
   @override
   String get notifRideCancelled => 'Umushoferi yahagaritse uru rugendo';

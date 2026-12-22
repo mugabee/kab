@@ -52,6 +52,7 @@ void main() {
     expect(find.text('Coming up'), findsOneWidget);
     expect(find.text('4821'), findsOneWidget);
     expect(find.text('Waiting for Jean to start the trip'), findsOneWidget);
+    expect(find.byKey(const Key('leave-b1')), findsOneWidget, reason: 'the rider can give up waiting');
   });
 
   testWidgets('before the departure time, nothing says the driver is late', (tester) async {

@@ -415,14 +415,13 @@ class RideRepository {
   /// trips that ended in the last day, and active repeating rides.
   Future<MyRides> loadMine() async {
     final now = DateTime.now().toUtc();
-    final lateStart = now.subtract(const Duration(hours: 2)).toIso8601String();
     final dayAgo = now.subtract(const Duration(days: 1)).toIso8601String();
     final rides = await _client
         .from('rides')
         .select('id, status, departure_at, pickup_label, dropoff_label, seats_offered, seats_booked, fuel_cost_rwf, '
             'series_id, vehicles(passenger_seats)')
         .eq('driver_id', _userId)
-        .or('and(status.eq.scheduled,departure_at.gt.$lateStart),status.eq.in_progress,'
+        .or('status.eq.scheduled,status.eq.in_progress,'
             'and(status.eq.completed,ended_at.gt.$dayAgo)')
         .order('departure_at', ascending: true); // soonest first (the default is newest first)
     final series = await _client

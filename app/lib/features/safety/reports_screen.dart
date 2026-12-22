@@ -65,6 +65,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
       if (!mounted) return;
       ref.invalidate(openReportsProvider);
       ref.invalidate(openSosAlertsProvider);
+      ref.invalidate(suspendedPeopleProvider);
     });
   }
 
@@ -73,11 +74,13 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
     final l10n = context.l10n;
     final reports = ref.watch(openReportsProvider);
     final sos = ref.watch(openSosAlertsProvider).value ?? const <SosAlert>[];
+    final suspended = ref.watch(suspendedPeopleProvider).value ?? const <SuspendedPerson>[];
     return KabScreen(
       title: l10n.reportsTitle,
       onRefresh: () async {
         ref.invalidate(openSosAlertsProvider);
         ref.invalidate(openReportsProvider);
+        ref.invalidate(suspendedPeopleProvider);
         await ref.read(openReportsProvider.future);
       },
       children: [
@@ -104,7 +107,83 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
         AsyncError() => [Text(l10n.errorGeneric)],
         _ => [const Center(child: CircularProgressIndicator())],
         },
+        if (suspended.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Text(l10n.suspendedPeople, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          for (final p in suspended) ...[
+            _SuspendedCard(person: p),
+            const SizedBox(height: 12),
+          ],
+        ],
       ],
+    );
+  }
+}
+
+/// Someone suspended, with the button to let them use KAB again.
+class _SuspendedCard extends ConsumerStatefulWidget {
+  const _SuspendedCard({required this.person});
+
+  final SuspendedPerson person;
+
+  @override
+  ConsumerState<_SuspendedCard> createState() => _SuspendedCardState();
+}
+
+class _SuspendedCardState extends ConsumerState<_SuspendedCard> {
+  bool _busy = false;
+
+  Future<void> _lift() async {
+    final l10n = context.l10n;
+    final p = widget.person;
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.liftSuspensionQuestion(p.firstName)),
+        content: Text(l10n.liftSuspensionBody(p.firstName)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancel)),
+          TextButton(
+            key: const Key('confirm-lift'),
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.liftSuspension),
+          ),
+        ],
+      ),
+    );
+    if (sure != true || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      await ref.read(safetyRepositoryProvider).setSuspended(p.id, false);
+      ref.invalidate(suspendedPeopleProvider);
+      ref.invalidate(openReportsProvider); // its card can offer "Suspend" again
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.errorCouldNotSave)));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      key: Key('suspended-${widget.person.id}'),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Row(
+          children: [
+            Expanded(child: Text(widget.person.firstName, style: Theme.of(context).textTheme.bodyLarge)),
+            TextButton(
+              key: Key('lift-${widget.person.id}'),
+              onPressed: _busy ? null : _lift,
+              child: Text(context.l10n.liftSuspension),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -210,6 +289,7 @@ class _ReportCardState extends ConsumerState<_ReportCard> {
     try {
       await action();
       ref.invalidate(openReportsProvider);
+      ref.invalidate(suspendedPeopleProvider);
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(

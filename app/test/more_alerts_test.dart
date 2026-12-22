@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:kab/app.dart';
 import 'package:kab/features/driver/driver_repository.dart';
 import 'package:kab/features/notifications/notification_repository.dart';
+import 'package:kab/features/safety/safety_repository.dart';
+import 'package:kab/router.dart';
 
 import 'fakes.dart';
 
@@ -92,6 +94,44 @@ void main() {
     await tester.tap(find.text('There is a new report to review'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('no-reports')), findsOneWidget);
+  });
+
+  testWidgets('forgotten trips: each alert says what happened and opens the right list', (tester) async {
+    alerts
+      ..arrive(NotificationKind.rideNotStarted)
+      ..arrive(NotificationKind.tripNotEnded);
+    await openHome(tester);
+    await tapInBell(tester, "Your ride was cancelled because the driver didn't start it");
+    expect(find.text('Your trips'), findsWidgets);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Is your trip over? Open it and tap End trip.'));
+    await tester.pumpAndSettle();
+    expect(find.text('Your rides'), findsWidgets);
+  });
+
+  testWidgets('an admin lifts a suspension, after confirming', (tester) async {
+    final safety = FakeSafetyRepository()..people.add(const SuspendedPerson(id: 'u9', firstName: 'Eric'));
+    final container = ProviderContainer(
+      overrides: fakeServer(
+        FakeAuthRepository(signedIn: true),
+        FakeProfileRepository(firstName: 'Ada', isAdmin: true),
+        safety: safety,
+      ),
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const KabApp()));
+    await tester.pumpAndSettle();
+    container.read(routerProvider).push('/admin/reports');
+    await tester.pumpAndSettle();
+    expect(find.text('Suspended people'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('lift-u9')));
+    await tester.pumpAndSettle();
+    expect(safety.lifted, isEmpty, reason: 'asks first');
+    await tester.tap(find.byKey(const Key('confirm-lift')));
+    await tester.pumpAndSettle();
+    expect(safety.lifted, ['u9']);
+    expect(find.text('Suspended people'), findsNothing);
   });
 
   test('an alert this version does not know is shown plainly, not as a cancelled ride', () {

@@ -25,6 +25,10 @@ enum NotificationKind {
   chatMessage,
   driverReminder,
   riderReminder,
+  rideNotStarted,
+  myRideNotStarted,
+  tripNotEnded,
+  tripAutoEnded,
 
   /// A kind this version of the app doesn't know yet (the server can be newer).
   other,
@@ -52,6 +56,10 @@ NotificationKind notificationKindFrom(String k) => switch (k) {
   'chat_message' => NotificationKind.chatMessage,
   'driver_reminder' => NotificationKind.driverReminder,
   'rider_reminder' => NotificationKind.riderReminder,
+  'ride_not_started' => NotificationKind.rideNotStarted,
+  'my_ride_not_started' => NotificationKind.myRideNotStarted,
+  'trip_not_ended' => NotificationKind.tripNotEnded,
+  'trip_auto_ended' => NotificationKind.tripAutoEnded,
   _ => NotificationKind.other,
 };
 
@@ -105,6 +113,9 @@ bool isDriverNotification(NotificationKind kind) =>
     kind == NotificationKind.riderLeft ||
     kind == NotificationKind.rideRequested ||
     kind == NotificationKind.driverReminder ||
+    kind == NotificationKind.myRideNotStarted ||
+    kind == NotificationKind.tripNotEnded ||
+    kind == NotificationKind.tripAutoEnded ||
     kind == NotificationKind.riderPaid;
 
 /// The signed-in user's notifications. The database makes them (when someone joins,

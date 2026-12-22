@@ -721,8 +721,21 @@ class FakeSafetyRepository implements SafetyRepository {
 
   @override
   Future<void> setSuspended(String userId, bool suspended) async {
-    if (suspended) this.suspended.add(userId);
+    if (suspended) {
+      this.suspended.add(userId);
+    } else {
+      lifted.add(userId);
+    }
+    people.removeWhere((p) => p.id == userId);
+    if (suspended) people.add(SuspendedPerson(id: userId, firstName: 'Jean'));
   }
+
+  /// Everyone suspended now, and whose suspension was lifted.
+  final people = <SuspendedPerson>[];
+  final lifted = <String>[];
+
+  @override
+  Future<List<SuspendedPerson>> suspendedPeople() async => List.of(people);
 }
 
 /// Overrides that swap the real server for the fakes above.
