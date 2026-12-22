@@ -21,7 +21,15 @@ class SignedIn extends Notifier<bool> {
 
 /// The signed-in user's profile, or null when nobody is signed in.
 /// Reloads automatically when the user signs in or out.
-final myProfileProvider = AsyncNotifierProvider<MyProfile, Profile?>(MyProfile.new);
+final myProfileProvider =
+    AsyncNotifierProvider<MyProfile, Profile?>(MyProfile.new, retry: _retryProfile);
+
+/// Without a connection, keep trying every few seconds for as long as it takes, so the
+/// app opens by itself once the phone is online. Other errors: Riverpod's usual limit.
+Duration? _retryProfile(int retryCount, Object error) {
+  if (!isConnectionError(error)) return ProviderContainer.defaultRetry(retryCount, error);
+  return retryCount < 4 ? Duration(milliseconds: 500 << retryCount) : const Duration(seconds: 5);
+}
 
 class MyProfile extends AsyncNotifier<Profile?> {
   ProfileRepository get _repo => ref.read(profileRepositoryProvider);

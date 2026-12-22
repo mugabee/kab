@@ -125,11 +125,15 @@ class FakeProfileRepository implements ProfileRepository {
     // A real phone waits for the server; tests can set a delay to copy that.
     if (loadDelay > Duration.zero) await Future<void>.delayed(loadDelay);
     if (gone) throw const AccountGoneException();
+    if (loadError != null) throw loadError!;
     return _profile();
   }
 
   /// How long loading the profile takes (zero: instantly).
   Duration loadDelay = Duration.zero;
+
+  /// Loading the profile fails with this (for example, no internet).
+  Object? loadError;
 
   /// True when the account was deleted (or no longer exists) on the server.
   bool gone = false;

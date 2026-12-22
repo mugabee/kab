@@ -83,6 +83,14 @@ bool isEmail(String to) => to.contains('@');
 /// A simple check before sending: something@something.something, no spaces.
 bool looksLikeEmail(String s) => RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(s.trim());
 
+/// True when the server couldn't be reached (no internet, or the server is down).
+/// Database calls throw the http package's ClientException, which isn't one of our
+/// own dependencies, so it is recognised by name.
+bool isConnectionError(Object error) =>
+    error is AuthRetryableFetchException ||
+    error is TimeoutException ||
+    RegExp('SocketException|ClientException').hasMatch('$error');
+
 /// Turns a sign-in error into a short message in the user's language.
 String authErrorMessage(Object error, AppLocalizations l10n) {
   if (error is AuthRetryableFetchException) return l10n.errorNoConnection;
