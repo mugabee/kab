@@ -130,6 +130,8 @@ supabase db push
 
 Before real users sign up (Phase 4), check with NCSA whether storing data in the chosen Supabase region needs permission.
 
+Online data is saved in an encrypted file every day: see `docs/BACKUPS.md`.
+
 ## License
 
 © Mugabe Richard. All rights reserved. The code is visible publicly, but it may not be copied, modified or used without written permission.

@@ -44,6 +44,7 @@ KAB does not show ads, does not sell your data, and does not collect your contac
 - Your data is kept while you have an account.
 - **Delete my account** (in Profile, or by writing to support@kabshare.com) erases your name, photo, About, preferences, gender, phone number, email, payment accounts, driver documents, saved places, alerts, blocked people, chat messages and rating comments, and cancels your upcoming rides. Nobody can sign in to the account afterwards.
 - Some records are kept without your name, because other people's records depend on them: past trips and their amounts, what a driver owes or paid KAB, star ratings, and safety reports and SOS alerts.
+- KAB keeps encrypted backup copies, so that data can be recovered after a mistake or a failure. Deleted data can stay in them for up to about 30 days.
 - The car's live position is deleted at the end of each trip; trip-sharing links stop working when the trip ends.
 
 ## Security
