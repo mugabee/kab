@@ -2159,4 +2159,147 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get crashReportsNote =>
       'Tells the KAB team when the app fails, so they can fix it. Your name, phone number, email and location are never included.';
+
+  @override
+  String get adminSettingsTitle => 'Settings';
+
+  @override
+  String get adminSettingsNote => 'Fuel prices, commission, chat words';
+
+  @override
+  String get settingFuelPrices => 'Fuel prices';
+
+  @override
+  String get settingFuelNote =>
+      'A new price counts for new rides. Rides already posted keep their cost.';
+
+  @override
+  String pricePerLitre(String price) {
+    return '$price per litre';
+  }
+
+  @override
+  String get settingCommission => 'Commission';
+
+  @override
+  String get settingCommissionNote =>
+      'A new percentage counts for trips that end after the change.';
+
+  @override
+  String get settingCommissionPct => 'KAB\'s share of what riders pay';
+
+  @override
+  String get settingCollectAt => 'Drivers must pay when they owe';
+
+  @override
+  String get settingChat => 'Chat';
+
+  @override
+  String get wordsTitle => 'Words not allowed in chat';
+
+  @override
+  String get settingFixed => 'Not changed here';
+
+  @override
+  String get settingFixedNote => 'Paid rides need approval from RURA first.';
+
+  @override
+  String get settingPaidRides => 'Paid rides';
+
+  @override
+  String get settingPhoneCheck => 'Drivers\' phone check';
+
+  @override
+  String get settingOn => 'On';
+
+  @override
+  String get settingOff => 'Off (free beta)';
+
+  @override
+  String get settingBySms => 'By SMS code';
+
+  @override
+  String get settingByCall => 'An admin calls';
+
+  @override
+  String get settingHistory => 'Latest changes';
+
+  @override
+  String get settingHistoryNone => 'No changes yet.';
+
+  @override
+  String settingNow(String value) {
+    return 'Now: $value';
+  }
+
+  @override
+  String get settingNewValue => 'New value';
+
+  @override
+  String get settingTermsNote =>
+      'The terms of use tell drivers about this. Update them and tell drivers before you change it.';
+
+  @override
+  String settingRange(String min, String max) {
+    return 'Enter a value from $min to $max.';
+  }
+
+  @override
+  String settingConfirm(String from, String to) {
+    return 'Change from $from to $to?';
+  }
+
+  @override
+  String get settingSaved => 'Saved';
+
+  @override
+  String get settingChangedMeanwhile =>
+      'Someone changed this meanwhile. Look at the new value and try again.';
+
+  @override
+  String historyWordAdded(String word) {
+    return 'Chat word added: $word';
+  }
+
+  @override
+  String historyWordRemoved(String word) {
+    return 'Chat word removed: $word';
+  }
+
+  @override
+  String get historyOutsideApp => 'Outside the app';
+
+  @override
+  String get wordsNote =>
+      'A message with one of these words is not sent. Only whole words count, one word at a time.';
+
+  @override
+  String get wordNew => 'New word';
+
+  @override
+  String get wordAdd => 'Add word';
+
+  @override
+  String get wordInvalid => 'Enter one word of 2 to 40 letters.';
+
+  @override
+  String wordAdded(String word) {
+    return 'Added: $word';
+  }
+
+  @override
+  String get wordAlready => 'This word is already in the list';
+
+  @override
+  String get wordRemove => 'Remove';
+
+  @override
+  String wordRemoved(String word) {
+    return 'Removed: $word';
+  }
+
+  @override
+  String wordRemoveAsk(String word) {
+    return 'Remove \"$word\" from the list?';
+  }
 }

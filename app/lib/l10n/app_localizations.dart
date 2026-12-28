@@ -3559,6 +3559,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tells the KAB team when the app fails, so they can fix it. Your name, phone number, email and location are never included.'**
   String get crashReportsNote;
+
+  /// No description provided for @adminSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get adminSettingsTitle;
+
+  /// No description provided for @adminSettingsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel prices, commission, chat words'**
+  String get adminSettingsNote;
+
+  /// No description provided for @settingFuelPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel prices'**
+  String get settingFuelPrices;
+
+  /// No description provided for @settingFuelNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A new price counts for new rides. Rides already posted keep their cost.'**
+  String get settingFuelNote;
+
+  /// No description provided for @pricePerLitre.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} per litre'**
+  String pricePerLitre(String price);
+
+  /// No description provided for @settingCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission'**
+  String get settingCommission;
+
+  /// No description provided for @settingCommissionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A new percentage counts for trips that end after the change.'**
+  String get settingCommissionNote;
+
+  /// No description provided for @settingCommissionPct.
+  ///
+  /// In en, this message translates to:
+  /// **'KAB\'s share of what riders pay'**
+  String get settingCommissionPct;
+
+  /// No description provided for @settingCollectAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Drivers must pay when they owe'**
+  String get settingCollectAt;
+
+  /// No description provided for @settingChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get settingChat;
+
+  /// No description provided for @wordsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Words not allowed in chat'**
+  String get wordsTitle;
+
+  /// No description provided for @settingFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not changed here'**
+  String get settingFixed;
+
+  /// No description provided for @settingFixedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid rides need approval from RURA first.'**
+  String get settingFixedNote;
+
+  /// No description provided for @settingPaidRides.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid rides'**
+  String get settingPaidRides;
+
+  /// No description provided for @settingPhoneCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Drivers\' phone check'**
+  String get settingPhoneCheck;
+
+  /// No description provided for @settingOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get settingOn;
+
+  /// No description provided for @settingOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off (free beta)'**
+  String get settingOff;
+
+  /// No description provided for @settingBySms.
+  ///
+  /// In en, this message translates to:
+  /// **'By SMS code'**
+  String get settingBySms;
+
+  /// No description provided for @settingByCall.
+  ///
+  /// In en, this message translates to:
+  /// **'An admin calls'**
+  String get settingByCall;
+
+  /// No description provided for @settingHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest changes'**
+  String get settingHistory;
+
+  /// No description provided for @settingHistoryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No changes yet.'**
+  String get settingHistoryNone;
+
+  /// No description provided for @settingNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now: {value}'**
+  String settingNow(String value);
+
+  /// No description provided for @settingNewValue.
+  ///
+  /// In en, this message translates to:
+  /// **'New value'**
+  String get settingNewValue;
+
+  /// No description provided for @settingTermsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The terms of use tell drivers about this. Update them and tell drivers before you change it.'**
+  String get settingTermsNote;
+
+  /// No description provided for @settingRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a value from {min} to {max}.'**
+  String settingRange(String min, String max);
+
+  /// No description provided for @settingConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Change from {from} to {to}?'**
+  String settingConfirm(String from, String to);
+
+  /// No description provided for @settingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get settingSaved;
+
+  /// No description provided for @settingChangedMeanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone changed this meanwhile. Look at the new value and try again.'**
+  String get settingChangedMeanwhile;
+
+  /// No description provided for @historyWordAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat word added: {word}'**
+  String historyWordAdded(String word);
+
+  /// No description provided for @historyWordRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat word removed: {word}'**
+  String historyWordRemoved(String word);
+
+  /// No description provided for @historyOutsideApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Outside the app'**
+  String get historyOutsideApp;
+
+  /// No description provided for @wordsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A message with one of these words is not sent. Only whole words count, one word at a time.'**
+  String get wordsNote;
+
+  /// No description provided for @wordNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New word'**
+  String get wordNew;
+
+  /// No description provided for @wordAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add word'**
+  String get wordAdd;
+
+  /// No description provided for @wordInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter one word of 2 to 40 letters.'**
+  String get wordInvalid;
+
+  /// No description provided for @wordAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added: {word}'**
+  String wordAdded(String word);
+
+  /// No description provided for @wordAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'This word is already in the list'**
+  String get wordAlready;
+
+  /// No description provided for @wordRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get wordRemove;
+
+  /// No description provided for @wordRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed: {word}'**
+  String wordRemoved(String word);
+
+  /// No description provided for @wordRemoveAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove \"{word}\" from the list?'**
+  String wordRemoveAsk(String word);
 }
 
 class _AppLocalizationsDelegate

@@ -158,9 +158,8 @@ select pg_temp.as_user('a5');
 set local role authenticated;
 select lives_ok($$ select public.raise_sos() $$, 'SOS works outside a trip too');
 select throws_ok($$ select public.send_ride_reminders() $$, '42501', null, 'people cannot run the reminders');
-update public.settings set reminder_minutes = 5;
+select throws_ok($$ update public.settings set reminder_minutes = 5 $$, '42501', null, 'people cannot change the reminder time');
 reset role;
-select is((select reminder_minutes from public.settings), 0, 'only admins change the reminder time');
 select is((select count(*)::int from cron.job where jobname = 'ride-reminders'), 1, 'the reminders run by themselves');
 
 select * from finish();

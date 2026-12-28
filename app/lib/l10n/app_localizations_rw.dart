@@ -2149,4 +2149,151 @@ class AppLocalizationsRw extends AppLocalizations {
   @override
   String get crashReportsNote =>
       'Bimenyesha itsinda rya KAB iyo porogaramu igize ikibazo, kugira ngo rigikosore. Izina ryawe, telefone, imeyili n\'aho uherereye ntibishyirwamo.';
+
+  @override
+  String get adminSettingsTitle => 'Igenamiterere';
+
+  @override
+  String get adminSettingsNote =>
+      'Ibiciro by\'esansi, komisiyo, amagambo yo mu kiganiro';
+
+  @override
+  String get settingFuelPrices => 'Ibiciro by\'esansi na mazutu';
+
+  @override
+  String get settingFuelNote =>
+      'Igiciro gishya gikoreshwa ku ngendo nshya. Ingendo zamaze gushyirwaho zigumana igiciro cyazo.';
+
+  @override
+  String pricePerLitre(String price) {
+    return '$price kuri litiro';
+  }
+
+  @override
+  String get settingCommission => 'Komisiyo';
+
+  @override
+  String get settingCommissionNote =>
+      'Ijanisha rishya rikoreshwa ku ngendo zirangira nyuma y\'impinduka.';
+
+  @override
+  String get settingCommissionPct =>
+      'Umugabane wa KAB ku byo abagenzi bishyura';
+
+  @override
+  String get settingCollectAt => 'Umushoferi agomba kwishyura iyo agejeje kuri';
+
+  @override
+  String get settingChat => 'Ikiganiro';
+
+  @override
+  String get wordsTitle => 'Amagambo atemewe mu kiganiro';
+
+  @override
+  String get settingFixed => 'Ibidahindurirwa hano';
+
+  @override
+  String get settingFixedNote =>
+      'Ingendo zishyurwa zikeneye kubanza kwemezwa na RURA.';
+
+  @override
+  String get settingPaidRides => 'Ingendo zishyurwa';
+
+  @override
+  String get settingPhoneCheck => 'Kugenzura telefone y\'umushoferi';
+
+  @override
+  String get settingOn => 'Birakora';
+
+  @override
+  String get settingOff => 'Ntibikora (igerageza ry\'ubuntu)';
+
+  @override
+  String get settingBySms => 'Kode ya SMS';
+
+  @override
+  String get settingByCall => 'Umuyobozi arahamagara';
+
+  @override
+  String get settingHistory => 'Impinduka ziheruka';
+
+  @override
+  String get settingHistoryNone => 'Nta mpinduka zirabaho.';
+
+  @override
+  String settingNow(String value) {
+    return 'Ubu: $value';
+  }
+
+  @override
+  String get settingNewValue => 'Agaciro gashya';
+
+  @override
+  String get settingTermsNote =>
+      'Amategeko yo gukoresha KAB abwira abashoferi ibi. Yahindure kandi ubimenyeshe abashoferi mbere yo kubihindura.';
+
+  @override
+  String settingRange(String min, String max) {
+    return 'Andika agaciro kari hagati ya $min na $max.';
+  }
+
+  @override
+  String settingConfirm(String from, String to) {
+    return 'Guhindura uvuye kuri $from ukagera kuri $to?';
+  }
+
+  @override
+  String get settingSaved => 'Byabitswe';
+
+  @override
+  String get settingChangedMeanwhile =>
+      'Hari undi wabihinduye hagati aho. Reba agaciro gashya wongere ugerageze.';
+
+  @override
+  String historyWordAdded(String word) {
+    return 'Ijambo ryongeweho: $word';
+  }
+
+  @override
+  String historyWordRemoved(String word) {
+    return 'Ijambo ryakuweho: $word';
+  }
+
+  @override
+  String get historyOutsideApp => 'Hanze ya porogaramu';
+
+  @override
+  String get wordsNote =>
+      'Ubutumwa burimo rimwe muri aya magambo ntibwoherezwa. Hagenzurwa ijambo ryuzuye gusa, rimwe rimwe.';
+
+  @override
+  String get wordNew => 'Ijambo rishya';
+
+  @override
+  String get wordAdd => 'Ongeraho ijambo';
+
+  @override
+  String get wordInvalid =>
+      'Andika ijambo rimwe ry\'inyuguti 2 kugeza kuri 40.';
+
+  @override
+  String wordAdded(String word) {
+    return 'Ryongeweho: $word';
+  }
+
+  @override
+  String get wordAlready => 'Iri jambo risanzwe ku rutonde';
+
+  @override
+  String get wordRemove => 'Kuraho';
+
+  @override
+  String wordRemoved(String word) {
+    return 'Ryakuweho: $word';
+  }
+
+  @override
+  String wordRemoveAsk(String word) {
+    return 'Gukura \"$word\" ku rutonde?';
+  }
 }

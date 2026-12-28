@@ -13,6 +13,7 @@ import 'package:kab/features/about/about_screen.dart';
 import 'package:kab/features/driver/commission_repository.dart';
 import 'package:kab/features/driver/payout_repository.dart';
 import 'package:kab/features/admin/admin_repository.dart';
+import 'package:kab/features/admin/settings_repository.dart';
 import 'package:kab/features/auth/auth_repository.dart';
 import 'package:kab/features/driver/driver_repository.dart';
 import 'package:kab/features/home/server_status.dart';
@@ -789,6 +790,7 @@ List<Override> fakeServer(
   FakeMyLocation? location,
   FakePayoutRepository? payouts,
   FakeCommissionRepository? commission,
+  FakeSettingsRepository? settings,
   FakePersonRepository? people,
   FakeWalletRepository? wallet,
   FakePlacesRepository? places,
@@ -801,6 +803,7 @@ List<Override> fakeServer(
       placesRepositoryProvider.overrideWithValue(places ?? FakePlacesRepository()),
       accountDeletionProvider.overrideWithValue(deletion ?? FakeAccountDeletion(auth)),
       commissionRepositoryProvider.overrideWithValue(commission ?? FakeCommissionRepository()),
+      settingsRepositoryProvider.overrideWithValue(settings ?? FakeSettingsRepository()),
       payoutRepositoryProvider.overrideWithValue(payouts ?? FakePayoutRepository()),
       myLocationProvider.overrideWithValue(location ?? FakeMyLocation()),
       tripSafetyRepositoryProvider.overrideWithValue(safetyTrips ?? FakeTripSafetyRepository()),
@@ -820,6 +823,51 @@ List<Override> fakeServer(
       signedOutLanguageProvider.overrideWith(() => SignedOutLanguage(initial: signedOutLanguage)),
       introSeenProvider.overrideWith(() => IntroSeen(initial: introSeen)),
     ];
+
+/// The admin settings, in memory. Keeps a history, as the database does.
+class FakeSettingsRepository implements SettingsRepository {
+  final values = {
+    KabSetting.petrolPrice: 2938,
+    KabSetting.dieselPrice: 2927,
+    KabSetting.commissionPct: 10,
+    KabSetting.commissionCollectAt: 25000,
+  };
+  final wordList = ['zzbad', 'zzworse'];
+  final changes = <SettingChange>[];
+
+  @override
+  Future<AdminSettings> load() async => AdminSettings(values: Map.of(values), paidRides: false, phoneBySms: true);
+
+  @override
+  Future<void> change(KabSetting setting, {required int expected, required int value}) async {
+    if (values[setting] != expected) throw const PostgrestException(message: 'changed meanwhile', code: 'KB006');
+    _record(setting.column, '$expected', '$value');
+    values[setting] = value;
+  }
+
+  void _record(String item, String? before, String? after) => changes.insert(
+      0, SettingChange(item: item, oldValue: before, newValue: after, changedBy: 'Alice', changedAt: DateTime.utc(2026, 12, 28, 8)));
+
+  @override
+  Future<List<String>> words() async => List.of(wordList)..sort();
+
+  @override
+  Future<bool> addWord(String word) async {
+    if (wordList.contains(word.toLowerCase())) return false;
+    wordList.add(word.toLowerCase());
+    _record('blocked_word', null, word.toLowerCase());
+    return true;
+  }
+
+  @override
+  Future<void> removeWord(String word) async {
+    wordList.remove(word);
+    _record('blocked_word', word, null);
+  }
+
+  @override
+  Future<List<SettingChange>> history() async => List.of(changes);
+}
 
 /// What drivers owe KAB, in memory. [status] null = not a driver.
 class FakeCommissionRepository implements CommissionRepository {

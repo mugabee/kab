@@ -62,8 +62,7 @@ select is((select first_name from public.public_profiles where id = '00000000-00
           'Bob', 'a user cannot edit someone else''s profile');
 select throws_ok($$ select public.approve_driver('00000000-0000-0000-0000-00000000000b', true) $$,
                  '42501', null, 'a non-admin cannot approve drivers');
-update public.settings set petrol_price_rwf = 1;
-select isnt((select petrol_price_rwf from public.settings), 1, 'a non-admin cannot change settings');
+select throws_ok($$ update public.settings set petrol_price_rwf = 1 $$, '42501', null, 'a non-admin cannot change settings');
 reset role;
 
 -- 4. Bob applies as a driver ----------------------------------------------------

@@ -150,8 +150,8 @@ select lives_ok($$ select public.send_ride_message(pg_temp.id('one'), 'The zzbad
 select is((select count(*)::int from public.blocked_words), 0, 'people cannot read the list');
 select throws_ok($$ insert into public.blocked_words values ('hello') $$, '42501', null, '...nor change it');
 select pg_temp.as_user('a3');
-select lives_ok($$ insert into public.blocked_words values ('zzworse') $$, 'admins add words');
-select lives_ok($$ delete from public.blocked_words where word = 'zzworse' $$, '...and remove them');
+select lives_ok($$ select public.add_blocked_word('zzworse') $$, 'admins add words');
+select lives_ok($$ select public.remove_blocked_word('zzworse') $$, '...and remove them');
 
 -- 8. A suspended rider --------------------------------------------------------------------------------------------------------
 select public.set_user_suspended(pg_temp.uid('a2'), true);
