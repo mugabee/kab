@@ -57,8 +57,13 @@ needed for TestFlight and the App Store.
 ## Crash reports
 
 Release builds send crash reports to Firebase Crashlytics (project KAB Rides > Crashlytics).
-Reports about KAB's own code are readable as they are. For the rare crash inside iPhone system
-code, upload the `dSYMs` folder of `app/build/ios/archive/Runner.xcarchive` on the Crashlytics page.
+
+**iPhone: after every `flutter build ipa --release`, send the symbol files.** Without them Firebase
+receives the crashes but can't show them:
+
+```bash
+bash app/ios/upload_symbols.sh
+```
 
 To check that reports arrive, run a debug build that sends one made-up problem and one crash:
 
