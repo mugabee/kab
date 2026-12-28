@@ -1,12 +1,12 @@
 # KAB terms of use
 
-Last updated: 22 December 2026. Draft, to be reviewed before KAB opens to the public.
+Last updated: 28 December 2026. Draft, to be reviewed before KAB opens to the public.
 
 By using KAB you agree to these terms. Please also read the privacy policy.
 
 ## What KAB is
 
-KAB connects car owners who are already making a trip with people going the same way, so they can share the cost of the trip. KAB is not a taxi or transport company: drivers are private people sharing their own trips, not KAB's employees or agents.
+KAB connects car owners who are already making a trip with people going the same way, so they can share the cost of the trip. KAB is run by KSTOREZ LTD, Kigali, Rwanda. KAB is not a taxi or transport company: drivers are private people sharing their own trips, not KAB's employees or agents.
 
 ## Sharing the cost, never a profit
 

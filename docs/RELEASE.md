@@ -6,23 +6,14 @@ Google Play needs every release signed with the same key, forever: if the key is
 new versions can't be published as updates. Only the project owner creates and keeps it.
 Never put the key or its passwords in Git, a chat or an email.
 
-1. Make a folder **outside the project**, for example `~/kab-keys`, and create the key there
-   (it asks for a password and your name; choose a strong password and save it in a
-   password manager):
+1. Run this and choose a password (save it in a password manager first):
 
    ```bash
-   mkdir -p ~/kab-keys && keytool -genkey -v -keystore ~/kab-keys/kab-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+   bash app/android/make_upload_key.sh
    ```
 
-2. Create `app/android/key.properties` (already ignored by Git) with:
-
-   ```
-   storeFile=/Users/<you>/kab-keys/kab-upload.jks
-   storePassword=<the password>
-   keyAlias=upload
-   keyPassword=<the password>
-   ```
-
+   It creates the key outside the project, in `~/.kab-keys/kab-upload.jks`.
+2. It also writes `app/android/key.properties` (ignored by Git), which tells the build where the key is.
 3. Back up `kab-upload.jks` and the password somewhere safe outside this Mac.
 4. Build the file for Google Play:
 
@@ -78,4 +69,4 @@ cd app && flutter run --dart-define=KAB_ONLINE=true --dart-define=KAB_CRASH_TEST
 - `flutter analyze`, `flutter test` and `supabase test db` all pass.
 - The online database has every migration (`supabase db push --remote --dry-run` says it is up to date).
 - Install the release build on a real phone, sign in, and open a ride.
-- The answers for the stores' forms are in `docs/STORE_FORMS.md`.
+- The answers for the stores' forms are in `docs/STORE_FORMS.md`, and the Google Play page in `docs/STORE_LISTING.md`.
