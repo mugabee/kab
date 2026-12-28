@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../crash/crash_reports.dart';
 import '../../l10n/language.dart';
 import 'ride_repository.dart';
 
@@ -92,7 +93,8 @@ class _PlaceSearchBoxState extends ConsumerState<PlaceSearchBox> {
         _hits = hits;
         _state = hits.isEmpty ? _State.nothing : _State.results;
       });
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (!mounted || ask != _asked) return;
       setState(() => _state = _State.failed);
     }

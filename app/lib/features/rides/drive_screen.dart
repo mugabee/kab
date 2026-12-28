@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../../l10n/kigali_time.dart';
 import '../chat/chat_icon.dart';
 import '../../l10n/language.dart';
@@ -79,7 +80,8 @@ class _DriveScreenState extends ConsumerState<DriveScreen> {
     try {
       await action();
       if (done != null) messenger.showSnackBar(SnackBar(content: Text(done)));
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       messenger.showSnackBar(SnackBar(content: Text(failed)));
     } finally {
       ref.invalidate(driveTripProvider(widget.rideId));
@@ -501,7 +503,8 @@ class _PinDialogState extends ConsumerState<_PinDialog> {
         case BoardResult.locked:
           _error = l10n.pinLockedNote(name);
       }
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       _error = l10n.errorGeneric;
     }
     if (mounted) {

@@ -1131,5 +1131,9 @@
   "callPerson": "Hamagara {name}: {phone}",
   "@callPerson": {"description": "TODO(rw): please check"},
   "change": "Hindura",
-  "@change": {"description": "TODO(rw): please check"}
+  "@change": {"description": "TODO(rw): please check"},
+  "crashReportsTitle": "Ohereza raporo z'amakosa",
+  "@crashReportsTitle": {"description": "TODO(rw): please check"},
+  "crashReportsNote": "Bimenyesha itsinda rya KAB iyo porogaramu igize ikibazo, kugira ngo rigikosore. Izina ryawe, telefone, imeyili n'aho uherereye ntibishyirwamo.",
+  "@crashReportsNote": {"description": "TODO(rw): please check"}
 }

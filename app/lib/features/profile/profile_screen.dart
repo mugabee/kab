@@ -1,3 +1,5 @@
+import '../crash/crash_reports.dart';
+import '../crash/crash_reports_switch.dart';
 import '../auth/account_contacts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -52,7 +54,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     try {
       await action();
       messenger.showSnackBar(SnackBar(content: Text(done)));
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       messenger.showSnackBar(
         SnackBar(content: Text(couldNotSave)),
       );
@@ -242,6 +245,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         const BlockedPeopleSection(),
         const SizedBox(height: 32),
         const SignInMethods(),
+        const CrashReportsSwitch(),
         const SizedBox(height: 32),
         TextButton.icon(
           key: const Key('about-button'),

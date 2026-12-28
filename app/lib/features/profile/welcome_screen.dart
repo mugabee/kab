@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../../theme/kab_screen.dart';
 import '../../l10n/language.dart';
 import '../auth/auth_repository.dart';
@@ -85,7 +86,8 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       if (_photo != null) await profile.setPhoto(_photo!);
       if (_asksPhone) await profile.saveContactPhone(phone!);
       if (_asksName) await profile.saveFirstName(_nameController.text);
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (mounted) {
         setState(() => _error = couldNotSave);
       }

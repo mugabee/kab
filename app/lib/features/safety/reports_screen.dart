@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_colors.dart';
@@ -158,7 +159,8 @@ class _SuspendedCardState extends ConsumerState<_SuspendedCard> {
       await ref.read(safetyRepositoryProvider).setSuspended(p.id, false);
       ref.invalidate(suspendedPeopleProvider);
       ref.invalidate(openReportsProvider); // its card can offer "Suspend" again
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.errorCouldNotSave)));
       }
@@ -206,7 +208,8 @@ class _SosCardState extends ConsumerState<_SosCard> {
     try {
       await ref.read(tripSafetyRepositoryProvider).resolveSos(widget.alert.id);
       ref.invalidate(openSosAlertsProvider);
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.errorCouldNotSave)));
       }
@@ -290,7 +293,8 @@ class _ReportCardState extends ConsumerState<_ReportCard> {
       await action();
       ref.invalidate(openReportsProvider);
       ref.invalidate(suspendedPeopleProvider);
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (mounted) {
         ScaffoldMessenger.of(
           context,

@@ -54,6 +54,18 @@ needed for TestFlight and the App Store.
 
 3. Upload `app/build/ios/ipa/*.ipa` with Apple's **Transporter** app.
 
+## Crash reports
+
+Release builds send crash reports to Firebase Crashlytics (project KAB Rides > Crashlytics).
+Reports about KAB's own code are readable as they are. For the rare crash inside iPhone system
+code, upload the `dSYMs` folder of `app/build/ios/archive/Runner.xcarchive` on the Crashlytics page.
+
+To check that reports arrive, run a debug build that sends one made-up problem and one crash:
+
+```bash
+cd app && flutter run --dart-define=KAB_ONLINE=true --dart-define=KAB_CRASH_TEST=true
+```
+
 ## Before each release
 
 - Raise `version:` in `app/pubspec.yaml` (for example `1.0.1+2`: the number after `+`

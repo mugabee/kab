@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
@@ -163,7 +164,8 @@ class _ShareTripButtonState extends ConsumerState<_ShareTripButton> {
           .read(tripSafetyRepositoryProvider)
           .shareLink(widget.rideId, language: Localizations.localeOf(context).languageCode);
       await ref.read(phoneActionsProvider).share(l10n.shareTripMessage(link), origin: origin);
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       messenger.showSnackBar(SnackBar(content: Text(l10n.errorGeneric)));
     }
     if (mounted) setState(() => _busy = false);

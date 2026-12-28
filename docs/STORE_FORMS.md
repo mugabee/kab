@@ -1,6 +1,6 @@
 # Answers for the store forms
 
-Prepared from what the app does (22 December 2026). Check them again before each submission:
+Prepared from what the app does (28 December 2026). Check them again before each submission:
 they must stay true, and the privacy policy must say the same.
 
 ## Links
@@ -15,7 +15,7 @@ they must stay true, and the privacy policy must say the same.
 
 ## Data collected (Google "Data safety", Apple "App Privacy")
 
-All of it is linked to the person's account. None is used for tracking or advertising, and
+All of it except crash reports is linked to the person's account. None is used for tracking or advertising, and
 none is sold. It is encrypted in transit, and people can ask for deletion.
 
 | Data | Why | Required? |
@@ -30,11 +30,12 @@ none is sold. It is encrypted in transit, and people can ask for deletion.
 | Payment accounts (MoMo number, bank account) | So riders can pay the driver directly | Drivers only |
 | Searches, rides and amounts | Matching rides, sharing the cost | Yes |
 | Notification token of the phone | Phone notifications | Optional |
+| Crash reports: error, app version, phone model, a random installation id | Finding and fixing problems. **Not linked** to the person | Optional (Profile switch) |
 
 Processed for KAB by: Supabase (database, sign-in, files), Google (maps, place search,
-notifications), Apple (iPhone notifications), Resend (email codes), Africa's Talking (SMS codes).
+notifications, crash reports with Firebase Crashlytics), Apple (iPhone notifications), Resend (email codes), Africa's Talking (SMS codes).
 
-Not used: contacts, background location, advertising ID, analytics, crash reports.
+Not used: contacts, background location, advertising ID, analytics.
 
 ## User content (chat)
 

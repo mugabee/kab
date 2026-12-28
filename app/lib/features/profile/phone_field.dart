@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../../l10n/language.dart';
 import '../auth/phone_number.dart';
 import 'my_profile.dart';
@@ -127,7 +128,8 @@ class _ChangePhoneDialogState extends ConsumerState<_ChangePhoneDialog> {
     try {
       await ref.read(myProfileProvider.notifier).saveContactPhone(phone);
       if (mounted) Navigator.of(context).pop();
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (mounted) {
         setState(() {
           _saving = false;

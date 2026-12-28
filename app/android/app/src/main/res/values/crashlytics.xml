@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- KAB gives Firebase its settings in code, without Google's build plugins, so the app has no
+         Crashlytics build id. Without this line Crashlytics stops the app at start. -->
+    <bool name="com.crashlytics.RequireBuildId">false</bool>
+</resources>

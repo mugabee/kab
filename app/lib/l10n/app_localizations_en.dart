@@ -2152,4 +2152,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get change => 'Change';
+
+  @override
+  String get crashReportsTitle => 'Send crash reports';
+
+  @override
+  String get crashReportsNote =>
+      'Tells the KAB team when the app fails, so they can fix it. Your name, phone number, email and location are never included.';
 }

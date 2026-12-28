@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../../l10n/language.dart';
 import '../chat/chat_repository.dart';
 import '../rides/ride_time.dart';
@@ -34,7 +35,8 @@ Future<bool> confirmBlock(BuildContext context, WidgetRef ref, {required String 
   final List<SharedRide> shared;
   try {
     shared = await container.read(safetyRepositoryProvider).block(userId);
-  } catch (_) {
+  } catch (e, stack) {
+    reportProblem(e, stack);
     messenger.showSnackBar(SnackBar(content: Text(l10n.errorCouldNotSave)));
     return false;
   }
@@ -80,7 +82,8 @@ class _SharedRidesDialogState extends ConsumerState<_SharedRidesDialog> {
       }
       ref.invalidate(myBookingsProvider);
       if (mounted) Navigator.pop(context);
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (mounted) {
         setState(() {
           _busy = false;

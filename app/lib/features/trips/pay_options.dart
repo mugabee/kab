@@ -3,6 +3,7 @@ import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../../l10n/language.dart';
 import '../auth/phone_number.dart';
 import '../driver/payout_repository.dart';
@@ -80,7 +81,8 @@ class PayOptions extends ConsumerWidget {
       await ref.read(tripRepositoryProvider).riderPaid(bookingId, method);
       ref.invalidate(myBookingsProvider);
       messenger.showSnackBar(SnackBar(content: Text(l10n.iPaidSent(driverFirstName))));
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       messenger.showSnackBar(SnackBar(content: Text(l10n.errorGeneric)));
     }
   }

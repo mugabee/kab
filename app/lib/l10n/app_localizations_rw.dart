@@ -2142,4 +2142,11 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get change => 'Hindura';
+
+  @override
+  String get crashReportsTitle => 'Ohereza raporo z\'amakosa';
+
+  @override
+  String get crashReportsNote =>
+      'Bimenyesha itsinda rya KAB iyo porogaramu igize ikibazo, kugira ngo rigikosore. Izina ryawe, telefone, imeyili n\'aho uherereye ntibishyirwamo.';
 }

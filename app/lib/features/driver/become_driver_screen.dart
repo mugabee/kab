@@ -1,3 +1,4 @@
+import '../crash/crash_reports.dart';
 import '../auth/account_contacts.dart';
 import '../auth/auth_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -200,7 +201,8 @@ class _BecomeDriverScreenState extends ConsumerState<BecomeDriverScreen> {
         setState(() => _done = true);
         context.pop();
       }
-    } catch (e) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (mounted) {
         setState(
           () => _error = isPlateTakenError(e)

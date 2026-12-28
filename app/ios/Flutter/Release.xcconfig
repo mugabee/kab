@@ -1,3 +1,7 @@
 #include "Generated.xcconfig"
 // Google Maps key (not in Git; see docs/MAPS.md). "?" = fine if the file is missing.
 #include? "Secrets.xcconfig"
+// Only release builds send crash reports (see lib/features/crash/crash_reports.dart).
+KAB_CRASH_REPORTS_Release = YES
+KAB_CRASH_REPORTS_Profile = NO
+KAB_CRASH_REPORTS = $(KAB_CRASH_REPORTS_$(CONFIGURATION))

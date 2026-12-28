@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_colors.dart';
 import '../rides/my_location.dart';
@@ -58,7 +59,8 @@ class _SosButtonState extends ConsumerState<SosButton> {
         here = null; // no position: the database uses the car's last one
       }
       await safety.raiseSos(rideId: widget.rideId, at: here);
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       alerted = false;
     }
     await phone.call112();

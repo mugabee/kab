@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
 import '../driver/commission_repository.dart';
@@ -145,7 +146,8 @@ class _RecordPaymentSheetState extends ConsumerState<_RecordPaymentSheet> {
     try {
       await ref.read(commissionRepositoryProvider).recordPayment(widget.balance.driverId, amount, _method);
       if (mounted) Navigator.pop(context, true);
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (mounted) setState(() => _error = l10n.errorGeneric);
     } finally {
       if (mounted) setState(() => _saving = false);

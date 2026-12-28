@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../../l10n/kigali_time.dart';
 import '../chat/chat_icon.dart';
 import '../../l10n/language.dart';
@@ -122,7 +123,8 @@ class _RequestCardState extends ConsumerState<_RequestCard> {
       await ref.read(tripRepositoryProvider).withdrawRequest(widget.request.id);
       messenger.showSnackBar(SnackBar(content: Text(l10n.requestWithdrawn)));
       ref.invalidate(myRequestsProvider);
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       messenger.showSnackBar(SnackBar(content: Text(l10n.errorGeneric)));
       if (mounted) setState(() => _busy = false);
     }
@@ -238,7 +240,8 @@ class _TripCardState extends ConsumerState<_TripCard> {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(l10n.rideLeft)));
       ref.invalidate(myBookingsProvider);
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (!mounted) return;
       setState(() => _leaving = false);
       ScaffoldMessenger.of(context)

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../crash/crash_reports.dart';
 import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
@@ -229,7 +230,8 @@ class _FindRideScreenState extends ConsumerState<FindRideScreen> {
       messenger.showSnackBar(
         SnackBar(content: Text(e.code == '23514' ? l10n.placesFull : l10n.errorGeneric)),
       );
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       messenger.showSnackBar(SnackBar(content: Text(l10n.errorGeneric)));
     }
   }

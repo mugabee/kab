@@ -717,5 +717,7 @@
   "signInEmailNote": "Your email opens this account. Other people never see it.",
   "callPerson": "Call {name}: {phone}",
   "@callPerson": {"placeholders": {"name": {"type": "String"}, "phone": {"type": "String"}}},
-  "change": "Change"
+  "change": "Change",
+  "crashReportsTitle": "Send crash reports",
+  "crashReportsNote": "Tells the KAB team when the app fails, so they can fix it. Your name, phone number, email and location are never included."
 }

@@ -17,6 +17,7 @@ KAB is run by Mugabe Richard, Kigali, Rwanda. For any question about your data, 
 - **Your location:** when you tap "Use my location", the phone's position is used to show the map; it is not stored. During a trip, the driver's phone shares the car's position so the riders can see it, only while KAB is open. Only the latest position is kept, and it is deleted when the trip ends.
 - **Drivers:** national ID and driving licence photos, licence number, car details and papers, and the payment accounts (MoMo numbers, bank accounts) riders can pay you with.
 - **Messages and safety:** group chat messages for each ride, ratings (stars and an optional private comment), reports you make about someone, and SOS alerts with your position at that moment.
+- **Crash reports:** when the app fails, the error, where it happened in the code, the KAB version, your phone's model and system version, and a random number for the installed app. Not your name, phone number, email or location. You can turn them off in Profile.
 - **Convenience:** saved places (Home, Work), your last searches, ride alerts, which notifications and chat messages you have read, and the people you blocked (they are not told).
 
 KAB does not show ads, does not sell your data, and does not collect your contacts, photos (other than the one you choose) or location in the background.
@@ -28,6 +29,7 @@ KAB does not show ads, does not sell your data, and does not collect your contac
 - To check drivers before they can offer rides (admins review documents).
 - To keep people safe: boarding PINs, live car position during a trip, trip-sharing links, reports and SOS.
 - To send you notifications about your rides.
+- To find and fix problems in the app.
 
 ## Who sees what
 
@@ -36,7 +38,7 @@ KAB does not show ads, does not sell your data, and does not collect your contac
 - **Riders who boarded a trip and still have to pay** see the driver's payment accounts (MoMo numbers, bank accounts, cash). Nobody else does.
 - **Someone you send a trip-sharing link to** sees the driver's first name, car, plate and live position until the trip ends.
 - **KAB admins** see driver documents (to approve drivers), reports and SOS alerts, and what drivers owe.
-- **Service providers** that run KAB for us: Supabase (database, sign-in and storage), Google (maps and place search: the text you type in search is sent to Google), and the companies that deliver SMS and email codes and phone notifications. They may process data outside Rwanda, only to provide their service.
+- **Service providers** that run KAB for us: Supabase (database, sign-in and storage), Google (maps and place search: the text you type in search is sent to Google; and crash reports), and the companies that deliver SMS and email codes and phone notifications. They may process data outside Rwanda, only to provide their service.
 - **Authorities**, if the law requires it, for example the police after an emergency.
 
 ## How long we keep it
@@ -44,6 +46,7 @@ KAB does not show ads, does not sell your data, and does not collect your contac
 - Your data is kept while you have an account.
 - **Delete my account** (in Profile, or by writing to support@kabshare.com) erases your name, photo, About, preferences, gender, phone number, email, payment accounts, driver documents, saved places, alerts, blocked people, chat messages and rating comments, and cancels your upcoming rides. Nobody can sign in to the account afterwards.
 - Some records are kept without your name, because other people's records depend on them: past trips and their amounts, what a driver owes or paid KAB, star ratings, and safety reports and SOS alerts.
+- Crash reports are deleted after 90 days.
 - KAB keeps encrypted backup copies, so that data can be recovered after a mistake or a failure. Deleted data can stay in them for up to about 30 days.
 - The car's live position is deleted at the end of each trip; trip-sharing links stop working when the trip ends.
 

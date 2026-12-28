@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../../l10n/language.dart';
 import 'safety_repository.dart';
 
@@ -77,7 +78,8 @@ class _ReportSheetState extends ConsumerState<_ReportSheet> {
       if (!mounted) return;
       Navigator.of(context).pop();
       messenger.showSnackBar(SnackBar(content: Text(l10n.reportSent)));
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (!mounted) return;
       setState(() {
         _sending = false;

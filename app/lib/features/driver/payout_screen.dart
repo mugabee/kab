@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../crash/crash_reports.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
 import 'payout_repository.dart';
@@ -66,7 +67,8 @@ class PayoutScreen extends ConsumerWidget {
                       await ref
                           .read(payoutRepositoryProvider)
                           .setAcceptsCash(value);
-                    } catch (_) {
+                    } catch (e, stack) {
+                      reportProblem(e, stack);
                       if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: Text(l10n.errorGeneric)),
@@ -169,7 +171,8 @@ class _AccountCard extends ConsumerWidget {
             if (yes != true) return;
             try {
               await ref.read(payoutRepositoryProvider).delete(account.id!);
-            } catch (_) {
+            } catch (e, stack) {
+              reportProblem(e, stack);
               if (context.mounted) {
                 ScaffoldMessenger.of(context)
                     .showSnackBar(SnackBar(content: Text(l10n.errorGeneric)));
@@ -256,7 +259,8 @@ class _AddAccountSheetState extends ConsumerState<_AddAccountSheet> {
           _ => context.l10n.errorGeneric,
         },
       );
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       setState(() => _error = context.l10n.errorGeneric);
     } finally {
       if (mounted) setState(() => _saving = false);

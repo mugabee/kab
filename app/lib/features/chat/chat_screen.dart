@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../crash/crash_reports.dart';
 import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
 import '../profile/avatar.dart';
@@ -62,7 +63,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     try {
       await ref.read(chatRepositoryProvider).send(widget.rideId, body);
       _text.clear();
-    } catch (e) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (mounted) {
         // KB005: a word that is not allowed. The text stays, to be changed. The reason shows
         // under the box, not in a pop-up message, which would cover the box.

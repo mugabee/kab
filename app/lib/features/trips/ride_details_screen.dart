@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
 import '../profile/avatar.dart';
@@ -55,7 +56,8 @@ class _RideDetailsScreenState extends ConsumerState<RideDetailsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.seatReserved(booked.pin))));
       }
       _openTrips();
-    } catch (e) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (!mounted) return;
       setState(() {
         _joining = false;

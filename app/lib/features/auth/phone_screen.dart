@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../../theme/kab_screen.dart';
 import '../../l10n/language.dart';
 import 'auth_repository.dart';
@@ -60,7 +61,8 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
     try {
       await ref.read(authRepositoryProvider).sendCode(phone);
       if (mounted) context.push('/sign-in/code', extra: phone);
-    } catch (e) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (mounted) setState(() => _error = authErrorMessage(e, context.l10n, sendingTo: phone));
     } finally {
       if (mounted) setState(() => _sending = false);

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../crash/crash_reports.dart';
 import '../chat/chat_icon.dart';
 import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
@@ -273,7 +274,8 @@ class _RideSheetState extends ConsumerState<_RideSheet> {
     try {
       await action();
       if (mounted) Navigator.of(context).pop(outcome);
-    } catch (e) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (!mounted) return;
       final l10n = context.l10n;
       setState(() {
@@ -462,7 +464,8 @@ class _RequestsListState extends ConsumerState<_RequestsList> {
       ref.invalidate(myRidesProvider);
       // The sheet shows the ride as it was opened: close it so the new seats show.
       if (accept && mounted) Navigator.of(context).pop();
-    } catch (e) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       final left = e is PostgrestException && e.message.contains('seats left');
       messenger.showSnackBar(SnackBar(content: Text(left ? l10n.requestNoSeats : l10n.errorGeneric)));
     } finally {
@@ -601,7 +604,8 @@ class _SeriesCardState extends ConsumerState<_SeriesCard> {
       await ref.read(rideRepositoryProvider).stopSeries(widget.series.id);
       messenger.showSnackBar(SnackBar(content: Text(l10n.seriesStopped)));
       ref.invalidate(myRidesProvider);
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       messenger.showSnackBar(SnackBar(content: Text(l10n.errorGeneric)));
       if (mounted) setState(() => _busy = false);
     }
@@ -713,7 +717,8 @@ class _SeriesSheetState extends ConsumerState<_SeriesSheet> {
           .read(rideRepositoryProvider)
           .updateSeries(_s.id, days: _days, hour: _hour, minute: _minute, seats: _seats);
       if (mounted) Navigator.of(context).pop(kept);
-    } catch (e) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (!mounted) return;
       final owed = owedFromError(e);
       setState(() {

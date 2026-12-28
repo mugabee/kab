@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../profile/my_profile.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/kigali_time.dart';
@@ -121,7 +122,8 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
         _quote = quote;
         _quoteLoading = false;
       });
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (!mounted || request != _quoteRequest) return;
       setState(() {
         _quoteLoading = false;
@@ -497,7 +499,8 @@ class _PostRideFormState extends ConsumerState<_PostRideForm> {
     if (fuel == null || fuel == _car.fuel || !mounted) return;
     try {
       await ref.read(rideRepositoryProvider).updateCarFuel(_car.id, fuel);
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.errorCouldNotSave)));
       }

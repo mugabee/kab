@@ -3547,6 +3547,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change'**
   String get change;
+
+  /// No description provided for @crashReportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send crash reports'**
+  String get crashReportsTitle;
+
+  /// No description provided for @crashReportsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tells the KAB team when the app fails, so they can fix it. Your name, phone number, email and location are never included.'**
+  String get crashReportsNote;
 }
 
 class _AppLocalizationsDelegate

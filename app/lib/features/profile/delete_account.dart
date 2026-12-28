@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../crash/crash_reports.dart';
 import '../../l10n/language.dart';
 
 /// Deletes the signed-in person's account: their files first (photo, ID, licence, car
@@ -93,7 +94,8 @@ class _DeleteAccountButtonState extends ConsumerState<DeleteAccountButton> {
       messenger.showSnackBar(
         SnackBar(content: Text(e.code == 'KB003' ? l10n.deleteAccountDuringTrip : l10n.errorGeneric)),
       );
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       messenger.showSnackBar(SnackBar(content: Text(l10n.errorGeneric)));
     } finally {
       if (mounted) setState(() => _busy = false);

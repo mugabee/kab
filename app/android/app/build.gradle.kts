@@ -44,6 +44,8 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // Only release builds send crash reports (see lib/features/crash/crash_reports.dart).
+        manifestPlaceholders["crashReports"] = "false"
         manifestPlaceholders["mapsApiKey"] = localProperties.getProperty("MAPS_API_KEY", "")
     }
 
@@ -60,6 +62,7 @@ android {
 
     buildTypes {
         release {
+            manifestPlaceholders["crashReports"] = "true"
             // With android/key.properties: KAB's own upload key (needed for Google Play).
             // Without it: the debug key, so release builds still run on a test phone,
             // but Google Play refuses them.

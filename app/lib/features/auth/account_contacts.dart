@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../../l10n/language.dart';
 import 'auth_repository.dart';
 import 'phone_number.dart';
@@ -108,7 +109,8 @@ class _AddContactDialogState extends ConsumerState<_AddContactDialog> {
     try {
       await ref.read(authRepositoryProvider).addContact(to);
       if (mounted) Navigator.of(context).pop(to);
-    } catch (e) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (mounted) {
         setState(() {
           _sending = false;

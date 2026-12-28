@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../../theme/kab_screen.dart';
 import '../../l10n/language.dart';
 import 'auth_repository.dart';
@@ -78,7 +79,8 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
       }
       await auth.verifyCode(widget.to, _controller.text);
       // Success: the router redirects to Home by itself.
-    } catch (e) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (mounted) setState(() => _error = authErrorMessage(e, context.l10n));
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -98,7 +100,8 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
         setState(() => _info = context.l10n.newCodeSent);
         _startCountdown();
       }
-    } catch (e) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (mounted) setState(() => _error = authErrorMessage(e, context.l10n, sendingTo: widget.to));
     } finally {
       if (mounted) setState(() => _busy = false);

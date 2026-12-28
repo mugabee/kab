@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../../l10n/language.dart';
 import 'rating_repository.dart';
 
@@ -137,7 +138,8 @@ class _RateSheetState extends ConsumerState<_RateSheet> {
       if (!mounted) return;
       Navigator.of(context).pop(_stars);
       messenger.showSnackBar(SnackBar(content: Text(l10n.ratingSent)));
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (!mounted) return;
       setState(() {
         _sending = false;

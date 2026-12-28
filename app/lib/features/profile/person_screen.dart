@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
 import '../../theme/kab_screen.dart';
@@ -83,7 +84,8 @@ class PersonScreen extends ConsumerWidget {
                       try {
                         await ref.read(safetyRepositoryProvider).unblock(p.id);
                         ref.invalidate(blockedPeopleProvider);
-                      } catch (_) {
+                      } catch (e, stack) {
+                        reportProblem(e, stack);
                         messenger.showSnackBar(SnackBar(content: Text(l10n.errorCouldNotSave)));
                       }
                     } else {

@@ -10,6 +10,8 @@
         android:icon="@mipmap/ic_launcher">
         <!-- Google Maps key, filled in from android/local.properties at build time (see docs/MAPS.md). -->
         <meta-data android:name="com.google.android.geo.API_KEY" android:value="${mapsApiKey}"/>
+        <!-- Crash reports start on in release builds and off in the others. -->
+        <meta-data android:name="firebase_crashlytics_collection_enabled" android:value="${crashReports}"/>
         <!-- Phone notifications: the small icon and its colour (gold). -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"

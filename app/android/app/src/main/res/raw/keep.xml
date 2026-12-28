@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Crashlytics looks this up by name, so the release build must not remove it as unused. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@bool/com_crashlytics_RequireBuildId" />

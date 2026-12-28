@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../crash/crash_reports.dart';
 import '../../l10n/kigali_time.dart';
 import '../../l10n/language.dart';
 import '../driver/my_driver.dart';
@@ -145,7 +146,8 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
       );
       ref.invalidate(pendingApplicationsProvider);
       context.pop();
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.errorGeneric)));
       }
@@ -160,7 +162,8 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
       await ref.read(adminRepositoryProvider).markPhoneChecked(app.userId);
       ref.invalidate(pendingApplicationsProvider);
       await ref.read(pendingApplicationsProvider.future);
-    } catch (_) {
+    } catch (e, stack) {
+      reportProblem(e, stack);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.errorGeneric)));
       }
